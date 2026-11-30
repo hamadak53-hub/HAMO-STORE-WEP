@@ -634,3 +634,24 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
 .auth-modal-enhanced .auth-message{color:#8a4d19;background:#fff6e9;padding:9px;border-radius:5px}
 .auth-modal-enhanced .auth-setup-note{color:#687781}
 @media(max-width:480px){.auth-backdrop{align-items:center;padding:12px}.auth-modal-enhanced{max-height:calc(100dvh - 24px);padding:24px 18px}.auth-modal-enhanced h2{font-size:22px}.auth-modal-enhanced .google-auth{min-height:50px;font-size:14px}.auth-modal-enhanced .auth-input{height:50px}}
+
+
+/* Keep the centered sign-in button inside the free space between menu and brand */
+@media(max-width:800px){
+  .nav-actions .login:first-child:not(.nav-logout){
+    left:calc(50% - 34px);
+    width:clamp(104px,30vw,128px);
+    max-width:128px;
+    min-height:42px;
+    padding:7px 8px;
+    font-size:11px;
+  }
+}
+@media(max-width:420px){
+  .nav-actions .login:first-child:not(.nav-logout){
+    left:calc(50% - 28px);
+    width:104px;
+    min-height:40px;
+    font-size:10px;
+  }
+}
