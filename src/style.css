@@ -417,3 +417,34 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
  .catalog-filters button{padding:7px 5px;font-size:10px}
  .catalog-sort{width:100%}
 }
+
+
+/* Clear customer-facing order progress tracker */
+.order-tracking-card{display:grid;gap:14px;padding:18px!important}
+.history-row-main{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.history-row-main>div:first-child{display:grid;gap:4px;min-width:0}
+.history-row-main small{color:#92969d;font-size:11px;overflow-wrap:anywhere}
+.history-row-price{display:grid;justify-items:end;gap:7px;flex-shrink:0}
+.order-progress{display:flex;align-items:center;gap:8px;padding:13px 8px 5px;direction:rtl}
+.order-progress-step{display:grid;justify-items:center;gap:7px;min-width:62px;color:#777d86;text-align:center}
+.order-progress-step i{display:grid;place-items:center;width:27px;height:27px;border:1px solid #555b64;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;background:#171a1f}
+.order-progress-step span{font-size:10px;white-space:nowrap}
+.order-progress-step.done{color:#f1d28b}
+.order-progress-step.done i{border-color:#d9ad4c;background:rgba(217,173,76,.16);color:#f5d993}
+.order-progress-line{height:2px;flex:1;min-width:12px;background:#41464e;margin-top:-19px}
+.order-progress-line.done{background:#d9ad4c}
+.order-tracking-note{margin:0;color:#b9bdc4;font-size:11px;line-height:1.8}
+.order-tracking-rejected{display:grid;gap:5px;padding:12px;border:1px solid rgba(235,104,104,.25);border-radius:10px;background:rgba(235,104,104,.06)}
+.order-tracking-rejected b{color:#ffaaaa;font-size:12px}
+.order-tracking-rejected span{color:#c4a5a5;font-size:11px}
+.order-tracking-rejected a{color:#f1d28b;font-size:11px;text-decoration:underline;width:max-content}
+@media(max-width:480px){
+ .order-tracking-card{padding:14px!important}
+ .history-row-main{align-items:flex-start}
+ .history-row-main b{font-size:12px}
+ .history-row-price strong{font-size:12px}
+ .order-progress{gap:4px;padding-inline:0}
+ .order-progress-step{min-width:54px}
+ .order-progress-step span{font-size:9px}
+ .order-progress-line{min-width:7px}
+}
