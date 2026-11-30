@@ -134,7 +134,7 @@ export default function AuthModal({ onClose, onSignedIn }) {
       </form>
 
       <div className="auth-divider"><span>أو</span></div>
-      <button className="google-auth" onClick={googleLogin} disabled={busy}><b>G</b> المتابعة باستخدام Google</button>
+      <button className="google-auth" onClick={googleLogin} disabled={busy}><b>G</b> {busy ? 'جاري الاتصال...' : 'المتابعة باستخدام Google'}</button>
       {message && <p className="auth-message" role="status">{message}</p>}
       {!isSupabaseConfigured && <p className="auth-setup-note">نظام الحسابات يحتاج إعداد مفاتيح Supabase.</p>}
       <p className="auth-switch">{mode === 'login' ? 'لسه معندكش حساب؟' : 'عندك حساب بالفعل؟'} <button onClick={()=>switchMode(mode === 'login' ? 'signup' : 'login')}>{mode === 'login' ? 'إنشاء حساب' : 'تسجيل الدخول'}</button></p>
