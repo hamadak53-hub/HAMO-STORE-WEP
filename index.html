@@ -6,10 +6,40 @@
 <meta name="theme-color" content="#090909"/>
 <meta name="description" content="HAMO STORE - متجر الخدمات الرقمية والشحن"/>
 <title>HAMO STORE</title>
-<style>html,body{margin:0;min-height:100%;background:#090909;color:#f6f4ef;font-family:Arial,sans-serif}#boot-fallback{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}#boot-fallback .mark{width:64px;height:64px;border:2px solid #d7a83f;border-radius:18px;display:grid;place-items:center;margin:0 auto 18px;color:#e4b84f;font-size:38px;font-weight:900}#boot-fallback h1{font-size:28px;margin:0 0 10px}#boot-fallback p{color:#aaa;line-height:1.9;max-width:420px}</style>
+<style>
+html,body{margin:0;min-height:100%;background:#090909;color:#f6f4ef;font-family:Arial,sans-serif}
+#boot-fallback{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+#boot-fallback .mark{width:64px;height:64px;border:2px solid #d7a83f;border-radius:18px;display:grid;place-items:center;margin:0 auto 18px;color:#e4b84f;font-size:38px;font-weight:900}
+#boot-fallback h1{font-size:28px;margin:0 0 10px}
+#boot-fallback p{color:#aaa;line-height:1.9;max-width:420px}
+#boot-error{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;color:#f2c879;background:#1b1710;border:1px solid #8c682e;border-radius:10px;padding:12px;margin-top:15px;font:12px monospace;max-width:90vw}
+</style>
 </head>
 <body>
-<div id="root"><main id="boot-fallback"><div><div class="mark">H</div><h1>HAMO STORE</h1><p>جاري تحميل المتجر…</p></div></main></div>
-<script type="module" src="/src/main.jsx"></script>
+<div id="root"><main id="boot-fallback"><div><div class="mark">H</div><h1>HAMO STORE</h1><p id="boot-status">جاري تحميل المتجر…</p></div></main></div>
+<script>
+(function(){
+ const status=document.getElementById('boot-status');
+ let mounted=false;
+ window.__HAMO_APP_MOUNTED__=function(){mounted=true;};
+ function showError(message){
+   if(mounted)return;
+   const p=document.getElementById('boot-status');
+   if(p)p.textContent='تعذر تشغيل واجهة المتجر. تفاصيل الخطأ:';
+   let box=document.getElementById('boot-error');
+   if(!box){box=document.createElement('pre');box.id='boot-error';document.querySelector('#boot-fallback > div').appendChild(box);}
+   box.textContent=String(message||'Unknown startup error').slice(0,1200);
+ }
+ window.addEventListener('error',function(e){showError(e.message||e.error||'Script loading error');});
+ window.addEventListener('unhandledrejection',function(e){showError(e.reason?.message||e.reason||'Unhandled promise rejection');});
+ setTimeout(function(){if(!mounted)showError('The application did not mount within 12 seconds.');},12000);
+ window.__HAMO_SHOW_ERROR__=showError;
+})();
+</script>
+<script type="module">
+import('/src/main.jsx')
+ .then(function(){})
+ .catch(function(error){window.__HAMO_SHOW_ERROR__?.(error?.stack||error?.message||error);});
+</script>
 </body>
 </html>
