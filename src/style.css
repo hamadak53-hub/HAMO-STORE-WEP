@@ -15,3 +15,12 @@
 .whatsapp-link svg{color:#25d366}
 .telegram-link svg{color:#29a9eb}
 @media(max-width:480px){.floating-contacts{right:10px;bottom:14px;gap:8px}.contact-link{min-height:43px;padding:8px 12px;font-size:11px}.contact-link svg{width:23px;height:23px}}
+
+.auth-modal-enhanced{max-width:460px}
+.auth-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.auth-methods button{height:42px;border:1px solid #ffffff25;border-radius:9px;background:#ffffff07;color:#aaa;display:flex;align-items:center;justify-content:center;gap:7px;font:600 11px 'Cairo',sans-serif}
+.auth-methods button.active{color:#f0ce78;border-color:#d7a83f99;background:#d8aa4219;box-shadow:inset 0 0 18px #d8aa420d}
+.password-toggle{display:grid;place-items:center;background:none;border:0;color:#cba54e;padding:4px;flex:none}
+.auth-resend{background:none;border:0;color:#e4bd5b;font:600 11px 'Cairo',sans-serif;padding:4px}
+.auth-methods button:focus-visible,.password-toggle:focus-visible,.auth-resend:focus-visible{outline:2px solid #e4bd5b;outline-offset:2px}
+@media(max-width:480px){.auth-modal-enhanced{padding:25px 18px}.auth-methods button{font-size:10px}}
