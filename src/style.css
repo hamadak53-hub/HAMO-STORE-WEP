@@ -24,3 +24,21 @@
 .auth-resend{background:none;border:0;color:#e4bd5b;font:600 11px 'Cairo',sans-serif;padding:4px}
 .auth-methods button:focus-visible,.password-toggle:focus-visible,.auth-resend:focus-visible{outline:2px solid #e4bd5b;outline-offset:2px}
 @media(max-width:480px){.auth-modal-enhanced{padding:25px 18px}.auth-methods button{font-size:10px}}
+
+/* Keep every sign-in action reachable on small screens */
+.auth-backdrop{align-items:center;overflow-y:auto;overscroll-behavior:contain;padding:12px}
+.auth-modal-enhanced{width:min(460px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px;scrollbar-width:thin}
+.auth-form{padding-bottom:4px}
+.auth-submit,.google-auth{min-height:48px;flex-shrink:0}
+.auth-divider,.auth-switch,.auth-message{flex-shrink:0}
+@media(max-width:480px){
+ .auth-backdrop{align-items:flex-start;padding:8px 10px}
+ .auth-modal-enhanced{max-height:calc(100dvh - 16px);margin:auto 0;padding:22px 16px 26px}
+ .auth-modal-enhanced .auth-brand-mark{margin-bottom:9px}
+ .auth-modal-enhanced h2{margin:5px 0;font-size:22px}
+ .auth-modal-enhanced .auth-subtitle{margin:0 0 14px}
+ .auth-modal-enhanced .auth-methods{margin-bottom:12px}
+ .auth-modal-enhanced .auth-form{gap:10px}
+ .auth-modal-enhanced .auth-divider{margin:12px 0}
+ .auth-modal-enhanced .google-auth{margin-bottom:4px}
+}
