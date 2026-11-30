@@ -42,3 +42,39 @@
  .auth-modal-enhanced .auth-divider{margin:12px 0}
  .auth-modal-enhanced .google-auth{margin-bottom:4px}
 }
+
+
+/* HAMO STORE service catalog: compact spacing and consistent package cards */
+.services{padding-bottom:48px}
+.catalog-group{margin:0 0 28px;padding:22px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(145deg,#171511,#0f0f0e);box-shadow:0 12px 36px #0003}
+.catalog-heading{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.catalog-heading .service-icon{width:48px;height:48px;flex:none}
+.catalog-heading h3{margin:0 0 3px;font-size:17px;color:#f4e7c7}
+.catalog-heading p{margin:0;color:#8d8980;font-size:12px}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.package-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px;border:1px solid #ffffff18;border-radius:13px;background:linear-gradient(145deg,#211e17,#121211);transition:border-color .2s,transform .2s}
+.package-card:hover{border-color:#d7a83f88;transform:translateY(-2px)}
+.package-card>span{font-size:12px;color:#b8b0a0}
+.package-card>strong{font-size:21px;color:#e9c36a;line-height:1.4}
+.package-order{width:100%;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:10px;border-top:1px solid #ffffff13;color:#e4bd62;font-size:11px;font-weight:700}
+.catalog-note{margin:13px 2px 0;color:#858078;font-size:11px}
+.extra-services{margin-top:8px}
+.extra-services .service{min-height:190px}
+.why{margin-top:18px}
+@media(max-width:800px){.catalog-group{padding:18px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){
+ .services{padding-bottom:30px}
+ .catalog-group{margin-bottom:17px;padding:15px;border-radius:15px}
+ .catalog-heading{gap:10px;margin-bottom:13px}
+ .catalog-heading .service-icon{width:42px;height:42px}
+ .catalog-heading h3{font-size:15px}
+ .package-grid{gap:8px}
+ .package-card{padding:13px 11px;gap:7px;border-radius:11px}
+ .package-card>span{font-size:11px}
+ .package-card>strong{font-size:18px}
+ .package-order{font-size:10px;padding-top:8px}
+ .catalog-note{font-size:10px;line-height:1.8}
+ .extra-services{gap:10px}
+ .extra-services .service{min-height:180px}
+ .why{margin-top:10px;margin-bottom:42px}
+}
