@@ -655,3 +655,78 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
     font-size:10px;
   }
 }
+
+
+/* Final mobile header layout: three real columns, no absolute overlap or horizontal page shift */
+@media(max-width:800px){
+  html,body,#root{width:100%;max-width:100%;overflow-x:clip}
+  .wrap{width:calc(100% - 30px);max-width:100%}
+  .nav{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:72px;
+    align-items:center;
+    justify-content:stretch;
+    gap:8px;
+    overflow:visible;
+  }
+  .nav>.brand{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+    min-width:0;
+    max-width:100%;
+    gap:6px;
+    font-size:12px;
+    white-space:nowrap;
+  }
+  .nav>.brand>span:nth-child(2){min-width:0}
+  .nav>.brand small{font-size:7px;letter-spacing:1.4px}
+  .nav>.brand .brand-mark{width:36px;height:36px;flex:none}
+  .nav>nav{display:none}
+  .nav>.nav-actions{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+    display:grid;
+    grid-template-columns:42px minmax(0,1fr);
+    align-items:center;
+    gap:7px;
+  }
+  .nav-actions .menu{
+    grid-column:1;
+    grid-row:1;
+    display:grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    padding:0;
+    border:1px solid rgba(233,189,89,.55);
+    border-radius:12px;
+    color:#e9c36a;
+  }
+  .nav-actions .login:first-child:not(.nav-logout){
+    position:static;
+    grid-column:2;
+    grid-row:1;
+    transform:none;
+    justify-self:center;
+    width:100%;
+    max-width:132px;
+    min-height:42px;
+    padding:7px 8px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .nav-actions .nav-logout,.nav-actions .customer-name{display:none!important}
+}
+@media(max-width:420px){
+  .nav{grid-template-rows:68px;gap:5px}
+  .nav>.brand{font-size:11px;gap:5px}
+  .nav>.brand small{font-size:6px;letter-spacing:1.1px}
+  .nav>.brand .brand-mark{width:33px;height:33px}
+  .nav>.nav-actions{grid-template-columns:39px minmax(0,1fr);gap:5px}
+  .nav-actions .menu{width:39px;height:39px}
+  .nav-actions .login:first-child:not(.nav-logout){max-width:116px;min-height:39px;font-size:10px}
+}
