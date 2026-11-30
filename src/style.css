@@ -730,3 +730,7 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
   .nav-actions .menu{width:39px;height:39px}
   .nav-actions .login:first-child:not(.nav-logout){max-width:116px;min-height:39px;font-size:10px}
 }
+
+/* Binance P2P pricing admin controls */
+.pricing-toggle{display:flex!important;align-items:center;gap:10px;flex-direction:row!important;padding:10px 12px;border:1px solid #d7a83f44;border-radius:9px;background:#d8aa4210;color:#e7d39e!important}
+.pricing-toggle input{width:18px;height:18px;accent-color:#d7a83f;flex:none}
