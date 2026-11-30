@@ -537,3 +537,30 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
   .nav-actions .customer-name{max-width:76px;font-size:9px}
   .nav-actions .menu{width:39px;height:39px}
 }
+
+
+/* Mobile menu identity header and tap-outside dismissal layer */
+@media(max-width:800px){
+  .nav-actions .customer-name{display:none!important}
+  .nav-actions .nav-logout{display:none!important}
+  .mobile-menu-backdrop{
+    position:fixed;inset:0;z-index:99;width:100vw;height:100dvh;
+    border:0;background:rgba(0,0,0,.48);backdrop-filter:blur(2px);
+  }
+  .mobile-menu{z-index:100}
+  .mobile-menu-user{
+    display:flex;align-items:center;gap:12px;padding:13px 12px 15px;
+    margin-bottom:5px;border:1px solid rgba(233,189,89,.32);
+    border-radius:11px;background:linear-gradient(120deg,rgba(233,189,89,.14),rgba(255,255,255,.025));
+    direction:rtl;text-align:right;
+  }
+  .mobile-menu-avatar{
+    display:grid;place-items:center;flex:none;width:43px;height:43px;
+    border:1px solid #d7a83f;border-radius:12px;color:#f0ce78;
+    background:#d7a83f18;font-size:22px;font-weight:900;
+  }
+  .mobile-menu-user>div{display:grid;gap:2px;min-width:0}
+  .mobile-menu-user small{color:#c9a958;font-size:10px}
+  .mobile-menu-user strong{color:#f7e7bf;font-size:14px;overflow-wrap:anywhere}
+  .mobile-menu-user>div>span{color:#999;font-size:10px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+}
