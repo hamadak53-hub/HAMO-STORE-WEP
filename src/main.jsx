@@ -88,8 +88,17 @@ async function submitOrder(e){
     return;
   }
   if(!supabase){setOrderError('خدمة الطلبات غير متاحة حالياً. حاول مرة أخرى بعد قليل.');return;}
+  const phoneDigits=orderForm.phone.replace(/[\\s()+-]/g,'');
+  if(!/^01[0125][0-9]{8}$/.test(phoneDigits)){
+    setOrderError('اكتب رقم موبايل مصري صحيح مكوّن من 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.');
+    return;
+  }
+  if(!orderForm.name.trim()||!orderForm.accountId.trim()){
+    setOrderError('من فضلك أكمل الاسم وبيانات الحساب المطلوبة.');
+    return;
+  }
   setOrderSaving(true);
-  const payload={user_id:user.id,customer_name:orderForm.name.trim(),customer_phone:orderForm.phone.trim(),service:order.service,package_name:order.packageName,price_label:order.price,account_identifier:orderForm.accountId.trim(),notes:orderForm.notes.trim()||null};
+  const payload={user_id:user.id,customer_name:orderForm.name.trim(),customer_phone:phoneDigits,service:order.service,package_name:order.packageName,price_label:order.price,account_identifier:orderForm.accountId.trim(),notes:orderForm.notes.trim()||null};
   const {data:saved,error}=await supabase.from('store_orders').insert(payload).select('id').single();
   setOrderSaving(false);
   if(error){setOrderError('تعذر حفظ الطلب. بياناتك ما زالت موجودة، حاول مرة أخرى.');return;}
@@ -98,7 +107,7 @@ async function submitOrder(e){
   const text = encodeURIComponent(message);
   const waUrl = `https://wa.me/201031921290?text=${text}`;
   const businessIntent = `intent://send?phone=201031921290&text=${text}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end`;
-  if(/Android/i.test(navigator.userAgent)) window.location.href=businessIntent;
+  if(/Android/i.test(navigator.userAgent)) window.location.href=waUrl;
   else window.open(waUrl,'_blank','noopener,noreferrer');
   setOrder(null);setActiveView('orders');
 }
