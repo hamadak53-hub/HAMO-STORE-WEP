@@ -116,3 +116,16 @@
 .status-pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d6ac4c55;border-radius:20px;padding:3px 9px;color:#e6c16b;font-size:10px;white-space:nowrap}
 .order-error{margin:0;padding:9px 11px;border:1px solid #b75a4c66;background:#9c342018;color:#ffb2a5;border-radius:8px;font-size:11px;line-height:1.7}
 @media(max-width:480px){.account-dashboard{padding:25px 0 45px}.account-heading{align-items:flex-start;flex-direction:column}.account-heading h2{font-size:24px}.history-row{padding:14px 12px;gap:8px}.history-row b{font-size:11px}.history-row strong{font-size:11px}}
+
+/* Admin order management */
+.admin-order-list{display:grid;gap:12px}
+.admin-order-list>p{padding:20px;color:#aaa}
+.admin-order{display:grid;gap:8px;padding:17px 19px;border:1px solid #d6ac4c35;border-radius:14px;background:linear-gradient(145deg,#191711,#10100f)}
+.admin-order-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-order-top b{font-size:13px;color:#f5e8c8}
+.admin-order-top strong{font-size:13px;color:#e8c56c}
+.admin-order>small{font-size:11px;color:#aaa;overflow-wrap:anywhere}
+.admin-order-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px}
+.status-action{border:1px solid #ffffff25;border-radius:20px;background:#ffffff08;color:#ddd;padding:5px 10px;font:600 10px 'Cairo',sans-serif}
+.status-action:hover{border-color:#d6ac4c;color:#f0ce78}
+@media(max-width:480px){.admin-order{padding:14px}.admin-order-actions{gap:5px}.status-action{font-size:9px;padding:5px 8px}}
