@@ -189,3 +189,16 @@
 .support-reply textarea,.service-editor textarea{width:100%;padding:11px;border:1px solid #ffffff25;border-radius:8px;background:#ffffff09;color:#fff;font:12px 'Cairo',sans-serif;resize:vertical}
 .support-status-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){.support-columns{grid-template-columns:1fr}}
+
+
+/* Unified hamburger navigation for mobile */
+.nav{position:relative}
+.mobile-menu{display:none}
+@media(max-width:800px){
+ .nav-actions .login,.nav-actions .customer-name{display:none}
+ .nav-actions .menu{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d7a83f88;border-radius:11px;background:#d8aa4215;color:#f0ce78;font-size:28px;line-height:1}
+ .mobile-menu{position:absolute;display:grid;gap:5px;top:calc(100% + 8px);left:0;right:0;z-index:100;padding:12px;border:1px solid #d7a83f66;border-radius:15px;background:linear-gradient(145deg,#211d15,#0d0d0c);box-shadow:0 18px 45px #000c;max-height:calc(100dvh - 100px);overflow-y:auto}
+ .mobile-menu button,.mobile-menu a{width:100%;min-height:43px;display:flex;align-items:center;justify-content:flex-start;padding:10px 13px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff06;color:#eee;text-align:right;font:600 13px 'Cairo',sans-serif}
+ .mobile-menu button:active,.mobile-menu a:active{border-color:#d7a83f;color:#f0ce78}
+ .mobile-menu .mobile-menu-auth{justify-content:center;margin-top:5px;background:linear-gradient(110deg,#f0cb70,#b98526);color:#17120a;font-weight:800}
+}
