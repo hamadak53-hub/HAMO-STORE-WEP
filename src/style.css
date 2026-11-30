@@ -463,3 +463,15 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
  .service-admin-row{align-items:flex-start;flex-direction:column}
  .service-admin-row>div:last-child{display:flex;flex-wrap:wrap}
 }
+
+
+/* Mobile contact shortcuts: keep both actions compact and clear of page content */
+.floating-contacts{right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));gap:8px;max-width:calc(100vw - 28px)}
+.contact-link{min-height:42px;padding:8px 12px;font-size:11px;box-shadow:0 4px 16px rgba(0,0,0,.38)}
+@media(max-width:480px){
+ .floating-contacts{right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));gap:7px}
+ .contact-link{min-height:39px;padding:7px 10px;font-size:10px;gap:7px}
+ .contact-link svg{width:21px;height:21px}
+ .catalog-empty{padding:26px 15px;margin-top:8px}
+ .mobile-menu{max-height:calc(100dvh - 92px);overscroll-behavior:contain}
+}
