@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase';
 
 const statusLabel = (status) => status === 'open' ? 'مفتوحة' : status === 'answered' ? 'تم الرد' : 'مغلقة';
 
-export default function SupportCenter({ user, isAdmin, onBack }) {
+export default function SupportCenter({ user, isAdmin, onBack, onNotificationsRead }) {
   const [tickets, setTickets] = useState([]);
   const [selected, setSelected] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -26,7 +26,7 @@ export default function SupportCenter({ user, isAdmin, onBack }) {
     setSelected(ticket);
     const { data, error: queryError } = await supabase.from('store_support_messages').select('*').eq('ticket_id', ticket.id).order('created_at', { ascending: true });
     if (queryError) setError('تعذر تحميل رسائل التذكرة.');
-    else setMessages(data || []);
+    else { setMessages(data || []); const { error: readError } = await supabase.from('store_support_notifications').update({ read_at: new Date().toISOString() }).eq('ticket_id', ticket.id).is('read_at', null); if (!readError && onNotificationsRead) await onNotificationsRead(); }
   }, []);
 
   useEffect(() => { loadTickets(); }, [loadTickets]);
