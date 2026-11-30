@@ -20,8 +20,15 @@ Deno.serve(async (req) => {
     if (userError || !userData.user) return reply({ error: "Unauthorized" }, 401);
 
     const adminClient = createClient(url, serviceKey);
-    const { data: admin } = await adminClient.from("store_admins").select("user_id")
-      .eq("user_id", userData.user.id).maybeSingle();
+    const { data: admin, error: adminLookupError } = await adminClient
+      .from("store_admins")
+      .select("user_id")
+      .eq("user_id", userData.user.id)
+      .maybeSingle();
+
+    if (adminLookupError) {
+      throw new Error("Admin lookup failed: " + adminLookupError.message);
+    }
     if (!admin) return reply({ error: "Admin access required" }, 403);
 
     const { data: settings, error: settingsError } = await adminClient
