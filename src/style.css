@@ -97,3 +97,22 @@
 .order-submit{min-height:47px;border:0;border-radius:9px;background:linear-gradient(110deg,#f0cb70,#b98526);color:#17120a;font:800 13px 'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
 .order-form small{color:#888;font-size:10px;line-height:1.8;text-align:center}
 @media(max-width:480px){.order-modal{padding:23px 17px}.order-modal h2{font-size:21px}.order-form{gap:10px}}
+
+
+/* Customer portal and order tracking */
+.account-dashboard{padding:38px 0 70px;min-height:55vh}
+.account-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
+.account-heading h2{font-size:30px;margin:7px 0}
+.account-heading h2 em{font-style:normal;color:#e2b64c}
+.account-heading p{color:#999;font-size:13px;margin:0}
+.order-history{border:1px solid #ffffff1c;border-radius:16px;background:linear-gradient(145deg,#191711,#10100f);overflow:hidden}
+.order-history>p{padding:24px;color:#999;font-size:13px}
+.history-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-bottom:1px solid #ffffff13}
+.history-row:last-child{border-bottom:0}
+.history-row>div{display:grid;gap:5px}
+.history-row b{font-size:13px;color:#eee}
+.history-row small{font-size:10px;color:#888}
+.history-row strong{font-size:13px;color:#e8c56c}
+.status-pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d6ac4c55;border-radius:20px;padding:3px 9px;color:#e6c16b;font-size:10px;white-space:nowrap}
+.order-error{margin:0;padding:9px 11px;border:1px solid #b75a4c66;background:#9c342018;color:#ffb2a5;border-radius:8px;font-size:11px;line-height:1.7}
+@media(max-width:480px){.account-dashboard{padding:25px 0 45px}.account-heading{align-items:flex-start;flex-direction:column}.account-heading h2{font-size:24px}.history-row{padding:14px 12px;gap:8px}.history-row b{font-size:11px}.history-row strong{font-size:11px}}
