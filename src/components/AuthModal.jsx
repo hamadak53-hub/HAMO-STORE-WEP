@@ -14,6 +14,7 @@ export default function AuthModal({ onClose, onSignedIn }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
 
   function normalizePhone(value) {
     let digits = value.replace(/[^0-9+]/g, '');
@@ -76,6 +77,15 @@ export default function AuthModal({ onClose, onSignedIn }) {
     }
   }
 
+  async function resetPassword() {
+    if (!email.trim()) { setMessage('اكتب بريدك الإلكتروني أولاً لإرسال رابط إعادة تعيين كلمة المرور.'); return; }
+    if (!isSupabaseConfigured) { setMessage('خدمة الحسابات غير متصلة حالياً.'); return; }
+    setBusy(true); setMessage('');
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
+    setBusy(false);
+    setMessage(error ? (error.message || 'تعذر إرسال رابط الاستعادة.') : 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.');
+  }
+
   async function googleLogin() {
     if (!isSupabaseConfigured) {
       setMessage('تسجيل Google يحتاج ربط Supabase وتفعيل Google من إعدادات Authentication.');
@@ -115,6 +125,8 @@ export default function AuthModal({ onClose, onSignedIn }) {
       <h2 id="auth-title">{mode === 'login' ? 'أهلاً بعودتك' : 'أنشئ حسابك بسهولة'}</h2>
       <p className="auth-subtitle">سجّل واحتفظ ببياناتك لمتابعة طلباتك وخدماتك.</p>
 
+      <button className="google-auth" onClick={googleLogin} disabled={busy}><b>G</b> {busy ? 'جاري الاتصال...' : 'تسجيل الدخول باستخدام Google'}</button>
+      <div className="auth-divider"><span>أو باستخدام</span></div>
       <div className="auth-methods" role="tablist" aria-label="طريقة التسجيل">
         <button type="button" className={method === 'email' ? 'active' : ''} onClick={() => switchMethod('email')}><Mail size={16}/> البريد الإلكتروني</button>
         <button type="button" className={method === 'phone' ? 'active' : ''} onClick={() => switchMethod('phone')}><Phone size={16}/> رقم الموبايل</button>
@@ -130,11 +142,11 @@ export default function AuthModal({ onClose, onSignedIn }) {
           {otpSent && <label><span>كود التحقق</span><div className="auth-input"><Lock size={17}/><input required inputMode="numeric" pattern="[0-9]*" maxLength={8} value={code} onChange={e=>setCode(e.target.value)} placeholder="اكتب كود SMS" dir="ltr" autoComplete="one-time-code"/></div></label>}
         </>}
         <button className="auth-submit" disabled={busy}>{busy ? <LoaderCircle className="spin" size={18}/> : <ArrowRight size={17}/>}{method === 'phone' ? (otpSent ? 'تأكيد الكود والدخول' : 'إرسال كود التحقق') : (mode === 'login' ? 'تسجيل الدخول' : 'إنشاء الحساب')}</button>
+        {method === 'email' && mode === 'login' && <div className="auth-login-options"><label className="auth-remember"><input type="checkbox" checked={rememberMe} onChange={e=>setRememberMe(e.target.checked)}/> تذكرني</label><button type="button" className="auth-forgot" onClick={resetPassword} disabled={busy}>نسيت كلمة المرور؟</button></div>}
         {method === 'phone' && otpSent && <button type="button" className="auth-resend" disabled={busy} onClick={()=>{setOtpSent(false);setCode('');setMessage('اطلب إرسال الكود مرة تانية.');}}>تغيير الرقم أو إعادة طلب الكود</button>}
       </form>
 
-      <div className="auth-divider"><span>أو</span></div>
-      <button className="google-auth" onClick={googleLogin} disabled={busy}><b>G</b> {busy ? 'جاري الاتصال...' : 'المتابعة باستخدام Google'}</button>
+      
       {message && <p className="auth-message" role="status">{message}</p>}
       {!isSupabaseConfigured && <p className="auth-setup-note">نظام الحسابات يحتاج إعداد مفاتيح Supabase.</p>}
       <p className="auth-switch">{mode === 'login' ? 'لسه معندكش حساب؟' : 'عندك حساب بالفعل؟'} <button onClick={()=>switchMode(mode === 'login' ? 'signup' : 'login')}>{mode === 'login' ? 'إنشاء حساب' : 'تسجيل الدخول'}</button></p>
