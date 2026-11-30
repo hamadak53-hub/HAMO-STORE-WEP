@@ -6,3 +6,9 @@
 
 .customer-name{color:#e6c16b;font-size:12px;font-weight:700;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 10px;border:1px solid #d7a83f35;border-radius:8px;background:#d8aa4210}
 @media(max-width:480px){.customer-name{font-size:10px;max-width:115px;padding:6px 7px}.nav-actions{gap:7px}.login{padding:8px 10px;font-size:10px}}
+
+/* Center the sign-in panel in the visible screen and show the customer name */
+.auth-backdrop{display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:20px;}
+.auth-modal{margin:auto;max-height:calc(100dvh - 40px);}
+.customer-name{color:#e4bd5b;font-size:12px;font-weight:700;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@media(max-width:480px){.auth-backdrop{padding:12px;}.auth-modal{width:100%;max-height:calc(100dvh - 24px);padding:26px 20px;}.customer-name{max-width:95px;font-size:10px;}}
