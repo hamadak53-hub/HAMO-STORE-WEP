@@ -102,7 +102,7 @@ async function submitOrder(e){
   const payload={user_id:user.id,customer_name:orderForm.name.trim(),customer_phone:phoneDigits,service:order.service,package_name:order.packageName,price_label:order.price,account_identifier:orderForm.accountId.trim(),notes:orderForm.notes.trim()||null};
   const {data:saved,error}=await supabase.from('store_orders').insert(payload).select('id').single();
   setOrderSaving(false);
-  if(error){setOrderError('تعذر حفظ الطلب. بياناتك ما زالت موجودة، حاول مرة أخرى.');return;}
+  if(error){console.error('HAMO STORE order save failed:',error);setOrderError(error.code==='42501'?'حسابك لا يملك صلاحية تسجيل الطلب. سجّل خروج وادخل مرة أخرى، ولو استمرت المشكلة تواصل مع الدعم.':error.code==='23503'?'انتهت جلسة تسجيل الدخول. سجّل خروج وادخل مرة أخرى.':'تعذر حفظ الطلب ('+(error.code||'خطأ اتصال')+'): '+(error.message||'حاول مرة أخرى بعد قليل.'));return;}
   setMyOrders(prev=>[{id:saved.id,service:order.service,package_name:order.packageName,price_label:order.price,status:'pending',created_at:new Date().toISOString()},...prev]);
   const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.id}\nالخدمة: ${order.service}\nالباقة: ${order.packageName}\nالسعر: ${order.price}\nالاسم: ${orderForm.name}\nرقم الهاتف: ${orderForm.phone}\n${order.fieldLabel}: ${orderForm.accountId}\nملاحظات: ${orderForm.notes || 'لا يوجد'}`;
   const text = encodeURIComponent(message);
