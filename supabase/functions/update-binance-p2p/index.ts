@@ -68,9 +68,10 @@ Deno.serve(async (req) => {
     }
 
     const margin = Number(settings.margin_percent);
-    const { data: services, error: servicesError } = await adminClient.from("store_services")
-      .select("id,price,cost_usdt,auto_price_enabled")
-      .eq("auto_price_enabled", true).not("cost_usdt", "is", null);
+    const { data: services, error: servicesError } = settings.enabled
+      ? await adminClient.from("store_services").select("id,price,cost_usdt,auto_price_enabled")
+          .eq("auto_price_enabled", true).not("cost_usdt", "is", null)
+      : { data: [], error: null };
     if (servicesError) throw servicesError;
 
     const now = new Date().toISOString();
