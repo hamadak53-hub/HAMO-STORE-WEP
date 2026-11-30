@@ -369,3 +369,51 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
   .package-card>strong{font-size:19px}
   .support{margin-top:42px}
 }
+
+/* Search, category filters and sorting for the live service catalogue */
+.catalog-tools{
+  display:grid;gap:13px;margin:0 0 24px;padding:17px;
+  border:1px solid rgba(233,189,89,.17);border-radius:15px;
+  background:linear-gradient(145deg,rgba(29,33,39,.92),rgba(15,18,22,.96));
+  box-shadow:0 12px 30px rgba(0,0,0,.16);
+}
+.catalog-search{
+  display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;
+  border:1px solid rgba(255,255,255,.12);border-radius:10px;
+  background:rgba(0,0,0,.2);color:#e9bd59;
+}
+.catalog-search:focus-within{border-color:rgba(233,189,89,.65);box-shadow:0 0 0 3px rgba(233,189,89,.08)}
+.catalog-search>span{font-size:25px;line-height:1}
+.catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f7f2e6;font:13px 'Cairo',sans-serif}
+.catalog-search input::placeholder{color:#858991}
+.catalog-tool-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.catalog-filters{display:flex;flex-wrap:wrap;gap:7px}
+.catalog-filters button,.catalog-sort{
+  min-height:37px;padding:7px 13px;border:1px solid rgba(255,255,255,.12);
+  border-radius:9px;background:rgba(255,255,255,.035);color:#c8cbd0;
+  font:600 11px 'Cairo',sans-serif;transition:.18s ease;
+}
+.catalog-filters button:hover,.catalog-filters button.active{
+  color:#f4d991;border-color:rgba(233,189,89,.55);background:rgba(233,189,89,.12)
+}
+.catalog-sort{outline:0;min-width:155px}
+.catalog-sort option{background:#171a1f;color:#fff}
+.catalog-result-count{margin:0;color:#858991;font-size:10px}
+.catalog-empty{
+  display:grid;justify-items:center;gap:9px;padding:35px 18px;margin-bottom:22px;
+  border:1px dashed rgba(233,189,89,.3);border-radius:14px;background:rgba(255,255,255,.025);
+  text-align:center
+}
+.catalog-empty strong{color:#f1dfb4;font-size:14px}
+.catalog-empty span{color:#92969d;font-size:11px}
+.catalog-empty button{
+  margin-top:5px;padding:9px 16px;border:1px solid rgba(233,189,89,.4);
+  border-radius:8px;background:rgba(233,189,89,.1);color:#f4d991;font:700 11px 'Cairo',sans-serif
+}
+@media(max-width:650px){
+ .catalog-tools{padding:13px;gap:11px}
+ .catalog-tool-row{align-items:stretch;flex-direction:column}
+ .catalog-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .catalog-filters button{padding:7px 5px;font-size:10px}
+ .catalog-sort{width:100%}
+}
