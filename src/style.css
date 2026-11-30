@@ -202,3 +202,8 @@
  .mobile-menu button:active,.mobile-menu a:active{border-color:#d7a83f;color:#f0ce78}
  .mobile-menu .mobile-menu-auth{justify-content:center;margin-top:5px;background:linear-gradient(110deg,#f0cb70,#b98526);color:#17120a;font-weight:800}
 }
+
+
+/* Unread support notification badge in hamburger menu */
+.menu-notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;margin-right:auto;padding:0 6px;border-radius:999px;background:#c83e35;color:#fff;font:800 10px Arial;box-shadow:0 0 12px #c83e3544}
+.mobile-menu button:has(.menu-notification-count){border-color:#d7a83f55}
