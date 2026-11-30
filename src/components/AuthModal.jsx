@@ -1,35 +1,71 @@
 import { useState } from 'react';
-import { X, Mail, Lock, UserRound, LoaderCircle } from 'lucide-react';
+import { X, Mail, Lock, UserRound, LoaderCircle, Phone, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 export default function AuthModal({ onClose, onSignedIn }) {
   const [mode, setMode] = useState('login');
+  const [method, setMethod] = useState('email');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  function normalizePhone(value) {
+    let digits = value.replace(/[^0-9+]/g, '');
+    if (digits.startsWith('00')) digits = '+' + digits.slice(2);
+    if (digits.startsWith('01')) digits = '+2' + digits;
+    if (digits.startsWith('20')) digits = '+' + digits;
+    return digits;
+  }
 
   async function submit(event) {
     event.preventDefault();
     if (!isSupabaseConfigured) {
-      setMessage('نظام الحسابات قيد التجهيز. هنفعّله بعد ربط قاعدة بيانات HAMO STORE.');
+      setMessage('نظام الحسابات غير متصل حاليًا. راجع إعدادات قاعدة البيانات.');
       return;
     }
     setBusy(true);
     setMessage('');
     try {
-      if (mode === 'signup') {
+      if (method === 'phone') {
+        const normalized = normalizePhone(phone);
+        if (!/^\+[1-9]\d{7,14}$/.test(normalized)) {
+          setMessage('اكتب رقمك بصيغة دولية، مثال مصر: +201031921290');
+          return;
+        }
+        if (!otpSent) {
+          const { error } = await supabase.auth.signInWithOtp({
+            phone: normalized,
+            options: { shouldCreateUser: mode === 'signup', data: mode === 'signup' ? { full_name: name } : undefined },
+          });
+          if (error) throw error;
+          setOtpSent(true);
+          setMessage('بعتنالك كود تحقق SMS. اكتبه هنا لإكمال العملية.');
+        } else {
+          const { data, error } = await supabase.auth.verifyOtp({ phone: normalized, token: code.trim(), type: 'sms' });
+          if (error) throw error;
+          if (mode === 'signup' && name.trim()) {
+            const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { full_name: name.trim() } });
+            if (!updateError && updated.user) onSignedIn?.(updated.user);
+            else onSignedIn?.(data.user);
+          } else onSignedIn?.(data.user);
+        }
+      } else if (mode === 'signup') {
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: email.trim(),
           password,
-          options: { data: { full_name: name }, emailRedirectTo: window.location.origin },
+          options: { data: { full_name: name.trim() }, emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
         if (data.session) onSignedIn?.(data.session.user);
-        else setMessage('تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد التسجيل.');
+        else setMessage('تم إنشاء الحساب. راجع بريدك الإلكتروني واضغط رابط التأكيد.');
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         onSignedIn?.(data.user);
       }
@@ -42,7 +78,7 @@ export default function AuthModal({ onClose, onSignedIn }) {
 
   async function googleLogin() {
     if (!isSupabaseConfigured) {
-      setMessage('تسجيل Google هيتفعل بعد ربط Supabase وإعداد Google OAuth.');
+      setMessage('تسجيل Google يحتاج ربط Supabase وتفعيل Google من إعدادات Authentication.');
       return;
     }
     setBusy(true);
@@ -57,24 +93,51 @@ export default function AuthModal({ onClose, onSignedIn }) {
     }
   }
 
+  function switchMethod(next) {
+    setMethod(next);
+    setOtpSent(false);
+    setCode('');
+    setMessage('');
+  }
+
+  function switchMode(next) {
+    setMode(next);
+    setOtpSent(false);
+    setCode('');
+    setMessage('');
+  }
+
   return <div className="auth-backdrop" role="presentation" onMouseDown={e => e.target === e.currentTarget && onClose()}>
-    <section className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <section className="auth-modal auth-modal-enhanced" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <button className="auth-close" onClick={onClose} aria-label="إغلاق"><X size={20}/></button>
       <div className="auth-brand-mark">H</div>
       <div className="eyebrow auth-eyebrow">أهلاً بيك في HAMO STORE</div>
-      <h2 id="auth-title">{mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب جديد'}</h2>
-      <p className="auth-subtitle">سجّل حسابك لمتابعة طلباتك وخدماتك.</p>
+      <h2 id="auth-title">{mode === 'login' ? 'أهلاً بعودتك' : 'أنشئ حسابك بسهولة'}</h2>
+      <p className="auth-subtitle">سجّل واحتفظ ببياناتك لمتابعة طلباتك وخدماتك.</p>
+
+      <div className="auth-methods" role="tablist" aria-label="طريقة التسجيل">
+        <button type="button" className={method === 'email' ? 'active' : ''} onClick={() => switchMethod('email')}><Mail size={16}/> البريد الإلكتروني</button>
+        <button type="button" className={method === 'phone' ? 'active' : ''} onClick={() => switchMethod('phone')}><Phone size={16}/> رقم الموبايل</button>
+      </div>
+
       <form onSubmit={submit} className="auth-form">
-        {mode === 'signup' && <label><span>الاسم</span><div className="auth-input"><UserRound size={17}/><input required value={name} onChange={e=>setName(e.target.value)} placeholder="اسمك بالكامل"/></div></label>}
-        <label><span>البريد الإلكتروني</span><div className="auth-input"><Mail size={17}/><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com" dir="ltr"/></div></label>
-        <label><span>كلمة المرور</span><div className="auth-input"><Lock size={17}/><input type="password" required minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="6 أحرف على الأقل"/></div></label>
-        <button className="auth-submit" disabled={busy}>{busy ? <LoaderCircle className="spin" size={18}/> : null}{mode === 'login' ? 'دخول' : 'إنشاء الحساب'}</button>
+        {mode === 'signup' && <label><span>الاسم بالكامل</span><div className="auth-input"><UserRound size={17}/><input required value={name} onChange={e=>setName(e.target.value)} placeholder="اكتب اسمك" autoComplete="name"/></div></label>}
+        {method === 'email' ? <>
+          <label><span>البريد الإلكتروني</span><div className="auth-input"><Mail size={17}/><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com" dir="ltr" autoComplete="email"/></div></label>
+          <label><span>كلمة المرور</span><div className="auth-input"><Lock size={17}/><input type={showPassword ? 'text' : 'password'} required minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="6 أحرف على الأقل" autoComplete={mode === 'login' ? 'current-password' : 'new-password'}/><button type="button" className="password-toggle" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
+        </> : <>
+          <label><span>رقم الموبايل</span><div className="auth-input"><Phone size={17}/><input type="tel" required value={phone} onChange={e=>setPhone(e.target.value)} placeholder="01012345678 أو +201012345678" dir="ltr" autoComplete="tel"/></div></label>
+          {otpSent && <label><span>كود التحقق</span><div className="auth-input"><Lock size={17}/><input required inputMode="numeric" pattern="[0-9]*" maxLength={8} value={code} onChange={e=>setCode(e.target.value)} placeholder="اكتب كود SMS" dir="ltr" autoComplete="one-time-code"/></div></label>}
+        </>}
+        <button className="auth-submit" disabled={busy}>{busy ? <LoaderCircle className="spin" size={18}/> : <ArrowRight size={17}/ >}{method === 'phone' ? (otpSent ? 'تأكيد الكود والدخول' : 'إرسال كود التحقق') : (mode === 'login' ? 'تسجيل الدخول' : 'إنشاء الحساب')}</button>
+        {method === 'phone' && otpSent && <button type="button" className="auth-resend" disabled={busy} onClick={()=>{setOtpSent(false);setCode('');setMessage('اطلب إرسال الكود مرة تانية.');}}>تغيير الرقم أو إعادة طلب الكود</button>}
       </form>
+
       <div className="auth-divider"><span>أو</span></div>
       <button className="google-auth" onClick={googleLogin} disabled={busy}><b>G</b> المتابعة باستخدام Google</button>
       {message && <p className="auth-message" role="status">{message}</p>}
-      {!isSupabaseConfigured && <p className="auth-setup-note">الحسابات لن تُنشأ فعليًا قبل توصيل قاعدة البيانات وإعداد مفاتيح الدخول.</p>}
-      <p className="auth-switch">{mode === 'login' ? 'لسه معندكش حساب؟' : 'عندك حساب بالفعل؟'} <button onClick={()=>{setMode(mode === 'login' ? 'signup' : 'login');setMessage('');}}>{mode === 'login' ? 'إنشاء حساب' : 'تسجيل الدخول'}</button></p>
+      {!isSupabaseConfigured && <p className="auth-setup-note">نظام الحسابات يحتاج إعداد مفاتيح Supabase.</p>}
+      <p className="auth-switch">{mode === 'login' ? 'لسه معندكش حساب؟' : 'عندك حساب بالفعل؟'} <button onClick={()=>switchMode(mode === 'login' ? 'signup' : 'login')}>{mode === 'login' ? 'إنشاء حساب' : 'تسجيل الدخول'}</button></p>
     </section>
   </div>;
 }
