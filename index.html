@@ -1,5 +1,32 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#090909"/><meta name="description" content="HAMO STORE - متجر الخدمات الرقمية والشحن"/><title>HAMO STORE</title></head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#090909"/>
+  <meta name="description" content="HAMO STORE - متجر الخدمات الرقمية والشحن"/>
+  <title>HAMO STORE</title>
+  <style>
+    html,body{margin:0;min-height:100%;background:#090909;color:#f6f4ef;font-family:Arial,sans-serif}
+    #boot-fallback{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+    #boot-fallback .mark{width:64px;height:64px;border:2px solid #d7a83f;border-radius:18px;display:grid;place-items:center;margin:0 auto 18px;color:#e4b84f;font-size:38px;font-weight:900}
+    #boot-fallback h1{font-size:28px;margin:0 0 10px}#boot-fallback p{color:#aaa;line-height:1.9;max-width:420px}
+  </style>
+</head>
+<body>
+  <div id="root">
+    <main id="boot-fallback">
+      <div><div class="mark">H</div><h1>HAMO STORE</h1><p>جاري تحميل المتجر…</p></div>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('error', function () {
+      var root=document.getElementById('root');
+      if(root && root.querySelector('#boot-fallback')) {
+        root.innerHTML='<main id="boot-fallback"><div><div class="mark">H</div><h1>HAMO STORE</h1><p>حصل خطأ أثناء تحميل واجهة المتجر. حدّث الصفحة بعد قليل.</p></div></main>';
+      }
+    });
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>
