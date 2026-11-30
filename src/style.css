@@ -154,3 +154,14 @@
 .status-action.danger{color:#ffaaa0;border-color:#a64c4c55}
 @media(max-width:760px){.service-admin{grid-template-columns:1fr}}
 @media(max-width:480px){.admin-tabs button{flex:1;padding:8px 6px;font-size:10px}.service-editor,.service-admin-list{padding:14px}.service-admin-row{align-items:flex-start;flex-direction:column}.service-admin-row>div:last-child{justify-content:flex-start}.service-editor-actions{flex-wrap:wrap}}
+
+/* Wallet and manual deposit workflow */
+.wallet-balance{display:grid;gap:6px;padding:22px 25px;margin:0 0 18px;border:1px solid #d7a83f66;border-radius:16px;background:radial-gradient(ellipse at 85% 20%,#b9852630,transparent 55%),linear-gradient(145deg,#201b11,#10100f)}
+.wallet-balance span{font-size:12px;color:#bdb29a}
+.wallet-balance strong{font-size:32px;color:#f0ce78}
+.wallet-balance small,.wallet-warning{font-size:10px;color:#999;line-height:1.8}
+.wallet-layout{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.wallet-ledger{margin-top:16px}
+.positive-amount{color:#9ad39b}.negative-amount{color:#f0a09a}
+@media(max-width:760px){.wallet-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.wallet-balance{padding:18px}.wallet-balance strong{font-size:27px}.wallet-layout{gap:12px}}
