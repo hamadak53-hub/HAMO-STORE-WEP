@@ -475,3 +475,27 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
  .catalog-empty{padding:26px 15px;margin-top:8px}
  .mobile-menu{max-height:calc(100dvh - 92px);overscroll-behavior:contain}
 }
+
+
+/* On small screens, keep contact actions in document flow so they never cover package buttons */
+@media(max-width:650px){
+  .floating-contacts{
+    position:static;
+    width:100%;
+    max-width:100%;
+    margin:22px auto 18px;
+    padding:0 14px;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .contact-link{
+    min-height:42px;
+    max-width:100%;
+    padding:8px 12px;
+    font-size:11px;
+  }
+}
