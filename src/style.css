@@ -129,3 +129,28 @@
 .status-action{border:1px solid #ffffff25;border-radius:20px;background:#ffffff08;color:#ddd;padding:5px 10px;font:600 10px 'Cairo',sans-serif}
 .status-action:hover{border-color:#d6ac4c;color:#f0ce78}
 @media(max-width:480px){.admin-order{padding:14px}.admin-order-actions{gap:5px}.status-action{font-size:9px;padding:5px 8px}}
+
+/* Admin service catalogue editor */
+.admin-tabs{display:flex;gap:9px;margin:0 0 20px;border-bottom:1px solid #ffffff1c;padding-bottom:12px}
+.admin-tabs button{border:1px solid #ffffff25;background:#ffffff08;color:#bbb;border-radius:9px;padding:9px 17px;font:700 12px 'Cairo',sans-serif}
+.admin-tabs button.active{background:#d8aa4220;border-color:#d7a83f;color:#f0ce78}
+.service-admin{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.service-editor,.service-admin-list{padding:19px;border:1px solid #ffffff1c;border-radius:15px;background:linear-gradient(145deg,#191711,#10100f)}
+.service-editor{display:grid;gap:11px}
+.service-editor h3,.service-admin-list h3{margin:0 0 6px;color:#f0ce78;font-size:16px}
+.service-editor label{display:grid;gap:5px;color:#bbb;font-size:11px}
+.service-editor input,.service-editor select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #ffffff25;border-radius:8px;background:#ffffff09;color:#fff;font:12px 'Cairo',sans-serif}
+.service-editor select option{background:#171511;color:#fff}
+.service-editor-actions{display:flex;gap:8px;align-items:center}
+.service-editor-actions .order-submit{flex:1}
+.service-admin-list{display:grid;gap:10px}
+.service-admin-list>p{color:#999;font-size:12px}
+.service-admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff05}
+.service-admin-row>div:first-child{display:grid;gap:5px;min-width:0}
+.service-admin-row b{font-size:12px;color:#eee}
+.service-admin-row strong{font-size:12px;color:#e8c56c}
+.service-admin-row small{font-size:10px;color:#888}
+.service-admin-row>div:last-child{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.status-action.danger{color:#ffaaa0;border-color:#a64c4c55}
+@media(max-width:760px){.service-admin{grid-template-columns:1fr}}
+@media(max-width:480px){.admin-tabs button{flex:1;padding:8px 6px;font-size:10px}.service-editor,.service-admin-list{padding:14px}.service-admin-row{align-items:flex-start;flex-direction:column}.service-admin-row>div:last-child{justify-content:flex-start}.service-editor-actions{flex-wrap:wrap}}
