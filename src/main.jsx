@@ -29,3 +29,4 @@ return <div className="app">
 <section className="support wrap" id="support"><div><div className="eyebrow">محتاج مساعدة؟</div><h2>إحنا معاك خطوة بخطوة</h2><p>فريق الدعم هيساعدك في الاستفسارات ومتابعة الطلبات.</p></div><a className="primary" href="https://t.me/HamoCoinsStoreBot" target="_blank" rel="noreferrer">تواصل عبر تيليجرام <ArrowLeft size={18}/></a></section></main>
 <footer className="wrap"><a className="brand" href="#"><span className="brand-mark">H</span><span>HAMO <b>STORE</b><small>YOUR DIGITAL MARKET</small></span></a><span>© {new Date().getFullYear()} HAMO STORE. جميع الحقوق محفوظة.</span></footer>{authOpen && <AuthModal onClose={() => setAuthOpen(false)} onSignedIn={(nextUser) => { setUser(nextUser); setAuthOpen(false); }}/>}</div>}
 createRoot(document.getElementById('root')).render(<App/>);
+window.__HAMO_APP_MOUNTED__?.();
