@@ -787,3 +787,25 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
 .admin-order-search input:focus{border-color:#d7a83f;box-shadow:0 0 0 3px rgba(215,168,63,.12)}
 .admin-order-search span{flex:none;color:#c7ad70;font-size:11px}
 @media(max-width:520px){.admin-order-search{align-items:stretch;flex-direction:column;gap:5px}.admin-order-search span{text-align:right}}
+
+
+/* Admin customer directory and purchase history */
+.admin-customers{display:grid;gap:12px}
+.admin-customer-toolbar{display:flex;align-items:center;gap:12px;direction:rtl;margin-bottom:4px}
+.admin-customer-toolbar input{flex:1;min-width:0;min-height:44px;padding:10px 13px;border:1px solid rgba(233,189,89,.28);border-radius:10px;background:#171a1f;color:#f4f0e7;font:inherit}
+.admin-customer-toolbar span{color:#d7b967;font-size:12px;white-space:nowrap}
+.admin-customer-card{padding:16px;border:1px solid rgba(233,189,89,.2);border-radius:14px;background:linear-gradient(145deg,rgba(35,39,45,.94),rgba(17,20,24,.98));direction:rtl}
+.admin-customer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.admin-customer-head>div{display:grid;gap:4px;min-width:0}
+.admin-customer-head b{color:#f4dfad;font-size:15px}
+.admin-customer-head small,.admin-customer-id{color:#aeb2b9;font-size:11px;overflow-wrap:anywhere}
+.admin-customer-head>strong{color:#e9c36a;white-space:nowrap;font-size:13px}
+.admin-customer-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.admin-customer-metrics span{padding:5px 9px;border-radius:20px;background:rgba(233,189,89,.09);color:#d6c18e;font-size:10px}
+.admin-customer-history{display:grid;border-top:1px solid rgba(255,255,255,.08)}
+.admin-customer-history>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e9e4d9;font-size:12px}
+.admin-customer-history>div>span:first-child{display:grid;gap:4px}
+.admin-customer-history small{color:#999;font-size:10px}
+.admin-customer-order-right{display:grid;justify-items:end;gap:4px;white-space:nowrap}
+.admin-customer-order-right b{color:#f0d48f}
+@media(max-width:520px){.admin-customer-card{padding:12px}.admin-customer-history>div{align-items:flex-start}.admin-customer-metrics{gap:5px}}
