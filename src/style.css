@@ -734,3 +734,30 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
 /* Binance P2P pricing admin controls */
 .pricing-toggle{display:flex!important;align-items:center;gap:10px;flex-direction:row!important;padding:10px 12px;border:1px solid #d7a83f44;border-radius:9px;background:#d8aa4210;color:#e7d39e!important}
 .pricing-toggle input{width:18px;height:18px;accent-color:#d7a83f;flex:none}
+
+
+/* Customer account overview cards */
+.customer-order-summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:0 0 20px;
+}
+.customer-order-summary article{
+  display:grid;
+  gap:5px;
+  min-height:88px;
+  align-content:center;
+  padding:15px 18px;
+  border:1px solid rgba(233,189,89,.2);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(35,39,45,.94),rgba(17,20,24,.98));
+}
+.customer-order-summary strong{color:#f2d48e;font-size:25px;line-height:1.2}
+.customer-order-summary span{color:#aeb2b9;font-size:11px}
+@media(max-width:520px){
+  .customer-order-summary{gap:7px}
+  .customer-order-summary article{min-height:76px;padding:10px 7px;text-align:center}
+  .customer-order-summary strong{font-size:20px}
+  .customer-order-summary span{font-size:9px}
+}
