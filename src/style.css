@@ -771,3 +771,11 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
 .wallet-overview-card>small{color:#8f969f;font-size:10px}
 .wallet-overview-primary{border-color:rgba(233,189,89,.48);background:linear-gradient(130deg,rgba(215,168,63,.16),rgba(17,20,24,.98))}
 @media(max-width:600px){.wallet-overview{grid-template-columns:1fr;gap:8px}.wallet-overview-card{min-height:86px;padding:13px 15px}.wallet-overview-card>strong{font-size:22px}}
+
+
+/* Admin order dashboard summary */
+.admin-order-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.admin-order-summary article{display:grid;gap:5px;min-height:82px;align-content:center;padding:13px 15px;border:1px solid rgba(233,189,89,.2);border-radius:12px;background:linear-gradient(145deg,rgba(35,39,45,.94),rgba(17,20,24,.98));direction:rtl}
+.admin-order-summary strong{color:#f2d48e;font-size:23px;line-height:1.2}
+.admin-order-summary span{color:#aeb2b9;font-size:11px}
+@media(max-width:620px){.admin-order-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-order-summary article{min-height:72px;padding:10px}.admin-order-summary strong{font-size:20px}.admin-order-summary span{font-size:10px}}
