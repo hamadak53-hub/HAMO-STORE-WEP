@@ -779,3 +779,11 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
 .admin-order-summary strong{color:#f2d48e;font-size:23px;line-height:1.2}
 .admin-order-summary span{color:#aeb2b9;font-size:11px}
 @media(max-width:620px){.admin-order-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-order-summary article{min-height:72px;padding:10px}.admin-order-summary strong{font-size:20px}.admin-order-summary span{font-size:10px}}
+
+
+/* Admin order search */
+.admin-order-search{display:flex;align-items:center;gap:12px;margin:0 0 14px;direction:rtl}
+.admin-order-search input{flex:1;min-width:0;min-height:46px;padding:10px 14px;border:1px solid rgba(233,189,89,.28);border-radius:11px;background:#171a1f;color:#f4f0e7;font:inherit;outline:none}
+.admin-order-search input:focus{border-color:#d7a83f;box-shadow:0 0 0 3px rgba(215,168,63,.12)}
+.admin-order-search span{flex:none;color:#c7ad70;font-size:11px}
+@media(max-width:520px){.admin-order-search{align-items:stretch;flex-direction:column;gap:5px}.admin-order-search span{text-align:right}}
