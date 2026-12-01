@@ -761,3 +761,13 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
   .customer-order-summary strong{font-size:20px}
   .customer-order-summary span{font-size:9px}
 }
+
+
+/* Customer wallet overview cards */
+.wallet-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.wallet-overview-card{display:grid;gap:7px;align-content:center;min-height:112px;padding:17px 19px;border:1px solid rgba(233,189,89,.22);border-radius:14px;background:linear-gradient(145deg,rgba(35,39,45,.96),rgba(17,20,24,.99));direction:rtl;text-align:right}
+.wallet-overview-card>span{color:#b9bec5;font-size:12px}
+.wallet-overview-card>strong{color:#f3d68f;font-size:25px;line-height:1.3;overflow-wrap:anywhere}
+.wallet-overview-card>small{color:#8f969f;font-size:10px}
+.wallet-overview-primary{border-color:rgba(233,189,89,.48);background:linear-gradient(130deg,rgba(215,168,63,.16),rgba(17,20,24,.98))}
+@media(max-width:600px){.wallet-overview{grid-template-columns:1fr;gap:8px}.wallet-overview-card{min-height:86px;padding:13px 15px}.wallet-overview-card>strong{font-size:22px}}
