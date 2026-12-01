@@ -857,3 +857,54 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .floating-contacts{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:420px){.client-dashboard{padding:13px}.client-stat-card strong{font-size:18px}.client-quick-links button,.client-quick-links a{padding:9px 10px}}
+
+/* Refined mobile admin workspace and compact catalogue cards */
+@media(max-width:760px){
+ .account-dashboard{padding:22px 0 38px;min-height:60vh}
+ .account-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:17px}
+ .account-heading h2{font-size:24px}
+ .account-heading .secondary{width:100%;text-align:center}
+ .admin-tabs{display:flex;flex-wrap:nowrap;gap:7px;margin:0 -2px 16px;padding:0 2px 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b88936 transparent}
+ .admin-tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 13px;font-size:11px}
+ .admin-order-list,.admin-customers,.service-admin-list,.service-editor{min-width:0}
+ .admin-order{padding:13px;border-radius:13px}
+ .admin-order-top{align-items:flex-start;gap:8px}
+ .admin-order-top b{font-size:12px;line-height:1.7}
+ .admin-order-top strong{white-space:nowrap;font-size:12px}
+ .admin-order-actions{display:flex;flex-wrap:wrap;gap:6px}
+ .admin-order-actions .status-action{min-height:34px;padding:7px 10px;font-size:10px}
+ .service-admin{grid-template-columns:minmax(0,1fr);gap:12px}
+ .service-editor,.service-admin-list{padding:14px;border-radius:14px}
+ .service-admin-row{gap:10px}
+ .service-admin-row>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
+ .service-admin-row .status-action{min-height:34px}
+ .wallet-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .wallet-overview-card{min-width:0}
+ .wallet-overview-card:first-child{grid-column:1/-1}
+ .order-history{border-radius:14px}
+ .history-row{align-items:flex-start;flex-direction:column;padding:14px}
+ .history-row-main{width:100%;display:flex;justify-content:space-between;gap:10px}
+ .history-row-price{align-items:flex-end;text-align:left}
+ .catalog-tools{padding:12px;margin-bottom:17px}
+ .catalog-tool-row{align-items:stretch;flex-direction:column}
+ .catalog-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
+ .catalog-filters::-webkit-scrollbar{display:none}
+ .catalog-filters button{flex:0 0 auto;white-space:nowrap}
+ .catalog-sort{width:100%;min-height:42px}
+ .package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .package-card{padding:13px;border-radius:12px}
+ .package-card>strong{font-size:18px}
+ .catalog-heading{gap:10px}
+ .catalog-heading h3{font-size:15px}
+}
+@media(max-width:420px){
+ .admin-order-summary article{min-width:0}
+ .admin-order-summary strong{font-size:18px}
+ .admin-tabs button{padding:8px 11px}
+ .package-card{padding:11px}
+ .package-card>span{font-size:11px}
+ .package-card>strong{font-size:16px}
+ .package-order{font-size:10px}
+ .wallet-overview-card{padding:12px}
+ .wallet-overview-card>strong{font-size:19px}
+}
