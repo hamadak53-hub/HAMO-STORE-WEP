@@ -933,3 +933,23 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .package-card>strong{font-size:20px}
  .package-card-description{font-size:9px}
 }
+
+
+/* Wallet deposit page: inspired by the supplied SMM reference */
+.wallet-top-balance{grid-template-columns:minmax(0,1fr);max-width:100%;margin-bottom:20px}
+.wallet-top-balance .wallet-overview-card{min-height:118px}
+.wallet-deposit-form{gap:15px}
+.wallet-step-title{display:flex;align-items:center;gap:11px;margin:5px 0 2px}
+.wallet-step-title i{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(145deg,#f5a623,#e87918);color:#17120a;font-style:normal;font-weight:900}
+.wallet-step-title h3{margin:0;color:#f4eee3;font-size:19px}
+.wallet-payment-details{display:grid;gap:12px;padding:15px;border:1px solid #d58b3238;border-radius:16px;background:linear-gradient(145deg,#211d1b,#171922)}
+.wallet-rate-note{display:grid;gap:4px}.wallet-rate-note b{color:#e8bb63;font-size:15px}.wallet-rate-note span{color:#a9abb4;font-size:12px}
+.wallet-copy-number{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border:1px solid #d58b3270;border-radius:13px;background:#0e1015}
+.wallet-copy-number strong{font-size:clamp(19px,4vw,26px);letter-spacing:2px;color:#fff;direction:ltr}
+.wallet-copy-number button{min-width:94px;padding:11px 13px;border:0;border-radius:10px;background:linear-gradient(120deg,#16b981,#07966d);color:white;font:800 12px 'Cairo',sans-serif}
+.wallet-payment-instructions{padding:12px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;color:#c6c8ce;font-size:12px;line-height:1.9}
+.wallet-payment-instructions b{color:#f1d18b}.wallet-payment-instructions ol{margin:7px 0 0;padding-right:20px}
+.wallet-other-method-note{padding:13px;border:1px dashed #d58b3266;border-radius:12px;background:#d58b3210;color:#e8bd76;font-size:12px;line-height:1.8}
+.wallet-deposit-form label{gap:7px}
+.wallet-deposit-form input,.wallet-deposit-form select{min-height:48px}
+@media(max-width:600px){.wallet-copy-number{gap:7px;padding:8px}.wallet-copy-number strong{font-size:19px;letter-spacing:1.3px}.wallet-copy-number button{min-width:82px;padding:10px 8px}.wallet-step-title h3{font-size:17px}.wallet-payment-details{padding:12px}}
