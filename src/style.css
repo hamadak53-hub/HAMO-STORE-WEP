@@ -809,3 +809,5 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
 .admin-customer-order-right{display:grid;justify-items:end;gap:4px;white-space:nowrap}
 .admin-customer-order-right b{color:#f0d48f}
 @media(max-width:520px){.admin-customer-card{padding:12px}.admin-customer-history>div{align-items:flex-start}.admin-customer-metrics{gap:5px}}
+
+.catalog-live-note{display:block;margin-top:6px;color:#d6ac4c;font-size:10px}
