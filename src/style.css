@@ -908,3 +908,28 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .wallet-overview-card{padding:12px}
  .wallet-overview-card>strong{font-size:19px}
 }
+
+/* Premium SMM-style catalogue cards */
+.catalog-heading{align-items:center;gap:13px;padding:3px 2px 15px}
+.catalog-heading .service-icon{width:48px;height:48px;flex:none;border-radius:15px;background:linear-gradient(145deg,#dcb45125,#dcb4510b);border:1px solid #dcb45138;color:#e7bd60}
+.catalog-group-meta{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.catalog-group-meta span{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#d9ad50}
+.catalog-group-meta small{color:#858995;font-size:10px}
+.package-card{position:relative;overflow:hidden;gap:10px;padding:16px;border-color:#ffffff15;background:linear-gradient(150deg,#20232b,#15171d 75%);box-shadow:0 8px 20px #0002}
+.package-card:after{content:"";position:absolute;top:0;right:0;width:38px;height:3px;background:#d8aa45;border-radius:0 0 0 8px}
+.package-card-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.package-card-top>span{font-size:12px;font-weight:800;color:#eee}
+.package-card-top small{display:inline-flex;align-items:center;gap:5px;color:#55d5a2;font-size:9px;white-space:nowrap}
+.package-card-top small i{width:6px;height:6px;border-radius:50%;background:#55d5a2;box-shadow:0 0 8px #55d5a288}
+.package-card-description{margin:0;color:#9297a2;font-size:10px;line-height:1.7}
+.package-card>strong{font-size:23px;color:#efc76d;letter-spacing:.1px}
+.package-card>strong i{font-size:10px;font-style:normal;color:#b4b6bf;font-weight:600}
+.package-order{border-top:1px solid #ffffff16;padding-top:11px}
+.package-order:hover{color:#ffe19a}
+@media(max-width:760px){
+ .catalog-heading{padding-bottom:12px}
+ .catalog-heading .service-icon{width:43px;height:43px}
+ .package-card{padding:13px;gap:8px}
+ .package-card>strong{font-size:20px}
+ .package-card-description{font-size:9px}
+}
