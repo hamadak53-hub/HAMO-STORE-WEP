@@ -953,3 +953,21 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .wallet-deposit-form label{gap:7px}
 .wallet-deposit-form input,.wallet-deposit-form select{min-height:48px}
 @media(max-width:600px){.wallet-copy-number{gap:7px;padding:8px}.wallet-copy-number strong{font-size:19px;letter-spacing:1.3px}.wallet-copy-number button{min-width:82px;padding:10px 8px}.wallet-step-title h3{font-size:17px}.wallet-payment-details{padding:12px}}
+
+
+/* Expanded customer dashboard inspired by premium SMM client panels */
+.client-contact-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.client-contact-shortcuts a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:9px 12px;border:1px solid #ffffff16;border-radius:14px;background:#1b1e28;color:#e8e8ed;font-size:12px;font-weight:800;text-decoration:none}
+.client-contact-shortcuts a:first-child{color:#b9f1dc}.client-contact-shortcuts i{width:8px;height:8px;border-radius:50%;background:#36d5a0;box-shadow:0 0 10px #36d5a0}
+.client-contact-shortcuts b{color:#e9bd5b}
+.member-progress-card{margin-top:15px;padding:17px 19px;border:1px solid #a17aff3b;border-radius:16px;background:linear-gradient(120deg,#211b32,#171923 65%);direction:rtl}
+.member-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.member-progress-head>div{display:grid;gap:4px}.member-progress-head small{color:#aaa2c6;font-size:10px}.member-progress-head strong{color:#d6b9ff;font-size:19px}.member-progress-head>span{color:#c5b0f0;font-size:11px}
+.member-progress-track{height:9px;margin:14px 0 9px;border-radius:20px;background:#ffffff13;overflow:hidden}.member-progress-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8b5cf6,#e4b7ff);transition:width .35s ease}
+.member-progress-foot{display:flex;justify-content:space-between;gap:10px;color:#9fa0ad;font-size:10px}.member-progress-foot b{color:#d8bdff;font-weight:700}
+.client-platform-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px;padding:10px;border:1px solid #ffffff15;border-radius:16px;background:#171a23}
+.client-platform-shortcuts button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:45px;padding:8px;border:1px solid #ffffff13;border-radius:12px;background:#20232e;color:#d5d7df;font:800 11px 'Cairo',sans-serif}
+.client-platform-shortcuts button.active{background:linear-gradient(110deg,#efbd54,#b98229);border-color:transparent;color:#17120a}
+.client-recent-orders{margin-top:17px;padding:17px;border:1px solid #ffffff16;border-radius:17px;background:#171a23;direction:rtl}
+.client-recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.client-recent-head>div{display:grid;gap:2px}.client-recent-head small{color:#d8ad4e;font-size:9px;letter-spacing:1.4px}.client-recent-head h3{margin:0;color:#f3eee5;font-size:17px}.client-recent-head button{border:0;background:transparent;color:#e7bd60;font:700 11px 'Cairo',sans-serif}
+.client-recent-orders>p{margin:8px 0;color:#a5a7b0;font-size:12px}.client-recent-orders article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff10}.client-recent-orders article>div{display:grid;gap:5px;min-width:0}.client-recent-orders article>div:last-child{justify-items:end;white-space:nowrap}.client-recent-orders article b{color:#eee;font-size:12px}.client-recent-orders article small{color:#9296a2;font-size:10px}.client-recent-orders article strong{color:#efc76d;font-size:12px}
+@media(max-width:760px){.client-contact-shortcuts{gap:7px}.client-contact-shortcuts a{min-height:44px;padding:7px 4px;font-size:10px}.member-progress-card{padding:14px}.member-progress-head>span{font-size:10px}.member-progress-foot{flex-direction:column;gap:5px}.client-platform-shortcuts{gap:6px;padding:8px}.client-platform-shortcuts button{min-height:42px;padding:6px 3px;font-size:10px}.client-recent-orders{padding:13px}.client-recent-orders article{align-items:flex-start}.client-recent-orders article b{font-size:11px}.client-recent-orders article strong{font-size:11px}}
