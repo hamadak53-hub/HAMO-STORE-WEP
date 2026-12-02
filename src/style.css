@@ -1581,3 +1581,24 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .provider-catalog-unified .smm-picker-trigger,.provider-catalog-unified .smm-form-field input{min-height:54px;font-size:13px}
  .provider-catalog-unified .smm-service-menu{max-height:320px}
 }
+
+/* Mobile dropdowns: keep every category/service option above the fixed navigation */
+@media(max-width:620px){
+  .provider-catalog-unified .smm-picker-field{position:relative;z-index:5}
+  .provider-catalog-unified .smm-picker-menu{
+    z-index:120;
+    max-height:min(34dvh,250px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  .provider-catalog-unified .smm-picker-menu.smm-service-menu{
+    max-height:min(40dvh,300px);
+  }
+  .provider-catalog-unified .smm-picker-menu>button{
+    min-height:52px;
+    padding:12px 14px;
+  }
+  .mobile-bottom-nav{z-index:150}
+}
