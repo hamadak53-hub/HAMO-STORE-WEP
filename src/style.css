@@ -1188,3 +1188,27 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-package-card .provider-detail-button{grid-area:button!important;width:100%!important;min-height:42px!important;margin-top:3px!important}
 .provider-load-more{border:1px solid rgba(218,181,103,.4)!important;border-radius:12px!important;padding:11px 18px!important;background:rgba(218,181,103,.08)!important;color:#e4c77f!important}
 @media(min-width:700px){.provider-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* HAMO STORE SMM panel catalogue */
+.smm-platform-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 1px 13px;margin:15px 0 8px;scrollbar-width:thin;scrollbar-color:#8b7047 transparent}
+.smm-platform-tabs button{flex:0 0 auto;min-width:88px;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(218,181,103,.2);border-radius:13px;background:rgba(255,255,255,.025);color:#d7d0c3;cursor:pointer}
+.smm-platform-tabs button>span{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:rgba(218,181,103,.1);color:#e6c77e;font-size:17px;font-weight:900}
+.smm-platform-tabs button b{font-size:.78rem;white-space:nowrap}
+.smm-platform-tabs button.active{border-color:#d7b66f;background:linear-gradient(130deg,rgba(218,181,103,.2),rgba(218,181,103,.06));color:#f2d99f;box-shadow:0 5px 18px rgba(0,0,0,.15)}
+.smm-results-head{display:flex;justify-content:space-between;align-items:center;margin:10px 2px;color:#a9a39a;font-size:.75rem}
+.smm-service-list{display:grid;gap:9px}
+.smm-service-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(130px,.8fr) minmax(125px,.65fr);align-items:center;gap:13px;padding:14px;border:1px solid rgba(218,181,103,.18);border-radius:15px;background:linear-gradient(115deg,rgba(31,29,24,.96),rgba(17,18,23,.98));min-width:0}
+.smm-service-main{display:flex;align-items:center;gap:11px;min-width:0}
+.smm-service-symbol{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:13px;border:1px solid rgba(218,181,103,.24);background:rgba(218,181,103,.09);color:#e7c77f;font-size:22px;font-weight:900}
+.smm-service-copy{display:grid;gap:4px;min-width:0}
+.smm-service-copy>b{font-size:.88rem;color:#f0e5cf;line-height:1.55}
+.smm-service-copy>small{font-size:.73rem;color:#a9aeb9;line-height:1.55}
+.smm-service-code{font-size:.66rem;color:#d0b77d;letter-spacing:.04em}
+.smm-service-stats{display:flex;flex-wrap:wrap;gap:7px}
+.smm-service-stats>span{display:grid;gap:3px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.035);font-size:.66rem;color:#aeb2bd}
+.smm-service-stats b{font-size:.78rem;color:#e8dfcf}
+.smm-service-action{display:grid;justify-items:stretch;gap:8px}
+.smm-service-action>strong{font-size:.75rem;text-align:center;color:#d9b978}
+.smm-service-action>button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid rgba(218,181,103,.35);border-radius:10px;background:rgba(218,181,103,.09);color:#ecd39b;font-weight:800;font-size:.77rem}
+@media(max-width:680px){.smm-service-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px}.smm-service-main{grid-column:1/-1}.smm-service-stats{grid-column:1;gap:5px}.smm-service-stats>span{padding:6px 8px}.smm-service-action{grid-column:2;grid-row:2;min-width:105px}.smm-service-action>strong{font-size:.67rem}.smm-service-action>button{min-height:36px}.smm-platform-tabs button{min-width:82px;padding:8px 10px}}
