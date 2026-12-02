@@ -1112,3 +1112,31 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .order-quantity-control button{width:38px;height:38px;border:1px solid rgba(217,184,108,.5);border-radius:10px;background:rgba(217,184,108,.1);color:#efc55d;font-size:24px}
 .order-quantity-control strong{font-size:1.25rem}.order-quantity-control small{color:var(--muted,#aaa);text-align:center}
 @media(max-width:560px){.home-redesign{padding-top:12px}.home-social-banner{min-height:135px;padding:14px}.home-social-orbit{transform:scale(.82);transform-origin:center right;margin-left:-12px}.home-social-banner b{font-size:1.05rem}.home-benefits{gap:6px}.home-benefits article{min-height:80px}.home-benefits strong{font-size:.67rem}.home-platform-grid{gap:7px}.home-platform-icon{width:43px;height:43px}.home-platform-grid b{font-size:.69rem}.home-popular-grid{gap:7px}.home-popular-grid article{padding:10px 6px}}
+
+
+/* HAMO STORE compact homepage — keep all store functionality intact */
+.home-redesign{padding-top:8px!important;padding-bottom:18px!important}
+.home-redesign-top{margin-bottom:10px!important}
+.home-wallet-card{min-height:76px!important;padding:12px 14px!important;margin-bottom:10px!important}
+.home-wallet-card strong{font-size:1.25rem!important}
+.home-social-banner{min-height:94px!important;padding:12px 16px!important;margin-bottom:10px!important}
+.home-social-banner b{font-size:1rem!important}
+.home-social-banner span{font-size:.76rem!important}
+.home-social-banner small{font-size:.68rem!important}
+.home-social-orbit{transform:scale(.72)!important;transform-origin:center right}
+.home-benefits{display:none!important}
+.home-section-heading{margin:13px 2px 9px!important}
+.home-section-heading h2{font-size:1rem!important}
+.home-platform-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}
+.home-platform-grid button{padding:7px 3px!important;border-radius:12px!important;gap:5px!important}
+.home-platform-grid button:nth-child(n+7){display:none!important}
+.home-platform-icon{width:37px!important;height:37px!important;border-radius:11px!important;font-size:22px!important}
+.home-platform-grid b{font-size:.7rem!important}
+.home-popular-heading,.home-popular-grid{display:none!important}
+@media(max-width:560px){
+ .home-redesign{padding-top:6px!important}
+ .home-wallet-card{min-height:68px!important}
+ .home-social-banner{min-height:82px!important}
+ .home-platform-grid{gap:6px!important}
+ .home-platform-icon{width:34px!important;height:34px!important}
+}
