@@ -1257,3 +1257,8 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .smm-form-charge{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0;padding:15px;border-radius:10px;background:rgba(218,181,103,.09);border:1px solid rgba(218,181,103,.24);color:#d8c8a7}
 .smm-form-charge strong{color:#e7c77e}
 .smm-order-form .provider-detail-note{display:block;margin-top:12px;line-height:1.7;color:#aaa092}
+
+
+.smm-form-field>select{width:100%;min-height:48px;padding:11px 13px;border:1px solid rgba(218,181,103,.25);border-radius:9px;background:#111318;color:#f4ead8;font:inherit}
+.smm-form-field>select:focus{outline:1px solid #d9b76e;border-color:#d9b76e}
+.smm-form-field>select option{background:#171717;color:#f4ead8}
