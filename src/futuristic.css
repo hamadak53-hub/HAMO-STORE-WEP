@@ -728,3 +728,89 @@ footer{color:#a99c82;border-top:1px solid #c6a76a35}footer .brand-mark{border-ra
     padding-left:12px!important;
   }
 }
+
+
+/* HAMO STORE — customer dashboard visual upgrade */
+.client-dashboard{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(205,169,102,.24)!important;
+  border-radius:25px!important;
+  background:radial-gradient(ellipse at 92% 0%,rgba(197,157,86,.12),transparent 32%),linear-gradient(145deg,#171614 0%,#0e0e0f 72%)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.client-dashboard-head{align-items:center!important;margin-bottom:17px!important}
+.client-dashboard-kicker{font-size:9px!important;letter-spacing:1.8px!important;color:#c9a66b!important}
+.client-dashboard-head h2{font-size:clamp(21px,3vw,29px)!important;line-height:1.45}
+.client-dashboard-head h2 em{color:#e3c58d!important}
+.client-dashboard-head p{font-size:12px!important;line-height:1.8;color:#99948a!important}
+.client-avatar{border-radius:16px!important;background:linear-gradient(145deg,#e2c58d,#9a7138)!important;color:#17130d!important;box-shadow:0 8px 24px rgba(191,151,77,.16)}
+.client-contact-shortcuts{gap:9px!important;margin-bottom:16px!important}
+.client-contact-shortcuts a{min-height:43px!important;border-radius:13px!important;background:rgba(255,255,255,.025)!important;border-color:rgba(207,174,111,.17)!important;color:#dfd2b9!important;transition:transform .18s,border-color .18s}
+.client-contact-shortcuts a:active{transform:scale(.98);border-color:#c9a66b!important}
+.client-stat-grid{gap:11px!important}
+.client-stat-card{min-height:142px!important;border-radius:18px!important;border-color:rgba(207,174,111,.17)!important;background:linear-gradient(145deg,rgba(196,157,88,.105),rgba(255,255,255,.018))!important;box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .18s,border-color .18s}
+button.client-stat-card:active{transform:scale(.985)}
+.client-stat-card:before{height:2px!important;opacity:.8}
+.client-stat-icon{width:39px!important;height:39px!important;border-radius:12px!important}
+.client-stat-card small{color:#aaa397!important;font-size:11px!important}
+.client-stat-card strong{color:#f1dfbb!important;font-size:23px!important}
+.client-stat-card strong i{color:#c2a574!important}
+.client-stat-card em{color:#b6a88e!important;font-size:10px!important;line-height:1.6}
+.member-progress-card{margin-top:14px!important;padding:16px 17px!important;border:1px solid rgba(203,169,105,.23)!important;border-radius:18px!important;background:linear-gradient(125deg,rgba(190,150,82,.13),rgba(255,255,255,.02))!important}
+.member-progress-head strong{color:#e3c58d!important}
+.member-progress-head small{color:#b8a98e!important}
+.member-progress-head>span{color:#c7b58f!important}
+.member-progress-track{height:8px!important;background:rgba(255,255,255,.09)!important}
+.member-progress-track i{background:linear-gradient(90deg,#98703b,#e5ca91)!important}
+.member-progress-foot{color:#aaa194!important;line-height:1.8}
+.member-progress-foot b{color:#e1c58f!important}
+.client-platform-shortcuts{margin-top:14px!important;padding:8px!important;gap:7px!important;border:1px solid rgba(203,169,105,.19)!important;border-radius:17px!important;background:rgba(255,255,255,.025)!important}
+.client-platform-shortcuts button{min-height:43px!important;border-radius:12px!important;border-color:rgba(203,169,105,.17)!important;background:rgba(255,255,255,.025)!important;color:#e3d7c0!important;font-size:11px!important}
+.client-platform-shortcuts button.active{background:linear-gradient(110deg,#b18b4e,#e4c88f)!important;color:#19140c!important}
+.client-quick-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:13px!important;overflow:visible!important;padding:0!important}
+.client-quick-links button,.client-quick-links a{min-width:0!important;min-height:47px!important;padding:8px 7px!important;white-space:normal!important;text-align:center!important;line-height:1.5!important;border-radius:13px!important;border-color:rgba(203,169,105,.2)!important;background:rgba(255,255,255,.025)!important;color:#e4d7be!important;font-size:10px!important}
+.client-quick-links button:first-child{background:linear-gradient(110deg,#b18b4e,#e4c88f)!important;color:#19140c!important}
+.client-recent-orders{margin-top:15px!important;padding:15px!important;border-radius:17px!important;border-color:rgba(203,169,105,.18)!important;background:rgba(255,255,255,.025)!important}
+.client-recent-head h3{font-size:17px!important}
+.client-recent-orders article{gap:9px!important}
+.client-recent-orders article b{line-height:1.7}
+@media(max-width:760px){
+  .client-dashboard{margin:12px 10px 22px!important;padding:13px!important;border-radius:20px!important}
+  .client-dashboard-head{gap:9px!important;margin-bottom:12px!important}
+  .client-dashboard-kicker{font-size:8px!important;letter-spacing:1.25px!important}
+  .client-dashboard-head h2{font-size:20px!important;margin:4px 0!important}
+  .client-dashboard-head p{font-size:10px!important;line-height:1.7}
+  .client-avatar{width:42px!important;height:42px!important;border-radius:13px!important}
+  .client-contact-shortcuts{gap:6px!important;margin-bottom:12px!important}
+  .client-contact-shortcuts a{min-height:40px!important;font-size:9px!important;gap:5px!important}
+  .client-stat-grid{gap:8px!important}
+  .client-stat-card{min-height:119px!important;padding:11px!important;gap:5px!important;border-radius:15px!important}
+  .client-stat-icon{width:33px!important;height:33px!important;border-radius:10px!important}
+  .client-stat-icon svg{width:17px!important;height:17px!important}
+  .client-stat-card small{font-size:10px!important}
+  .client-stat-card strong{font-size:19px!important}
+  .client-stat-card em{font-size:9px!important}
+  .member-progress-card{margin-top:11px!important;padding:12px!important;border-radius:15px!important}
+  .member-progress-head strong{font-size:17px!important}
+  .member-progress-head>span{font-size:9px!important}
+  .member-progress-track{margin:10px 0 7px!important}
+  .member-progress-foot{font-size:9px!important;gap:4px!important}
+  .client-platform-shortcuts{margin-top:11px!important;padding:6px!important;gap:5px!important}
+  .client-platform-shortcuts button{min-height:39px!important;padding:5px 2px!important;font-size:9px!important}
+  .client-quick-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important}
+  .client-quick-links button,.client-quick-links a{min-height:43px!important;padding:6px 4px!important;font-size:9px!important;gap:4px!important}
+  .client-quick-links svg{width:15px!important;height:15px!important;flex:none}
+  .client-recent-orders{margin-top:12px!important;padding:12px!important}
+  .client-recent-head h3{font-size:15px!important}
+  .client-recent-orders article{padding:10px 0!important}
+  .client-recent-orders article b{font-size:10px!important}
+  .client-recent-orders article small{font-size:9px!important}
+  .client-recent-orders article strong{font-size:10px!important}
+  .client-dashboard{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;margin-bottom:90px!important}
+}
+@media(max-width:360px){
+  .client-contact-shortcuts a{font-size:8px!important}
+  .client-quick-links button,.client-quick-links a{font-size:8px!important}
+  .client-stat-card strong{font-size:17px!important}
+}
