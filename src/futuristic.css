@@ -506,3 +506,21 @@ footer{color:#a99c82;border-top:1px solid #c6a76a35}footer .brand-mark{border-ra
   .mobile-menu.premium-sidebar.hamo-more-sheet .more-shortcut-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .mobile-menu.premium-sidebar.hamo-more-sheet .more-shortcut-grid button b{font-size:9px}
 }
+
+
+/* Fix: the sticky nav created an isolated stacking context that trapped the More sheet behind the page */
+@media(max-width:800px){
+  .nav:has(.hamo-more-sheet){
+    isolation:auto!important;
+    z-index:auto!important;
+  }
+  .mobile-menu-backdrop{
+    position:fixed!important;
+    inset:0!important;
+    z-index:99998!important;
+  }
+  .mobile-menu.premium-sidebar.hamo-more-sheet{
+    position:fixed!important;
+    z-index:99999!important;
+  }
+}
