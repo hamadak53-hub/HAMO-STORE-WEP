@@ -524,3 +524,59 @@ footer{color:#a99c82;border-top:1px solid #c6a76a35}footer .brand-mark{border-ra
     z-index:99999!important;
   }
 }
+
+
+/* HAMO STORE — compact, refined More sheet */
+@media(max-width:800px){
+  .mobile-menu.premium-sidebar.hamo-more-sheet{
+    width:min(100vw,560px)!important;
+    height:min(78dvh,710px)!important;
+    max-height:calc(100dvh - 64px - env(safe-area-inset-top,0px))!important;
+    padding:8px 17px calc(8px + env(safe-area-inset-bottom,0px))!important;
+    border-radius:25px 25px 0 0!important;
+    box-shadow:0 -18px 65px rgba(0,0,0,.62),0 0 35px rgba(193,155,89,.08)!important;
+  }
+  .hamo-more-sheet .more-sheet-handle{width:42px;height:4px;margin-bottom:10px}
+  .hamo-more-sheet .more-sheet-head{padding:0 2px 10px!important}
+  .hamo-more-sheet .more-sheet-head small{font-size:8px;letter-spacing:1.5px}
+  .hamo-more-sheet .more-sheet-head h2{font-size:22px;margin-top:2px}
+  .hamo-more-sheet .more-sheet-head .sidebar-close{width:33px;height:33px;font-size:20px}
+  .hamo-more-sheet .more-account-card,.hamo-more-sheet .more-guest-card{padding:11px 12px;border-radius:16px}
+  .hamo-more-sheet .more-avatar{width:39px;height:39px;border-radius:12px;font-size:18px}
+  .hamo-more-sheet .more-account-copy strong{font-size:13px}
+  .hamo-more-sheet .more-account-copy small{font-size:10px}
+  .hamo-more-sheet .more-account-id{font-size:9px}
+  .hamo-more-sheet .more-balance-row{margin-top:9px;padding-top:9px}
+  .hamo-more-sheet .more-balance-row small{font-size:10px}
+  .hamo-more-sheet .more-balance-row strong{font-size:16px}
+  .hamo-more-sheet .more-balance-row>button,.hamo-more-sheet .more-guest-card>button{padding:8px 10px;font-size:11px}
+  .hamo-more-sheet .more-sheet-scroll{padding:2px 1px 10px!important}
+  .hamo-more-sheet .more-section{padding-top:12px}
+  .hamo-more-sheet .more-section-title{font-size:12px;margin-bottom:8px}
+  .hamo-more-sheet .more-section-title span{font-size:7px;letter-spacing:1.4px}
+  .hamo-more-sheet .more-shortcut-grid{gap:7px}
+  .hamo-more-sheet .more-shortcut-grid button{gap:5px;padding:8px 2px 7px;border-radius:13px}
+  .hamo-more-sheet .more-shortcut-grid button>span{width:36px;height:36px;border-radius:11px}
+  .hamo-more-sheet .more-shortcut-grid button>span svg{width:18px;height:18px}
+  .hamo-more-sheet .more-shortcut-grid button b{font-size:9px}
+  .hamo-more-sheet .more-feature-list{gap:5px}
+  .hamo-more-sheet .more-feature-list>a,.hamo-more-sheet .more-feature-list>button{padding:9px 11px;border-radius:12px;gap:9px}
+  .hamo-more-sheet .more-feature-list>a>svg:first-child,.hamo-more-sheet .more-feature-list>button>svg:first-child{width:17px;height:17px}
+  .hamo-more-sheet .more-feature-list b{font-size:11px}
+  .hamo-more-sheet .more-feature-list small{font-size:9px}
+  .hamo-more-sheet .more-preference-row,.hamo-more-sheet .more-preference-pair>div{padding:9px 10px;border-radius:12px}
+  .hamo-more-sheet .more-preference-row b,.hamo-more-sheet .more-preference-pair b{font-size:11px}
+  .hamo-more-sheet .more-preference-pair{gap:6px;margin-top:6px}
+  .hamo-more-sheet .more-sheet-footer{padding-top:8px;gap:6px}
+  .hamo-more-sheet .more-logout{min-height:39px;font-size:12px;border-radius:11px}
+  .hamo-more-sheet .more-sheet-footer small{font-size:8px}
+}
+@media(max-width:390px){
+  .mobile-menu.premium-sidebar.hamo-more-sheet{height:min(76dvh,660px)!important;padding-right:13px!important;padding-left:13px!important}
+  .hamo-more-sheet .more-shortcut-grid{gap:5px}
+  .hamo-more-sheet .more-shortcut-grid button>span{width:33px;height:33px}
+  .hamo-more-sheet .more-shortcut-grid button b{font-size:8px}
+}
+@media(min-width:801px){
+  .mobile-menu.premium-sidebar.hamo-more-sheet{width:min(430px,calc(100vw - 36px));height:min(82vh,760px)}
+}
