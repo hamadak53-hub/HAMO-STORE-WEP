@@ -1001,3 +1001,23 @@ button.client-stat-card:active{transform:scale(.985)}
  .profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .profile-actions button{padding:9px 7px;font-size:11px}
 }
+
+
+/* Customer profile editing controls */
+.profile-edit-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.profile-edit-toolbar button{min-height:40px;padding:9px 15px}
+.profile-edit-toolbar small{color:#d8bd88;font-size:12px}
+.profile-edit-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:17px;margin:12px 0 16px;border:1px solid rgba(205,169,102,.25);border-radius:17px;background:rgba(255,255,255,.025)}
+.profile-edit-form label{display:grid;gap:7px;color:#c6b99f;font-size:12px}
+.profile-edit-form input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid rgba(205,169,102,.25);border-radius:11px;background:#111;color:#f4e7d0;font:inherit}
+.profile-edit-form>div{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+.profile-edit-form button{min-height:42px;padding:9px 16px}
+.profile-readonly-note{font-size:9px!important;color:#827b70!important;margin-top:4px}
+@media(max-width:700px){
+ .profile-edit-form{grid-template-columns:1fr;gap:10px;padding:12px}
+ .profile-edit-form>div{grid-column:auto}
+ .profile-edit-form input{font-size:16px}
+ .profile-edit-toolbar{align-items:flex-start}
+ .profile-edit-toolbar button{font-size:11px}
+ .profile-edit-toolbar small{font-size:10px}
+}
