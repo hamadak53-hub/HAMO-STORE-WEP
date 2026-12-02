@@ -1262,3 +1262,26 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .smm-form-field>select{width:100%;min-height:48px;padding:11px 13px;border:1px solid rgba(218,181,103,.25);border-radius:9px;background:#111318;color:#f4ead8;font:inherit}
 .smm-form-field>select:focus{outline:1px solid #d9b76e;border-color:#d9b76e}
 .smm-form-field>select option{background:#171717;color:#f4ead8}
+
+
+/* Reference-style SMM order panel */
+.smm-order-form{background:#fff!important;color:#333!important;border:1px solid #e4e4e4!important;border-radius:14px!important;box-shadow:0 12px 40px #0005!important;max-width:560px!important;width:min(94vw,560px)!important;max-height:88vh!important;overflow-y:auto!important;padding:22px!important;text-align:left!important}
+.smm-order-form .eyebrow{color:#777!important;font-size:11px!important;letter-spacing:.06em}
+.smm-order-form>h2{color:#30343b!important;text-align:left!important;font-size:22px!important;margin:6px 0 18px!important}
+.smm-order-form>h2 em{color:#b48b3c!important}
+.smm-order-form .order-close{color:#555!important;background:#f4f4f4!important}
+.smm-order-form .smm-form-field{display:grid!important;gap:7px!important;margin:13px 0!important;color:#333!important;font-size:14px!important;font-weight:600!important;text-align:left!important}
+.smm-order-form .smm-form-field>input,.smm-order-form .smm-form-field>select{width:100%!important;min-height:48px!important;padding:11px 13px!important;border:1px solid #d9dce1!important;border-radius:5px!important;background:#fff!important;color:#343a40!important;font:inherit!important;box-sizing:border-box!important;text-align:left!important}
+.smm-order-form .smm-form-field>input[readonly]{background:#fff!important;color:#343a40!important}
+.smm-order-form .smm-form-field>input:focus,.smm-order-form .smm-form-field>select:focus{outline:1px solid #337ab7!important;border-color:#337ab7!important}
+.smm-order-form .smm-form-field>select option{background:#fff!important;color:#333!important}
+.smm-order-form .smm-form-field>small{color:#888!important;font-size:12px!important;font-weight:400!important}
+.smm-order-form .smm-form-description{margin:14px 0!important;padding:14px!important;border:1px solid #e3e5e8!important;border-radius:5px!important;background:#f8f9fa!important;color:#444!important}
+.smm-order-form .smm-form-description>b{display:block!important;color:#333!important;margin-bottom:8px!important}
+.smm-order-form .smm-form-description>p{margin:0!important;white-space:pre-line!important;line-height:1.7!important;font-size:13px!important;color:#555!important}
+.smm-order-form .smm-form-limits{display:none!important}
+.smm-order-form .smm-form-charge{display:grid!important;gap:7px!important;justify-content:stretch!important;align-items:start!important;margin:14px 0!important;padding:0!important;border:0!important;background:transparent!important;color:#333!important}
+.smm-order-form .smm-form-charge strong{display:block!important;min-height:46px!important;padding:11px 13px!important;border:1px solid #d9dce1!important;border-radius:5px!important;background:#fff!important;color:#333!important;font-weight:500!important}
+.smm-order-form .package-order{width:auto!important;min-width:110px!important;align-self:flex-start!important;border-radius:5px!important;background:#337ab7!important;color:white!important;padding:11px 20px!important}
+.smm-order-form .provider-detail-note{display:block!important;margin-top:10px!important;line-height:1.6!important;color:#888!important;font-size:11px!important}
+@media(max-width:600px){.smm-order-form{padding:17px!important;width:calc(100vw - 28px)!important;max-height:84vh!important}.smm-order-form>h2{font-size:20px!important}}
