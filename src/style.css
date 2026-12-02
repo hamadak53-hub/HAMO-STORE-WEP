@@ -1055,3 +1055,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-detail-label input{width:100%;padding:13px 14px;border:1px solid rgba(217,184,108,.25);border-radius:12px;background:rgba(0,0,0,.2);color:inherit;font:inherit}
 .provider-detail-note{display:block;margin-top:12px;line-height:1.7}
 @media(max-width:640px){.platform-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}.platform-picker button{min-height:82px}.platform-glyph{width:38px;height:38px}}
+
+/* Keep the catalogue focused: search directly above platform selection. */
+.compact-catalog-search{margin:0 0 18px;padding:0;border:0;background:transparent;}
+.compact-catalog-search .catalog-search{width:100%;}
