@@ -1149,3 +1149,24 @@ button.client-stat-card{font:inherit;cursor:pointer}
 
 /* Hide the unapproved imported provider cards until their pricing and presentation are ready */
 .provider-catalog-unified{display:none!important}
+
+
+/* Professional SMM-style order form */
+.order-backdrop{align-items:flex-start!important;padding:18px 12px 110px!important;overflow-y:auto!important}
+.order-modal{width:min(100%,620px)!important;max-height:none!important;margin:0 auto!important;border:1px solid rgba(221,181,99,.32)!important;border-radius:22px!important;background:linear-gradient(160deg,#191a23 0%,#111116 72%)!important;box-shadow:0 24px 80px rgba(0,0,0,.58)!important;padding:22px!important}
+.order-modal h2{font-size:1.55rem!important;margin:8px 0!important}
+.order-intro{font-size:.9rem!important;line-height:1.8!important;color:#aaa!important}
+.lux-order-summary{border:1px solid rgba(218,181,103,.25)!important;border-radius:17px!important;background:rgba(255,255,255,.025)!important;padding:15px!important}
+.lux-order-product{align-items:flex-start!important}
+.lux-product-copy{display:grid!important;gap:5px!important}
+.lux-field-caption{font-size:.72rem!important;color:#c6a96d!important}
+.lux-order-description{margin:12px 0 0!important;padding:12px!important;border:1px solid rgba(218,181,103,.2)!important;border-radius:12px!important;color:#c5c5ce!important;font-size:.84rem!important;line-height:1.8!important}
+.order-form{margin-top:15px!important}
+.order-form-section{border:1px solid rgba(218,181,103,.22)!important;border-radius:17px!important;padding:15px!important;background:rgba(255,255,255,.018)!important}
+.order-form-grid{display:grid!important;grid-template-columns:1fr!important;gap:13px!important}
+.order-form-grid label,.coupon-entry label{display:grid!important;gap:7px!important;color:#e9dfc9!important;font-weight:700!important;font-size:.88rem!important}
+.order-form-grid input,.order-form-grid textarea,.coupon-entry input{width:100%!important;min-height:48px!important;border:1px solid rgba(210,210,220,.17)!important;border-radius:12px!important;background:#101117!important;color:#fff!important;padding:12px 14px!important;outline:none!important}
+.order-form-grid input:focus,.order-form-grid textarea:focus,.coupon-entry input:focus{border-color:#d9b66d!important;box-shadow:0 0 0 3px rgba(217,182,109,.1)!important}
+.order-quantity-control{background:#111218!important;border-color:rgba(218,181,103,.25)!important}
+.order-submit{width:100%!important;min-height:52px!important;border-radius:13px!important;background:linear-gradient(110deg,#e8c477,#c99a43)!important;color:#17130c!important;font-weight:900!important}
+@media(max-width:560px){.order-backdrop{padding:10px 9px 100px!important}.order-modal{padding:16px!important;border-radius:18px!important}.order-stepper{gap:7px!important}.lux-order-summary-head{gap:8px!important}.lux-summary-status{font-size:.65rem!important}}
