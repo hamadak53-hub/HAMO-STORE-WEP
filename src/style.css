@@ -1145,3 +1145,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
 /* Hide supplier inventory figures from the customer-facing catalog */
 .provider-catalog-count,
 .provider-catalog-meta{display:none!important}
+
+
+/* Hide the unapproved imported provider cards until their pricing and presentation are ready */
+.provider-catalog-unified{display:none!important}
