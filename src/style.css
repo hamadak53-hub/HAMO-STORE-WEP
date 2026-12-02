@@ -1285,27 +1285,3 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .smm-order-form .package-order{width:auto!important;min-width:110px!important;align-self:flex-start!important;border-radius:5px!important;background:#337ab7!important;color:white!important;padding:11px 20px!important}
 .smm-order-form .provider-detail-note{display:block!important;margin-top:10px!important;line-height:1.6!important;color:#888!important;font-size:11px!important}
 @media(max-width:600px){.smm-order-form{padding:17px!important;width:calc(100vw - 28px)!important;max-height:84vh!important}.smm-order-form>h2{font-size:20px!important}}
-
-
-/* Keep HAMO STORE original dark-and-gold identity; use dropdown selectors */
-.smm-order-form{background:#111318!important;color:#f4ead8!important;border:1px solid rgba(218,181,103,.3)!important;box-shadow:0 12px 40px #0008!important}
-.smm-order-form .eyebrow{color:#d9b76e!important}
-.smm-order-form>h2{color:#f4ead8!important}
-.smm-order-form>h2 em{color:#e2bd70!important}
-.smm-order-form .order-close{color:#f4ead8!important;background:rgba(255,255,255,.07)!important}
-.smm-order-form .smm-form-field{color:#d8c8a7!important}
-.smm-order-form .smm-form-field>input,.smm-order-form .smm-form-field>select{border:1px solid rgba(218,181,103,.3)!important;background:#191a1e!important;color:#f4ead8!important;text-align:right!important}
-.smm-order-form .smm-form-field>input[readonly]{background:rgba(255,255,255,.045)!important;color:#e8d5ac!important}
-.smm-order-form .smm-form-field>input:focus,.smm-order-form .smm-form-field>select:focus{outline:1px solid #d9b76e!important;border-color:#d9b76e!important}
-.smm-order-form .smm-form-field>select option{background:#191a1e!important;color:#f4ead8!important}
-.smm-order-form .smm-form-field>small{color:#aaa092!important}
-.smm-order-form .smm-form-description{border:1px solid rgba(218,181,103,.2)!important;background:rgba(255,255,255,.035)!important;color:#ddd3c2!important}
-.smm-order-form .smm-form-description>b{color:#e7c77e!important}
-.smm-order-form .smm-form-description>p{color:#ddd3c2!important}
-.smm-order-form .smm-form-limits{display:flex!important}
-.smm-order-form .smm-form-limits>span{background:rgba(218,181,103,.08)!important;color:#bdb4a5!important}
-.smm-order-form .smm-form-limits b{color:#f1d89e!important}
-.smm-order-form .smm-form-charge{color:#d8c8a7!important}
-.smm-order-form .smm-form-charge strong{border:1px solid rgba(218,181,103,.25)!important;background:rgba(255,255,255,.035)!important;color:#e7c77e!important}
-.smm-order-form .package-order{background:linear-gradient(135deg,#f2d58d,#d6a746)!important;color:#21190b!important}
-.smm-order-form .provider-detail-note{color:#aaa092!important}
