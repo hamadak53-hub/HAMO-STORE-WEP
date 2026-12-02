@@ -191,6 +191,9 @@ async function submitOrder(e){
   if(error||!saved){console.error('HAMO STORE order save failed:',error);setOrderError(error?.message?.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل حفظ الطلبات والكوبونات.':error?.message||'تعذر حفظ الطلب. حاول مرة أخرى.');return;}
   const finalPrice=Number(saved.final_total).toLocaleString('en-US')+' جنيه';
   const orderPrice=finalPrice;
+  const chargedAmount=Number(saved.final_total);
+  setWalletBalance(prev=>Math.max(0,Number((prev-chargedAmount).toFixed(2))));
+  setWalletTransactions(prev=>[{id:'purchase-'+saved.order_id,user_id:user.id,amount:-chargedAmount,transaction_type:'purchase',reference_id:saved.order_id,description:'شراء خدمة '+order.service+' - طلب '+saved.order_id,created_at:new Date().toISOString()},...prev]);
   const membershipDiscount=Math.max(0,Number(saved.discount_amount)-Number(couponQuote?.discount_amount||0));
   setMyOrders(prev=>[{id:saved.order_id,service:order.service,package_name:order.packageName,price_label:orderPrice,status:'pending',created_at:new Date().toISOString()},...prev]);
   const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.order_id}\nالخدمة: ${order.service}\nالباقة: ${order.packageName}\nالكمية: ${quantity}\nالسعر قبل الخصم: ${(order.provider==='drd3m'?Math.round(Number(order.basePrice)*quantity/1000*100)/100:Number(order.basePrice)).toLocaleString('en-US')} جنيه\nكود الخصم: ${saved.coupon_code||'بدون'}\nإجمالي الخصم: ${Number(saved.discount_amount).toLocaleString('en-US')} جنيه\nخصم العضوية (${memberTier.name}): ${membershipDiscount.toLocaleString('en-US')} جنيه\nالسعر النهائي: ${orderPrice}\nالاسم: ${orderForm.name}\nرقم الهاتف: ${phoneDigits}\n${order.fieldLabel}: ${orderForm.accountId}\nملاحظات: ${orderForm.notes || 'لا يوجد'}`;
