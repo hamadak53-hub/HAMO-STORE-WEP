@@ -921,3 +921,40 @@ button.client-stat-card:active{transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){
   .mobile-menu.premium-sidebar.hamo-more-sheet,.mobile-bottom-nav,.client-stat-card{animation:none!important;transition:none!important}
 }
+
+
+/* Refined close button for the mobile More drawer */
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head{align-items:center!important;gap:12px!important}
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close{
+  position:relative!important;display:grid!important;place-items:center!important;
+  flex:0 0 44px!important;width:44px!important;min-width:44px!important;
+  height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;
+  border:1px solid rgba(218,185,126,.48)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(211,174,109,.2),rgba(255,255,255,.035))!important;
+  color:#f1d7a4!important;font-family:Arial,sans-serif!important;font-size:0!important;
+  line-height:1!important;box-shadow:0 5px 18px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.09)!important;
+  cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close::before,
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close::after{
+  content:""!important;position:absolute!important;width:18px!important;height:2px!important;
+  border-radius:2px!important;background:currentColor!important;transform:rotate(45deg)!important;
+}
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close::after{transform:rotate(-45deg)!important}
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close:active{
+  transform:scale(.93)!important;background:rgba(211,174,109,.3)!important
+}
+.mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close:focus-visible{
+  outline:2px solid #e7c98f!important;outline-offset:3px!important;
+  box-shadow:0 0 0 5px rgba(211,174,109,.15)!important
+}
+@media(max-width:390px){
+ .mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close{
+  flex-basis:42px!important;width:42px!important;min-width:42px!important;
+  height:42px!important;min-height:42px!important;border-radius:13px!important
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head .sidebar-close{transition:none!important}
+}
