@@ -1038,3 +1038,21 @@ button.client-stat-card:active{transform:scale(.985)}
     overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
   }
 }
+
+
+/* Android WebView emergency fix: remove expensive full-screen backdrop blur/compositing */
+@media(max-width:800px){
+  .mobile-menu-backdrop{
+    background:rgba(0,0,0,.62)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    filter:none!important;
+  }
+  .mobile-menu.premium-sidebar.hamo-more-sheet{
+    contain:none!important;
+    backface-visibility:visible!important;
+    will-change:auto!important;
+    filter:none!important;
+    animation:none!important;
+  }
+}
