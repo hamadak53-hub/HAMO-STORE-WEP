@@ -115,14 +115,14 @@ useEffect(() => {
 }, []);
 useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,service,package_name,price_label,status,created_at,quantity').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh]);
 useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView]);
-async function loadStoreServices(){if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);const {data,error}=await supabase.from('store_services').select('*').order('sort_order',{ascending:true});if(error){setServicesError(true);}else{setServicesData(data||[]);setServicesError(false);}setServicesLoading(false);}
-useEffect(()=>{let active=true;if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);supabase.from('store_services').select('*').order('sort_order',{ascending:true}).then(({data,error})=>{if(!active)return;if(error){setServicesError(true);}else{setServicesData(data||[]);setServicesError(false);}setServicesLoading(false);});return()=>{active=false};},[]);
+async function fetchAllStoreServices(){const pageSize=1000;let all=[],from=0;while(true){const {data,error}=await supabase.from('store_services').select('*').order('sort_order',{ascending:true}).range(from,from+pageSize-1);if(error)throw error;const page=data||[];all=all.concat(page);if(page.length<pageSize)break;from+=pageSize;}return all;}
+async function loadStoreServices(){if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);try{const data=await fetchAllStoreServices();setServicesData(data);setServicesError(false);}catch(error){setServicesError(true);}setServicesLoading(false);}
+useEffect(()=>{let active=true;if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);fetchAllStoreServices().then(data=>{if(!active)return;setServicesData(data);setServicesError(false);}).catch(()=>{if(active)setServicesError(true);}).finally(()=>{if(active)setServicesLoading(false);});return()=>{active=false};},[]);
 useEffect(()=>{
   if(!supabase)return;
   const refreshCatalogSilently=async()=>{
     if(document.visibilityState==='hidden')return;
-    const {data,error}=await supabase.from('store_services').select('*').order('sort_order',{ascending:true});
-    if(!error)setServicesData(data||[]);
+    try{const data=await fetchAllStoreServices();setServicesData(data);}catch(error){console.error('Catalog refresh failed',error);}
   };
   const timer=window.setInterval(refreshCatalogSilently,60000);
   return()=>window.clearInterval(timer);
