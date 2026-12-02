@@ -33,21 +33,38 @@ const providerPlatforms = [
 function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/DrD3M|Dr\\s*D3m|دكتور\\s*دعم/gi,'HAMO STORE').replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
 const providerServiceGroups=[
  {value:'all',label:'كل خدمات المنصة'},
- {value:'likes',label:'لايكات'},
- {value:'followers',label:'متابعين / أعضاء'},
+ {value:'likes-mix',label:'لايكات (مكس)'},
+ {value:'likes-refill',label:'لايكات (زر التعويض)'},
+ {value:'likes-cancel',label:'لايكات (زر الإلغاء)'},
+ {value:'likes',label:'لايكات متنوعة'},
+ {value:'followers-mix',label:'متابعين (مكس)'},
+ {value:'followers-refill',label:'متابعين (زر التعويض)'},
+ {value:'followers-cancel',label:'متابعين (زر الإلغاء)'},
+ {value:'followers',label:'متابعين متنوعة'},
  {value:'views',label:'مشاهدات'},
  {value:'comments',label:'تعليقات'},
- {value:'shares',label:'مشاركات'},
+ {value:'shares',label:'مشاركات وحفظ'},
  {value:'live',label:'بث مباشر'},
  {value:'other',label:'خدمات أخرى'}
 ];
 function getProviderServiceGroup(item){
  const t=((item?.name||'')+' '+(item?.package_name||'')+' '+(item?.description||'')).toLowerCase();
- if(/like|likes|لايك|اعجاب|إعجاب/.test(t))return 'likes';
- if(/follower|followers|subscriber|members|متابع|مشترك|أعضاء|اعضاء/.test(t))return 'followers';
+ const likes=/like|likes|لايك|اعجاب|إعجاب/.test(t);
+ const followers=/follower|followers|subscriber|members|متابع|مشترك|أعضاء|اعضاء/.test(t);
+ const refill=/refill|re-fill|إعادة تعبئة|زر التعويض|تعويض|ضمان/.test(t);
+ const cancel=/cancel|cancellation|إلغاء|الالغاء|زر الإلغاء/.test(t);
+ const mix=/mix|مكس/.test(t);
+ if(likes&&mix)return 'likes-mix';
+ if(likes&&refill)return 'likes-refill';
+ if(likes&&cancel)return 'likes-cancel';
+ if(likes)return 'likes';
+ if(followers&&mix)return 'followers-mix';
+ if(followers&&refill)return 'followers-refill';
+ if(followers&&cancel)return 'followers-cancel';
+ if(followers)return 'followers';
  if(/view|views|مشاهد|مشاهدة|مشاهدات/.test(t))return 'views';
  if(/comment|comments|تعليق|تعليقات/.test(t))return 'comments';
- if(/share|shares|مشاركة|مشاركات/.test(t))return 'shares';
+ if(/share|shares|save|saves|مشاركة|مشاركات|حفظ/.test(t))return 'shares';
  if(/live|stream|بث مباشر|مشاهدين البث/.test(t))return 'live';
  return 'other';
 }
