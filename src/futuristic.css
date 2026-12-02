@@ -664,3 +664,67 @@ footer{color:#a99c82;border-top:1px solid #c6a76a35}footer .brand-mark{border-ra
     letter-spacing:.1px;
   }
 }
+
+
+/* HAMO STORE — convert More sheet into a native-feeling RTL mobile drawer */
+@media(max-width:800px){
+  .mobile-menu.premium-sidebar.hamo-more-sheet{
+    position:fixed!important;
+    top:0!important;
+    right:0!important;
+    left:auto!important;
+    bottom:0!important;
+    width:min(88vw,390px)!important;
+    max-width:390px!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    margin:0!important;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 15px calc(12px + env(safe-area-inset-bottom,0px))!important;
+    border:1px solid rgba(203,169,105,.28)!important;
+    border-right:0!important;
+    border-bottom:0!important;
+    border-radius:24px 0 0 24px!important;
+    overflow:hidden!important;
+    transform:translateX(0)!important;
+    transform-origin:right center!important;
+    animation:hamoMobileDrawerIn .25s cubic-bezier(.2,.75,.25,1)!important;
+    box-shadow:-18px 0 60px rgba(0,0,0,.58),0 0 35px rgba(193,155,89,.08)!important;
+  }
+  @keyframes hamoMobileDrawerIn{
+    from{transform:translateX(28px);opacity:.7}
+    to{transform:translateX(0);opacity:1}
+  }
+  .mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-handle{display:none!important}
+  .mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-head{
+    flex:none!important;
+    padding:7px 2px 15px!important;
+  }
+  .mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-scroll{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding:2px 1px 14px!important;
+  }
+  .mobile-menu.premium-sidebar.hamo-more-sheet .more-sheet-footer{
+    flex:none!important;
+    padding-top:10px!important;
+    padding-bottom:max(5px,env(safe-area-inset-bottom))!important;
+  }
+  .mobile-menu-backdrop{
+    position:fixed!important;
+    inset:0!important;
+    z-index:99998!important;
+    background:rgba(0,0,0,.68)!important;
+    backdrop-filter:blur(5px)!important;
+    -webkit-backdrop-filter:blur(5px)!important;
+  }
+}
+@media(max-width:390px){
+  .mobile-menu.premium-sidebar.hamo-more-sheet{
+    width:min(90vw,360px)!important;
+    padding-right:12px!important;
+    padding-left:12px!important;
+  }
+}
