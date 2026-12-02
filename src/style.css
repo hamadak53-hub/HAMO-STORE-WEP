@@ -1602,3 +1602,12 @@ button.client-stat-card{font:inherit;cursor:pointer}
   }
   .mobile-bottom-nav{z-index:150}
 }
+
+/* Keep the currently expanded picker above all following form fields */
+.provider-catalog-unified .smm-picker-field{position:relative;z-index:2}
+.provider-catalog-unified .smm-picker-field:has(.smm-picker-menu){z-index:40}
+.provider-catalog-unified .smm-picker-field:has(.smm-picker-menu) .smm-picker-menu{z-index:60}
+@media(max-width:620px){
+  .provider-catalog-unified .smm-picker-field:has(.smm-picker-menu){z-index:140}
+  .provider-catalog-unified .smm-picker-field:has(.smm-picker-menu) .smm-picker-menu{z-index:145}
+}
