@@ -36,36 +36,55 @@ const providerServiceGroups=[
  {value:'likes-mix',label:'لايكات (مكس)'},
  {value:'likes-refill',label:'لايكات (زر التعويض)'},
  {value:'likes-cancel',label:'لايكات (زر الإلغاء)'},
+ {value:'likes-country',label:'لايكات حسب الدولة'},
  {value:'likes',label:'لايكات متنوعة'},
  {value:'followers-mix',label:'متابعين (مكس)'},
  {value:'followers-refill',label:'متابعين (زر التعويض)'},
  {value:'followers-cancel',label:'متابعين (زر الإلغاء)'},
+ {value:'followers-country',label:'متابعين حسب الدولة'},
+ {value:'followers-stable',label:'متابعين ثابتين / دائمين'},
  {value:'followers',label:'متابعين متنوعة'},
+ {value:'views-country',label:'مشاهدات حسب الدولة'},
  {value:'views',label:'مشاهدات'},
+ {value:'comments-likes',label:'إعجابات التعليقات'},
  {value:'comments',label:'تعليقات'},
- {value:'shares',label:'مشاركات وحفظ'},
- {value:'live',label:'بث مباشر'},
+ {value:'shares',label:'مشاركات وإعادة نشر'},
+ {value:'saves',label:'حفظ الفيديو'},
+ {value:'stories',label:'خدمات القصص'},
+ {value:'live',label:'مشاهدات البث المباشر'},
+ {value:'battle',label:'نقاط PK / معارك البث'},
  {value:'other',label:'خدمات أخرى'}
 ];
 function getProviderServiceGroup(item){
  const t=((item?.name||'')+' '+(item?.package_name||'')+' '+(item?.description||'')).toLowerCase();
- const likes=/like|likes|لايك|اعجاب|إعجاب/.test(t);
- const followers=/follower|followers|subscriber|members|متابع|مشترك|أعضاء|اعضاء/.test(t);
- const refill=/refill|re-fill|إعادة تعبئة|زر التعويض|تعويض|ضمان/.test(t);
- const cancel=/cancel|cancellation|إلغاء|الالغاء|زر الإلغاء/.test(t);
- const mix=/mix|مكس/.test(t);
+ const has=(re)=>re.test(t);
+ const likes=has(/like|likes|لايك|اعجاب|إعجاب/);
+ const followers=has(/follower|followers|subscriber|members|متابع|مشترك|أعضاء|اعضاء/);
+ const refill=has(/refill|re-fill|إعادة تعبئة|زر التعويض|تعويض|ضمان|♻/);
+ const cancel=has(/cancel|cancellation|إلغاء|الالغاء|زر الإلغاء|🚫/);
+ const mix=has(/mix|مكس/);
+ const country=has(/country|targeted|دولة|حسب الدولة|مستهدف/);
+ const stable=has(/always working|stable|ثابت|دائم|permanent|no drop/);
  if(likes&&mix)return 'likes-mix';
  if(likes&&refill)return 'likes-refill';
  if(likes&&cancel)return 'likes-cancel';
+ if(likes&&country)return 'likes-country';
  if(likes)return 'likes';
  if(followers&&mix)return 'followers-mix';
  if(followers&&refill)return 'followers-refill';
  if(followers&&cancel)return 'followers-cancel';
+ if(followers&&country)return 'followers-country';
+ if(followers&&stable)return 'followers-stable';
  if(followers)return 'followers';
- if(/view|views|مشاهد|مشاهدة|مشاهدات/.test(t))return 'views';
- if(/comment|comments|تعليق|تعليقات/.test(t))return 'comments';
- if(/share|shares|save|saves|مشاركة|مشاركات|حفظ/.test(t))return 'shares';
- if(/live|stream|بث مباشر|مشاهدين البث/.test(t))return 'live';
+ if(has(/comment likes|likes.*comment|إعجابات التعليقات|لايكات التعليقات/))return 'comments-likes';
+ if(has(/view|views|مشاهد|مشاهدة|مشاهدات/)&&has(/live|stream|بث مباشر|لايف/))return 'live';
+ if(has(/battle|pk points|نقاط pk|معارك البث/))return 'battle';
+ if(has(/story|stories|قصص|ستوري/))return 'stories';
+ if(has(/save|saves|bookmark|حفظ الفيديو/))return 'saves';
+ if(has(/share|shares|repost|مشاركة|مشاركات|إعادة نشر/))return 'shares';
+ if(has(/view|views|مشاهد|مشاهدة|مشاهدات/)&&country)return 'views-country';
+ if(has(/view|views|مشاهد|مشاهدة|مشاهدات/))return 'views';
+ if(has(/comment|comments|تعليق|تعليقات/))return 'comments';
  return 'other';
 }
 function getProviderPlatform(item){
