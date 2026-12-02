@@ -404,3 +404,73 @@ footer{color:#a99c82;border-top:1px solid #c6a76a35}footer .brand-mark{border-ra
 .order-form>small{color:#8f8b82!important;text-align:center;line-height:1.8}
 .order-summary{color:#bca273}
 @media(max-width:600px){.order-modal{padding:21px 16px!important;border-radius:22px!important}.lux-order-summary{padding:14px}.lux-order-total strong{font-size:19px}.lux-product-copy strong{font-size:14px}}
+
+
+/* HAMO STORE — luxury More bottom sheet */
+.hamo-more-sheet{direction:rtl;display:flex;flex-direction:column;gap:0;width:min(470px,100%);height:min(88dvh,900px);max-height:calc(100dvh - 18px);padding:12px 22px 16px!important;overflow:hidden!important;border:1px solid rgba(203,169,105,.26)!important;border-bottom:0!important;border-radius:30px 30px 0 0!important;background:radial-gradient(ellipse at 92% 0%,rgba(194,155,89,.14),transparent 35%),linear-gradient(155deg,#171717 0%,#0b0b0c 100%)!important;box-shadow:0 -22px 90px #0009,0 0 45px rgba(195,157,91,.08)!important}
+.more-sheet-handle{width:58px;height:5px;flex:none;margin:0 auto 17px;border-radius:9px;background:linear-gradient(90deg,#80663d,#e3c58d,#80663d);opacity:.8}
+.more-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 17px}
+.more-sheet-head small{color:#b99b68;font-size:9px;letter-spacing:2px}
+.more-sheet-head h2{margin:4px 0 0;color:#f8f4ec;font-size:27px}
+.more-sheet-head .sidebar-close{position:static;width:39px;height:39px;border:1px solid rgba(210,177,116,.25);border-radius:50%;background:#ffffff06;color:#e5c990;font-size:24px}
+.more-account-card,.more-guest-card{flex:none;padding:16px;border:1px solid rgba(208,174,111,.24);border-radius:20px;background:linear-gradient(130deg,rgba(193,155,89,.15),rgba(255,255,255,.025));box-shadow:inset 0 1px #ffffff0b}
+.more-account-main{display:flex;align-items:center;gap:12px}
+.more-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#d8b979,#89683a);color:#17120b;font-weight:900;font-size:21px;box-shadow:0 7px 22px #b18b4e35}
+.more-account-copy{display:grid;gap:3px;min-width:0}
+.more-account-copy strong{color:#fff;font-size:15px}
+.more-account-copy small{color:#d4b779;font-size:11px}
+.more-account-id{color:#8e8a81;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+.more-account-spark{margin-right:auto;color:#d8b979;font-size:21px}
+.more-balance-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(208,174,111,.15)}
+.more-balance-row>div{display:grid;gap:3px}
+.more-balance-row small,.more-preference-pair small{color:#99958b;font-size:11px}
+.more-balance-row strong{color:#f4e6c8;font-size:19px}
+.more-balance-row strong i{font-style:normal;color:#c5a66e;font-size:10px}
+.more-balance-row>button,.more-guest-card>button{display:flex;align-items:center;gap:7px;border:0;border-radius:12px;padding:10px 13px;background:linear-gradient(110deg,#b18b4e,#e2c58d);color:#17130d;font-weight:800;font-size:12px}
+.more-guest-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.more-guest-card>div{display:grid;gap:5px}
+.more-guest-card strong{color:#f7f1e6;font-size:14px}
+.more-guest-card small{color:#a7a094;font-size:11px}
+.more-sheet-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 1px 12px;scrollbar-width:thin;scrollbar-color:#8f7043 transparent}
+.more-section{padding-top:18px}
+.more-section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;color:#e6d6b8;font-size:14px;font-weight:800}
+.more-section-title span{color:#8d7650;font-size:8px;letter-spacing:1.8px;font-weight:600}
+.more-shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.more-shortcut-grid button{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border:1px solid rgba(208,174,111,.13);border-radius:16px;background:rgba(255,255,255,.027);color:#e9e3d7;transition:.2s}
+.more-shortcut-grid button:active,.more-shortcut-grid button:hover{border-color:rgba(213,177,112,.55);background:rgba(190,151,83,.11);transform:translateY(-2px)}
+.more-shortcut-grid button>span{width:47px;height:47px;display:grid;place-items:center;border:1px solid rgba(208,174,111,.2);border-radius:15px;background:linear-gradient(145deg,rgba(194,155,89,.16),rgba(255,255,255,.025));color:#d9bb80}
+.more-shortcut-grid button>span svg{width:21px;height:21px;stroke-width:1.8}
+.more-shortcut-grid button b{font-size:11px;white-space:nowrap}
+.more-shortcut-grid button em{position:absolute;top:5px;left:6px;min-width:17px;height:17px;padding:0 4px;border-radius:10px;background:#c9a66b;color:#17130d;font-size:9px;font-style:normal;display:grid;place-items:center}
+.more-feature-list{display:grid;gap:7px}
+.more-feature-list>a,.more-feature-list>button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;text-align:right;border:1px solid rgba(208,174,111,.12);border-radius:14px;background:rgba(255,255,255,.025);color:#d9bd88}
+.more-feature-list>a>svg:first-child,.more-feature-list>button>svg:first-child{width:20px;height:20px;flex:none}
+.more-feature-list>a>span,.more-feature-list>button>span{display:grid;gap:3px;flex:1}
+.more-feature-list b{color:#eee6d7;font-size:12px}
+.more-feature-list small{color:#928d82;font-size:10px}
+.more-feature-list>a>svg:last-child,.more-feature-list>button>svg:last-child{width:15px;height:15px;color:#987b4d}
+.more-preference-row,.more-preference-pair>div{display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border:1px solid rgba(208,174,111,.12);border-radius:14px;background:rgba(255,255,255,.025)}
+.more-preference-row>div,.more-preference-pair>div{display:flex;align-items:center;gap:11px;color:#d8bd88}
+.more-preference-row>div>span,.more-preference-pair>div>span{display:grid;gap:3px}
+.more-preference-row b,.more-preference-pair b{color:#e9e1d4;font-size:12px}
+.more-preference-row small{color:#918b80;font-size:10px}
+.more-switch{width:43px;height:24px;padding:3px;border:0;border-radius:20px;background:#4c4a44;transition:.2s}
+.more-switch i{display:block;width:18px;height:18px;border-radius:50%;background:#e7e0d3;transition:transform .2s}
+.more-switch.on{background:#a9854b}
+.more-switch.on i{transform:translateX(-19px);background:#fff1cf}
+.more-preference-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.more-preference-pair>div{justify-content:flex-start;min-width:0}
+.more-preference-pair svg{width:19px;height:19px;flex:none}
+.more-sheet-footer{flex:none;padding-top:12px;border-top:1px solid rgba(208,174,111,.15);display:grid;justify-items:center;gap:8px}
+.more-logout{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:45px;border:1px solid rgba(196,112,100,.27);border-radius:13px;background:rgba(171,74,65,.07);color:#e09a8e;font-weight:800}
+.more-logout svg{width:18px;height:18px}
+.more-sheet-footer small{color:#716d64;font-size:9px;letter-spacing:1px}
+.hamo-more-sheet.menu-light{background:linear-gradient(155deg,#fffdf8,#f2ecdf)!important;border-color:#d7c49e!important}
+.menu-light .more-sheet-head h2,.menu-light .more-account-copy strong,.menu-light .more-guest-card strong,.menu-light .more-shortcut-grid button b,.menu-light .more-feature-list b,.menu-light .more-preference-row b,.menu-light .more-preference-pair b{color:#27231b}
+.menu-light .more-account-card,.menu-light .more-guest-card,.menu-light .more-shortcut-grid button,.menu-light .more-feature-list>a,.menu-light .more-feature-list>button,.menu-light .more-preference-row,.menu-light .more-preference-pair>div{background:#fff;border-color:#e5dac5}
+.menu-light .more-shortcut-grid button>span{background:#f3ecdd;border-color:#e3d4b5}
+.menu-light .more-guest-card small,.menu-light .more-account-id,.menu-light .more-feature-list small,.menu-light .more-preference-row small,.menu-light .more-balance-row small{color:#777064}
+.menu-light .more-balance-row strong{color:#3b3020}
+.menu-light .more-section-title{color:#59472c}
+.menu-light .more-sheet-footer{border-color:#e1d4bb}
+@media(max-width:600px){.hamo-more-sheet{width:100%;height:min(89dvh,900px);max-height:calc(100dvh - 12px);padding:10px 17px 12px!important;border-radius:27px 27px 0 0!important}.more-sheet-head{padding-bottom:13px}.more-account-card,.more-guest-card{padding:13px}.more-section{padding-top:15px}.more-shortcut-grid{gap:7px}.more-shortcut-grid button{padding:10px 2px 9px}.more-shortcut-grid button>span{width:43px;height:43px}.more-shortcut-grid button b{font-size:10px}}
