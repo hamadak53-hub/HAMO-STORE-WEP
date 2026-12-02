@@ -1349,3 +1349,24 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .provider-catalog-unified .smm-service-stats>span{min-width:90px;padding:9px 11px}
   .provider-catalog-unified .smm-service-action>button{min-width:132px;min-height:44px}
 }
+
+
+/* SMM order form is now a full page section, not a modal or service-card list */
+.smm-order-page{width:100%;max-width:100%;margin:0 auto 26px}
+.smm-order-page .provider-catalog-head{margin-bottom:18px}
+.smm-inline-order{display:grid;gap:17px;max-width:760px;margin:0 auto;padding:22px;border:1px solid rgba(218,181,103,.24);border-radius:22px;background:linear-gradient(145deg,rgba(31,29,24,.98),rgba(17,18,23,.99));box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.smm-inline-order .smm-form-field{display:grid;gap:9px;color:#d9c28f;font-weight:750}
+.smm-inline-order .smm-form-field input,.smm-inline-order .smm-form-field select{width:100%;min-height:56px;padding:13px 15px;border:1px solid rgba(218,181,103,.25);border-radius:13px;background:#17181d;color:#f4ead7;font:inherit;outline:none}
+.smm-inline-order .smm-form-field input:focus,.smm-inline-order .smm-form-field select:focus{border-color:#d8b66c;box-shadow:0 0 0 3px rgba(218,181,103,.1)}
+.smm-inline-order .smm-form-field select option{background:#17181d;color:#f4ead7}
+.smm-inline-order .smm-form-description{padding:17px;border:1px solid rgba(218,181,103,.18);border-radius:15px;background:rgba(255,255,255,.035);color:#eee3d1}
+.smm-inline-order .smm-form-description>b{font-size:1rem}
+.smm-inline-order .smm-form-description>p{margin:10px 0;color:#b9b6b0;line-height:1.9}
+.smm-inline-order .smm-form-limits{display:flex;flex-wrap:wrap;gap:10px}
+.smm-inline-order .smm-form-limits>span{display:grid;gap:5px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.045);color:#b8b4ac;font-size:.8rem}
+.smm-inline-order .smm-form-limits b{color:#f0dfbd;font-size:.95rem}
+.smm-inline-order .smm-form-charge{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-top:1px solid rgba(218,181,103,.18);color:#d8c28f}
+.smm-inline-order .smm-form-charge strong{font-size:1.15rem;color:#f2d99f}
+.smm-inline-order .provider-order-disabled{width:100%;min-height:52px;opacity:.58;cursor:not-allowed}
+.smm-inline-order .provider-detail-note{color:#a9a39a;line-height:1.7;text-align:center}
+@media(max-width:680px){.smm-inline-order{padding:16px;border-radius:18px;gap:14px}.smm-inline-order .smm-form-field input,.smm-inline-order .smm-form-field select{min-height:54px;font-size:1rem}}
