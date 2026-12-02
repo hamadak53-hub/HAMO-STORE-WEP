@@ -1021,3 +1021,13 @@ button.client-stat-card:active{transform:scale(.985)}
  .profile-edit-toolbar button{font-size:11px}
  .profile-edit-toolbar small{font-size:10px}
 }
+
+
+/* Lightweight, structured service rows for the customer catalogue */
+.provider-catalog{content-visibility:auto;contain-intrinsic-size:900px}
+.provider-package-card{position:relative;grid-template-areas:"id id" "top top" "desc desc" "limits price" "button button"!important;box-shadow:none!important;transition:border-color .15s ease!important}
+.provider-package-card:hover{transform:none!important;border-color:rgba(218,181,103,.42)!important}
+.provider-service-id{grid-area:id;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07);color:#aeb3c0;font-size:.68rem;letter-spacing:.08em}
+.provider-service-id b{color:#dfbf7a;font-variant-numeric:tabular-nums;letter-spacing:0}
+.provider-package-card .provider-service-limits{flex-direction:row!important;flex-wrap:wrap;gap:12px!important}
+@media(max-width:560px){.provider-package-card{padding:12px!important}.provider-package-card .provider-service-limits{gap:7px 12px!important}.provider-service-id{font-size:.64rem}}
