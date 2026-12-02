@@ -1464,3 +1464,17 @@ button.client-stat-card{font:inherit;cursor:pointer}
   color:#211d15;
 }
 .smm-inline-order .smm-service-option.selected .smm-option-name{color:#ffe9b5}
+
+
+.smm-inline-order .smm-picker-menu .smm-load-more{
+  position:sticky;bottom:0;z-index:2;
+  display:block;width:100%;padding:13px 12px;
+  border:0;border-top:1px solid rgba(218,181,103,.24);
+  background:#242119;color:#f0d99f;text-align:center;
+  font:inherit;font-weight:800;
+}
+.smm-inline-order .smm-picker-menu .smm-load-more:disabled{opacity:.65}
+.smm-inline-order .smm-all-loaded{
+  padding:11px;text-align:center;color:#a9a39a;
+  font-size:.78rem;background:#17181d;
+}
