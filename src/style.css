@@ -1285,3 +1285,67 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .smm-order-form .package-order{width:auto!important;min-width:110px!important;align-self:flex-start!important;border-radius:5px!important;background:#337ab7!important;color:white!important;padding:11px 20px!important}
 .smm-order-form .provider-detail-note{display:block!important;margin-top:10px!important;line-height:1.6!important;color:#888!important;font-size:11px!important}
 @media(max-width:600px){.smm-order-form{padding:17px!important;width:calc(100vw - 28px)!important;max-height:84vh!important}.smm-order-form>h2{font-size:20px!important}}
+
+
+/* HAMO STORE SMM catalogue — reference-inspired service cards */
+.provider-catalog-unified .smm-service-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.provider-catalog-unified .smm-service-row{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:14px;
+  min-width:0;
+  min-height:250px;
+  padding:20px;
+  border:1px solid rgba(218,181,103,.24);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(31,29,24,.98),rgba(17,18,23,.99));
+  box-shadow:0 10px 26px rgba(0,0,0,.16);
+}
+.provider-catalog-unified .smm-service-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 62px;
+  align-items:center;
+  gap:12px;
+}
+.provider-catalog-unified .smm-service-copy{grid-column:1;grid-row:1;text-align:right}
+.provider-catalog-unified .smm-service-copy>b{font-size:1rem;line-height:1.7;color:#f3e8d5}
+.provider-catalog-unified .smm-service-copy>small{font-size:.84rem;line-height:1.8;color:#aeb0b8}
+.provider-catalog-unified .smm-service-code{font-size:.78rem;color:#d6bd82}
+.provider-catalog-unified .smm-service-symbol{
+  grid-column:2;grid-row:1;
+  width:62px;height:62px;flex:auto;
+  border-radius:20px;font-size:27px;
+  background:rgba(218,181,103,.1);
+}
+.provider-catalog-unified .smm-service-stats{
+  display:flex;justify-content:flex-start;gap:9px;margin-top:auto;
+}
+.provider-catalog-unified .smm-service-stats>span{
+  min-width:95px;padding:10px 13px;border-radius:13px;
+  background:rgba(255,255,255,.045);font-size:.76rem;
+}
+.provider-catalog-unified .smm-service-stats b{font-size:.95rem}
+.provider-catalog-unified .smm-service-action{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding-top:12px;border-top:1px solid rgba(218,181,103,.13);
+}
+.provider-catalog-unified .smm-service-action>strong{font-size:.84rem}
+.provider-catalog-unified .smm-service-action>button{
+  min-width:135px;min-height:46px;border-radius:13px;font-size:.88rem;
+}
+@media(max-width:680px){
+  .provider-catalog-unified .smm-service-list{grid-template-columns:minmax(0,1fr);gap:12px}
+  .provider-catalog-unified .smm-service-row{min-height:0;padding:17px;border-radius:22px;gap:13px}
+  .provider-catalog-unified .smm-service-main{grid-template-columns:minmax(0,1fr) 62px}
+  .provider-catalog-unified .smm-service-copy>b{font-size:.96rem}
+  .provider-catalog-unified .smm-service-copy>small{font-size:.82rem}
+  .provider-catalog-unified .smm-service-stats>span{min-width:90px;padding:9px 11px}
+  .provider-catalog-unified .smm-service-action>button{min-width:132px;min-height:44px}
+}
