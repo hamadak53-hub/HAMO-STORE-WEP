@@ -50,9 +50,9 @@ function getProviderPlatform(item){
  if(/twitch|تويتش/.test(t))return 'twitch';
  if(/soundcloud|ساوند.?كلاود/.test(t))return 'soundcloud';
  if(/tumblr|تمبلر/.test(t))return 'tumblr';
- if(/\\bvk\\b|vkontakte/.test(t))return 'vk';
+ if(/vk|vkontakte/.test(t))return 'vk';
  if(/vimeo|فيميو/.test(t))return 'vimeo';
- if(/\\bline\\b|لاين/.test(t))return 'line';
+ if(/line|لاين/.test(t))return 'line';
  return 'social';
 }
 const categories = [
