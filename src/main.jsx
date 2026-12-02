@@ -33,33 +33,39 @@ const providerPlatforms = [
 function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/DrD3M|Dr\\s*D3m|دكتور\\s*دعم/gi,'HAMO STORE').replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
 const providerServiceGroups=[
  {value:'all',label:'كل خدمات المنصة'},
- {value:'likes-mix',label:'لايكات (مكس)'},
- {value:'likes-refill',label:'لايكات (زر التعويض)'},
- {value:'likes-cancel',label:'لايكات (زر الإلغاء)'},
- {value:'likes-country',label:'لايكات حسب الدولة'},
- {value:'likes',label:'لايكات متنوعة'},
- {value:'followers-mix',label:'متابعين (مكس)'},
- {value:'followers-refill',label:'متابعين (زر التعويض)'},
- {value:'followers-cancel',label:'متابعين (زر الإلغاء)'},
+ {value:'likes-mix',label:'إعجابات / لايكات مكس'},
+ {value:'likes-refill',label:'إعجابات مع تعويض'},
+ {value:'likes-cancel',label:'إعجابات قابلة للإلغاء'},
+ {value:'likes-country',label:'إعجابات حسب الدولة'},
+ {value:'likes',label:'إعجابات ولايكات'},
+ {value:'reactions',label:'تفاعلات وردود فعل'},
+ {value:'followers-mix',label:'متابعين مكس'},
+ {value:'followers-refill',label:'متابعين مع تعويض'},
+ {value:'followers-cancel',label:'متابعين قابلين للإلغاء'},
  {value:'followers-country',label:'متابعين حسب الدولة'},
  {value:'followers-stable',label:'متابعين ثابتين / دائمين'},
- {value:'followers',label:'متابعين متنوعة'},
+ {value:'followers',label:'متابعين'},
+ {value:'members',label:'أعضاء ومشتركين'},
+ {value:'subscribers',label:'مشتركين القنوات'},
  {value:'views-country',label:'مشاهدات حسب الدولة'},
  {value:'views',label:'مشاهدات'},
+ {value:'watchtime',label:'ساعات مشاهدة ووقت مشاهدة'},
  {value:'comments-likes',label:'إعجابات التعليقات'},
  {value:'comments',label:'تعليقات'},
  {value:'shares',label:'مشاركات وإعادة نشر'},
- {value:'saves',label:'حفظ الفيديو'},
- {value:'stories',label:'خدمات القصص'},
+ {value:'saves',label:'حفظ ومفضلة'},
+ {value:'stories',label:'خدمات القصص والستوري'},
  {value:'live',label:'مشاهدات البث المباشر'},
  {value:'battle',label:'نقاط PK / معارك البث'},
+ {value:'votes',label:'تصويت واستطلاعات'},
+ {value:'downloads',label:'تنزيلات وتثبيتات'},
  {value:'other',label:'خدمات أخرى'}
 ];
 function getProviderServiceGroup(item){
  const t=((item?.name||'')+' '+(item?.package_name||'')+' '+(item?.description||'')).toLowerCase();
- const has=(re)=>re.test(t);
+ const has=re=>re.test(t);
  const likes=has(/like|likes|لايك|اعجاب|إعجاب/);
- const followers=has(/follower|followers|subscriber|members|متابع|مشترك|أعضاء|اعضاء/);
+ const followers=has(/follower|followers|متابع/);
  const refill=has(/refill|re-fill|إعادة تعبئة|زر التعويض|تعويض|ضمان|♻/);
  const cancel=has(/cancel|cancellation|إلغاء|الالغاء|زر الإلغاء|🚫/);
  const mix=has(/mix|مكس/);
@@ -70,21 +76,27 @@ function getProviderServiceGroup(item){
  if(likes&&cancel)return 'likes-cancel';
  if(likes&&country)return 'likes-country';
  if(likes)return 'likes';
+ if(has(/reaction|reactions|تفاعل|تفاعلات|ردود فعل/))return 'reactions';
  if(followers&&mix)return 'followers-mix';
  if(followers&&refill)return 'followers-refill';
  if(followers&&cancel)return 'followers-cancel';
  if(followers&&country)return 'followers-country';
  if(followers&&stable)return 'followers-stable';
  if(followers)return 'followers';
+ if(has(/group members|channel members|members|أعضاء|اعضاء/))return 'members';
+ if(has(/subscriber|subscribers|مشترك|مشتركين/))return 'subscribers';
  if(has(/comment likes|likes.*comment|إعجابات التعليقات|لايكات التعليقات/))return 'comments-likes';
+ if(has(/comment|comments|تعليق|تعليقات/))return 'comments';
  if(has(/view|views|مشاهد|مشاهدة|مشاهدات/)&&has(/live|stream|بث مباشر|لايف/))return 'live';
  if(has(/battle|pk points|نقاط pk|معارك البث/))return 'battle';
  if(has(/story|stories|قصص|ستوري/))return 'stories';
- if(has(/save|saves|bookmark|حفظ الفيديو/))return 'saves';
+ if(has(/watch.?time|watch hours|ساعات مشاهدة|وقت مشاهدة/))return 'watchtime';
+ if(has(/save|saves|bookmark|حفظ الفيديو|مفضلة/))return 'saves';
  if(has(/share|shares|repost|مشاركة|مشاركات|إعادة نشر/))return 'shares';
  if(has(/view|views|مشاهد|مشاهدة|مشاهدات/)&&country)return 'views-country';
  if(has(/view|views|مشاهد|مشاهدة|مشاهدات/))return 'views';
- if(has(/comment|comments|تعليق|تعليقات/))return 'comments';
+ if(has(/vote|votes|poll|تصويت|استطلاع/))return 'votes';
+ if(has(/download|install|تنزيل|تحميل|تثبيت/))return 'downloads';
  return 'other';
 }
 function getProviderPlatform(item){
