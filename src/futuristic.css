@@ -1031,3 +1031,27 @@ button.client-stat-card:active{transform:scale(.985)}
 .provider-service-id b{color:#dfbf7a;font-variant-numeric:tabular-nums;letter-spacing:0}
 .provider-package-card .provider-service-limits{flex-direction:row!important;flex-wrap:wrap;gap:12px!important}
 @media(max-width:560px){.provider-package-card{padding:12px!important}.provider-package-card .provider-service-limits{gap:7px 12px!important}.provider-service-id{font-size:.64rem}}
+
+
+/* Make the signed-in welcome panel the first clear block below the header */
+.client-dashboard{
+  position:relative!important;
+  display:block!important;
+  width:min( calc(100% - 28px), 1180px )!important;
+  margin:12px auto 14px!important;
+  padding:20px 22px!important;
+  border:1px solid rgba(225,181,84,.42)!important;
+  border-radius:20px!important;
+  background:linear-gradient(115deg,rgba(39,31,17,.98),rgba(17,17,17,.98))!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+  text-align:right!important;
+}
+.client-dashboard-head{display:block!important}
+.client-dashboard-kicker{display:block!important;color:#d9b86c!important;font-size:.72rem!important;letter-spacing:.04em}
+.client-dashboard-head h2{display:block!important;margin:7px 0 5px!important;color:#f6edda!important;font-size:clamp(1.25rem,4vw,1.75rem)!important;line-height:1.5!important}
+.client-dashboard-head h2 em{color:#f0c96d!important;font-style:normal!important}
+.client-dashboard-head p{margin:0!important;color:#c4bcae!important;font-size:.88rem!important;line-height:1.7!important}
+.home-redesign{padding-top:0!important}
+@media(max-width:560px){
+ .client-dashboard{width:calc(100% - 24px)!important;margin:10px auto 12px!important;padding:17px 16px!important}
+}
