@@ -1408,3 +1408,59 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .smm-inline-order .smm-picker-menu{max-height:230px}
  .smm-inline-order .smm-service-menu{max-height:300px}
 }
+
+
+/* Reference-style structured rows inside the service dropdown */
+.smm-inline-order .smm-service-option{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  column-gap:10px;
+  row-gap:4px;
+  padding:13px 12px;
+  text-align:right;
+}
+.smm-inline-order .smm-option-id{
+  grid-column:1;
+  grid-row:1;
+  min-width:58px;
+  min-height:24px;
+  padding:2px 9px;
+  border-radius:20px;
+  background:#77736b;
+  color:#fff;
+  font-size:.74rem;
+  font-weight:850;
+}
+.smm-inline-order .smm-option-name{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  color:#eee5d5;
+  font-size:.88rem;
+  font-weight:750;
+  line-height:1.55;
+}
+.smm-inline-order .smm-option-description{
+  grid-column:2;
+  color:#bdb6a9;
+  font-size:.76rem;
+  line-height:1.65;
+  white-space:normal;
+}
+.smm-inline-order .smm-option-price{
+  grid-column:2;
+  color:#dfc27e;
+  font-size:.78rem;
+  font-weight:800;
+  direction:rtl;
+}
+.smm-inline-order .smm-service-option.selected{
+  background:rgba(218,181,103,.19);
+  box-shadow:inset -3px 0 #d8b66c;
+}
+.smm-inline-order .smm-service-option.selected .smm-option-id{
+  background:#d1b36f;
+  color:#211d15;
+}
+.smm-inline-order .smm-service-option.selected .smm-option-name{color:#ffe9b5}
