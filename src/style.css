@@ -1611,3 +1611,18 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .provider-catalog-unified .smm-picker-field:has(.smm-picker-menu){z-index:140}
   .provider-catalog-unified .smm-picker-field:has(.smm-picker-menu) .smm-picker-menu{z-index:145}
 }
+
+/* Touchscreens keep a tapped tile in :hover; never let that mimic selection */
+@media (hover:none), (pointer:coarse){
+  .provider-catalog-unified .smm-platform-tile:hover:not(.active){
+    transform:none;
+    border-color:#ffffff14;
+    background:linear-gradient(145deg,#22221f,#17181b);
+    box-shadow:none;
+    color:inherit;
+  }
+  .provider-catalog-unified .smm-platform-tile:focus:not(.active){
+    outline:none;
+    box-shadow:none;
+  }
+}
