@@ -1370,3 +1370,41 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .smm-inline-order .provider-order-disabled{width:100%;min-height:52px;opacity:.58;cursor:not-allowed}
 .smm-inline-order .provider-detail-note{color:#a9a39a;line-height:1.7;text-align:center}
 @media(max-width:680px){.smm-inline-order{padding:16px;border-radius:18px;gap:14px}.smm-inline-order .smm-form-field input,.smm-inline-order .smm-form-field select{min-height:54px;font-size:1rem}}
+
+
+/* Custom in-page SMM pickers: avoid the Android native full-screen select */
+.smm-inline-order .smm-picker-field{position:relative;min-width:0}
+.smm-inline-order .smm-picker-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;min-height:56px;padding:12px 15px;
+  border:1px solid rgba(218,181,103,.25);border-radius:13px;
+  background:#17181d;color:#f4ead7;text-align:right;font:inherit;
+}
+.smm-inline-order .smm-picker-trigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smm-inline-order .smm-picker-trigger>b{flex:0 0 auto;color:#d8b66c;font-size:1.1rem}
+.smm-inline-order .smm-picker-menu{
+  position:absolute;z-index:80;top:calc(100% + 7px);right:0;left:0;
+  max-height:260px;overflow-y:auto;overscroll-behavior:contain;
+  border:1px solid rgba(218,181,103,.28);border-radius:14px;
+  background:#111318;box-shadow:0 16px 34px rgba(0,0,0,.55);
+  scrollbar-width:thin;
+}
+.smm-inline-order .smm-picker-menu>button{
+  display:block;width:100%;padding:12px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.075);
+  background:transparent;color:#e9e1d3;text-align:right;font:inherit;line-height:1.55;
+}
+.smm-inline-order .smm-picker-menu>button:last-child{border-bottom:0}
+.smm-inline-order .smm-picker-menu>button.selected{background:rgba(218,181,103,.15);color:#f2d99f}
+.smm-inline-order .smm-service-menu{max-height:330px}
+.smm-inline-order .smm-service-option{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:start}
+.smm-inline-order .smm-option-id{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.15);
+  color:#e4c982;font-size:.76rem;font-weight:850;direction:ltr;
+}
+.smm-inline-order .smm-option-name{font-size:.88rem;font-weight:650}
+.smm-inline-order .smm-service-option>small{grid-column:2;color:#c4bba9;font-size:.78rem;direction:ltr;text-align:right}
+@media(max-width:680px){
+ .smm-inline-order .smm-picker-menu{max-height:230px}
+ .smm-inline-order .smm-service-menu{max-height:300px}
+}
