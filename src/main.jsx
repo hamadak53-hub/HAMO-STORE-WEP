@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Star, Wallet, ClipboardList, Headset, Layers, ShoppingCart, Send } from 'lucide-react';
 import './style.css';
+import './futuristic.css';
 import AuthModal from './components/AuthModal';
 import SupportCenter from './components/SupportCenter';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
