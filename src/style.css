@@ -1646,3 +1646,10 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-catalog-unified .smm-service-card-meta b{color:#e8c77f;font-size:.83rem}
 .provider-catalog-unified .smm-service-card-meta span{font-size:.72rem;color:#aaa}
 @media(max-width:520px){.provider-catalog-unified .smm-service-cards{grid-template-columns:1fr;max-height:460px}.provider-catalog-unified .smm-service-card{padding:12px}}
+
+/* Selected service details: scroll target and readable provider-style description */
+.provider-catalog-unified #smm-selected-service-details{scroll-margin-top:22px;scroll-margin-bottom:150px}
+.provider-catalog-unified .smm-selected-service-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(218,181,103,.25);border-radius:12px;background:rgba(218,181,103,.08)}
+.provider-catalog-unified .smm-selected-service-title strong{font-size:1rem;color:#f1d79e;line-height:1.5}
+.provider-catalog-unified .smm-selected-service-title small{flex:0 0 auto;color:#d8b66c;direction:ltr}
+@media(max-width:620px){.provider-catalog-unified #smm-selected-service-details{scroll-margin-top:12px;scroll-margin-bottom:165px}}
