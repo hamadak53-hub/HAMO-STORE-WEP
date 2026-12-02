@@ -170,6 +170,7 @@ const [providerDetail,setProviderDetail]=useState(null);
 const [providerDetailQuantity,setProviderDetailQuantity]=useState('');
 const [providerDetailLink,setProviderDetailLink]=useState('');
 const [providerModalSearch,setProviderModalSearch]=useState('');
+const [providerDebouncedSearch,setProviderDebouncedSearch]=useState('');
 const [providerModalCategory,setProviderModalCategory]=useState('all');
 const [smmDropdownOpen,setSmmDropdownOpen]=useState('');
 const [providerVisibleCount,setProviderVisibleCount]=useState(100);
@@ -237,7 +238,8 @@ const memberProgress=nextMemberTier?Math.min(100,Math.max(0,((totalCustomerSpend
 const recentCustomerOrders=myOrders.slice(0,3);
 const adminCustomers=Object.values(adminOrders.reduce((groups,row)=>{const key=String(row.user_id||row.customer_phone||row.customer_name||row.id);if(!groups[key])groups[key]={key,user_id:row.user_id,name:row.customer_name||'عميل بدون اسم',phone:row.customer_phone||'—',orders:[]};groups[key].orders.push(row);return groups;},{})).sort((a,b)=>b.orders.length-a.orders.length);
 const visibleAdminCustomers=adminCustomers.filter(customer=>[customer.name,customer.phone,customer.user_id].some(value=>String(value||'').toLowerCase().includes(customerSearch.trim().toLowerCase())));
-const filteredProviderServices=useMemo(()=>servicesData.filter(x=>x.provider==='drd3m').filter(x=>{const t=((x.name||'')+' '+(x.package_name||'')+' '+(x.category||'')+' '+(x.provider_service_id||x.id||'')).toLowerCase();const c=getProviderPlatform(x);return (providerModalCategory==='all'||providerModalCategory===c)&&(providerSubcategory==='all'||getProviderServiceGroup(x)===providerSubcategory)&&t.includes(providerModalSearch.trim().toLowerCase());}),[servicesData,providerModalCategory,providerSubcategory,providerModalSearch]);
+const filteredProviderServices=useMemo(()=>{const terms=providerDebouncedSearch.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);return servicesData.filter(x=>x.provider==='drd3m').filter(x=>{const t=[x.name,x.package_name,x.category,x.description,x.service_code,x.provider_service_id,x.id].filter(Boolean).join(' ').toLocaleLowerCase();const c=getProviderPlatform(x);return (providerModalCategory==='all'||getProviderPlatform(x)===providerModalCategory)&&(providerSubcategory==='all'||getProviderServiceGroup(x)===providerSubcategory)&&terms.every(term=>t.includes(term));});},[servicesData,providerModalCategory,providerSubcategory,providerDebouncedSearch]);
+useEffect(()=>{const timer=window.setTimeout(()=>setProviderDebouncedSearch(providerModalSearch),180);return()=>window.clearTimeout(timer);},[providerModalSearch]);
 
 useEffect(() => {
   if (!isSupabaseConfigured) return;
@@ -355,7 +357,7 @@ return <div className="app">
 <div className="package-grid">{servicesData.filter(item=>item.provider!=='drd3m'&&item.active&&item.category===selectedRechargeCategory).sort((a,b)=>Number(a.price)-Number(b.price)).map(item=><article className="package-card" key={item.id}><div className="package-card-top"><span>{item.package_name}</span><small><i/> متاح</small></div><p className="package-card-description">{item.name}</p><strong>{Number(item.price).toLocaleString('en-US')} <i>جنيه</i></strong><button type="button" className="package-order" onClick={()=>openOrder(item.name,item.package_name,Number(item.price).toLocaleString('en-US')+' جنيه',item.field_label,item)}>اطلب الآن <ArrowLeft size={15}/></button></article>)}</div>
 {!servicesLoading&&!servicesData.some(item=>item.provider!=='drd3m'&&item.active&&item.category===selectedRechargeCategory)&&<div className="catalog-empty">لا توجد باقات متاحة حاليًا.</div>}
 </section>}
-<label className="smm-form-field"><span>بحث عن خدمة</span><input value={providerModalSearch} onChange={e=>{setProviderModalSearch(e.target.value);setProviderVisibleCount(100);}} placeholder="ابحث باسم الخدمة أو رقمها..." /></label>
+<label className="smm-form-field smm-service-search"><span>بحث عن خدمة</span><div className="smm-search-control"><input type="search" value={providerModalSearch} onChange={e=>{setProviderModalSearch(e.target.value);setProviderVisibleCount(100);}} placeholder="ابحث باسم الخدمة أو رقمها..." autoComplete="off" /><button type="button" aria-label="مسح البحث" disabled={!providerModalSearch} onClick={()=>{setProviderModalSearch("");setProviderDebouncedSearch("");setProviderVisibleCount(100);}}>×</button></div></label>
 <section className="smm-service-browser">
 <div className="smm-browser-heading"><strong>{providerPlatforms.find(x=>x.value===providerModalCategory)?.label||'كل الخدمات'}</strong><span>{filteredProviderServices.length.toLocaleString('en-US')} خدمة</span></div>
 <div className="smm-category-chips" aria-label="أقسام الخدمات">{providerServiceGroups.filter(group=>group.value==='all'||servicesData.some(x=>x.provider==='drd3m'&&(providerModalCategory==='all'||getProviderPlatform(x)===providerModalCategory)&&getProviderServiceGroup(x)===group.value)).map(group=><button type="button" key={group.value} className={providerSubcategory===group.value?'active':''} onClick={()=>{setProviderSubcategory(group.value);setProviderVisibleCount(100);setProviderDetail(null);setProviderDetailQuantity('');setProviderDetailLink('');}}>{group.label}</button>)}</div>
