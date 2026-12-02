@@ -993,3 +993,21 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .mobile-menu.premium-sidebar .sidebar-scroll>button.active svg,.mobile-menu.premium-sidebar .sidebar-scroll>button:active svg{color:#ef9a2f}
 .sidebar-footer{display:grid;gap:8px;padding:13px 17px max(15px,env(safe-area-inset-bottom));border-top:1px solid #ffffff12;background:#0d1017}.sidebar-footer button{justify-content:center!important;min-height:43px!important;border:1px solid #e2a34455!important;border-radius:11px!important;background:#e2a34412!important;color:#e8b85e!important;font-weight:800!important}.sidebar-footer small{text-align:center;color:#626a79;font-size:9px;letter-spacing:1px}
 }
+
+
+/* Admin dashboard: comfortable single-column layout on phones and narrow tablets */
+@media(max-width:900px){
+  .account-dashboard{width:min(100% - 28px,720px);margin-inline:auto}
+  .service-admin{grid-template-columns:minmax(0,1fr)!important}
+  .service-editor,.service-admin-list{min-width:0;width:100%;box-sizing:border-box}
+  .service-editor input,.service-editor select,.service-editor textarea{max-width:100%;box-sizing:border-box}
+  .admin-tabs{flex-wrap:wrap}
+  .admin-tabs button{flex:1 1 auto}
+}
+@media(max-width:520px){
+  .account-dashboard{width:calc(100% - 22px)}
+  .service-admin{gap:12px}
+  .service-editor,.service-admin-list{padding:13px}
+  .admin-tabs{gap:6px}
+  .admin-tabs button{min-width:calc(33.333% - 6px);padding:9px 6px;font-size:10px}
+}
