@@ -1653,3 +1653,11 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-catalog-unified .smm-selected-service-title strong{font-size:1rem;color:#f1d79e;line-height:1.5}
 .provider-catalog-unified .smm-selected-service-title small{flex:0 0 auto;color:#d8b66c;direction:ltr}
 @media(max-width:620px){.provider-catalog-unified #smm-selected-service-details{scroll-margin-top:12px;scroll-margin-bottom:165px}}
+
+/* Smooth, mobile-friendly SMM service search */
+.provider-catalog-unified .smm-search-control{display:flex;align-items:center;gap:8px;min-width:0}
+.provider-catalog-unified .smm-search-control input{flex:1;min-width:0}
+.provider-catalog-unified .smm-search-control button{flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(218,181,103,.24);border-radius:10px;background:#1b1b19;color:#e5c77f;font-size:1.35rem;line-height:1}
+.provider-catalog-unified .smm-search-control button:disabled{opacity:.25}
+.provider-catalog-unified .smm-service-search input{scroll-margin-top:20px}
+.provider-catalog-unified .smm-service-cards{contain:content}
