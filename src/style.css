@@ -2174,3 +2174,10 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .orders-reference-table th,.orders-reference-table td{padding:8px 6px}
   .orders-reference-table td{font-size:.74rem}
 }
+
+
+/* In-app pull-to-refresh indicator; keep the gesture inside HAMO STORE. */
+html, body { overscroll-behavior-y: contain; }
+.hamo-pull-refresh{position:fixed;z-index:9999;top:calc(env(safe-area-inset-top, 0px) + 8px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid rgba(148,163,184,.25);border-radius:999px;background:rgba(15,23,42,.94);color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.2);font-size:13px;white-space:nowrap;pointer-events:none}
+.hamo-pull-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:hamo-pull-spin .7s linear infinite}
+@keyframes hamo-pull-spin{to{transform:rotate(360deg)}}
