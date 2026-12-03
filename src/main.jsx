@@ -277,26 +277,6 @@ useEffect(()=>{if(!user||!supabase){setWalletBalance(0);setWalletTransactions([]
 Promise.all([supabase.from('store_wallet_transactions').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),supabase.from('store_deposits').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100)]).then(([ledger,deposits])=>{if(!active)return;if(!ledger.error){setWalletTransactions(ledger.data||[]);setWalletBalance((ledger.data||[]).reduce((sum,row)=>sum+Number(row.amount),0));}if(!deposits.error)setDepositRequests(deposits.data||[]);});
 return()=>{active=false};},[user,activeView,supabaseReady,walletRefresh]);
 
-useEffect(()=>{
-  let startY=0,lastY=0,pulling=false,refreshing=false;
-  const onStart=e=>{if(window.scrollY<=0&&!pulling&&!refreshing){startY=e.touches[0].clientY;lastY=startY;pulling=true;}};
-  const onMove=e=>{if(!pulling)return;lastY=e.touches[0].clientY;};
-  const onEnd=async()=>{
-    if(!pulling)return;const distance=lastY-startY;pulling=false;
-    if(distance<85||window.scrollY>0||refreshing)return;
-    refreshing=true;setPullRefreshing(true);
-    try{
-      setOrdersRefresh(v=>v+1);setWalletRefresh(v=>v+1);setAdminRefresh(v=>v+1);
-      await Promise.allSettled([refreshServices(),refreshUnreadSupportCount()]);
-    }finally{refreshing=false;setPullRefreshing(false);}
-  };
-  document.addEventListener('touchstart',onStart,{passive:true});
-  document.addEventListener('touchmove',onMove,{passive:false});
-  document.addEventListener('touchend',onEnd,{passive:true});
-  document.addEventListener('touchcancel',onEnd,{passive:true});
-  return()=>{document.removeEventListener('touchstart',onStart);document.removeEventListener('touchmove',onMove);document.removeEventListener('touchend',onEnd);document.removeEventListener('touchcancel',onEnd);};
-},[user,activeView]);
-
 async function submitDeposit(e){e.preventDefault();if(!user||!supabase)return;setDepositSaving(true);if(depositForm.payment_method==='Paymob'){const {data,error}=await supabase.functions.invoke('paymob-create-intention',{body:{amount:Number(depositForm.amount),phone:depositForm.phone}});setDepositSaving(false);if(error||!data?.checkout_url){alert(data?.error||error?.message||'تعذر بدء الدفع عبر Paymob.');return;}window.location.assign(data.checkout_url);return;}const {error}=await supabase.from('store_deposits').insert({...depositForm,user_id:user.id,amount:Number(depositForm.amount)});setDepositSaving(false);if(error){alert('تعذر إرسال طلب الإيداع: '+error.message);return;}setDepositForm({amount:'',payment_method:'Vodafone Cash',sender_name:'',transfer_reference:'',customer_note:'',phone:''});alert('تم إرسال طلب الإيداع للمراجعة. الرصيد لا يضاف إلا بعد التأكد من التحويل.');setActiveView('wallet');window.setTimeout(()=>document.querySelector('.wallet-top-balance')?.scrollIntoView({behavior:'smooth',block:'start'}),120);}
 async function reviewDeposit(id,approve){const {error}=await supabase.rpc('review_store_deposit',{p_deposit_id:id,p_approve:approve,p_admin_note:null});if(error){alert('تعذر مراجعة الإيداع: '+error.message);return;}const {data}=await supabase.from('store_deposits').select('*').order('created_at',{ascending:false}).limit(200);setDepositRequests(data||[]);}
 
