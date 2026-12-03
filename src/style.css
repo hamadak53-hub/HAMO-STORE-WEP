@@ -1902,3 +1902,10 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .provider-catalog-unified .smm-form-limits>span{align-items:flex-start;flex-direction:column;gap:4px}
  .provider-catalog-unified .smm-form-charge{align-items:flex-start;flex-direction:column;gap:5px}
 }
+
+
+/* Original DrD3M metadata presentation */
+.provider-catalog-unified .smm-form-description>p{white-space:pre-line;overflow-wrap:anywhere}
+.provider-catalog-unified .smm-form-limits{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.provider-catalog-unified .smm-form-limits>span{min-width:0;align-items:flex-start;flex-direction:column;gap:5px}
+.provider-catalog-unified .smm-form-limits b{overflow-wrap:anywhere;text-align:start}
