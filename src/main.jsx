@@ -389,7 +389,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 </article>})}
 </div>
 <p className="smm-orders-footnote">بيانات عداد البداية والعدد المتبقي ورقم المورد تظهر عند توفر تحديثات المورد للطلب.</p>
-</section>}}{activeView==='store' && <><section className="services wrap" id="services">
+</section>}{activeView==='store' && <><section className="services wrap" id="services">
 <div className="catalog-tools compact-catalog-search"><label className="catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={catalogQuery} onChange={e=>{setCatalogQuery(e.target.value);setProviderCatalogLimit(30);}} placeholder="ابحث عن خدمة أو باقة..." aria-label="ابحث عن خدمة أو باقة"/></label></div>
 <section className="provider-catalog provider-catalog-unified smm-order-page">
 <div className="provider-catalog-head"><div><div className="eyebrow">HAMO STORE · NEW SMM ORDER</div><h3>طلب خدمة جديدة</h3><p>اختار المنصة والخدمة، وبعدها أدخل الرابط والكمية.</p></div></div>
