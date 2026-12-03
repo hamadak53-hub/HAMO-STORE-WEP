@@ -1661,3 +1661,69 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-catalog-unified .smm-search-control button:disabled{opacity:.25}
 .provider-catalog-unified .smm-service-search input{scroll-margin-top:20px}
 .provider-catalog-unified .smm-service-cards{contain:content}
+
+
+/* Mobile experience polish — HAMO STORE */
+@media(max-width:760px){
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+  .app{overflow-x:clip}
+  .wrap{width:calc(100% - 24px);max-width:100%}
+  .nav{position:sticky;top:0;z-index:90;min-height:64px;height:auto;padding-top:env(safe-area-inset-top,0px);background:rgba(10,10,10,.94);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+  .nav .brand{min-width:0}
+  .nav .brand>span:last-child{font-size:14px}
+  .nav-actions{gap:7px}
+  .nav-actions .login,.nav-actions .customer-name{display:none}
+  .menu{width:42px;height:42px;border-radius:13px}
+  .home-redesign{padding-top:14px}
+  .home-wallet-card{gap:10px;padding:14px;border-radius:18px}
+  .home-wallet-card>button{padding:11px 12px;font-size:12px}
+  .home-social-banner{min-height:132px;padding:16px;border-radius:19px}
+  .home-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .home-popular-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .account-dashboard{margin-top:12px;padding:16px 13px;border-radius:18px}
+  .account-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .account-heading h2{font-size:23px}
+  .admin-tabs{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap;gap:7px;padding:0 0 10px;margin-inline:-2px}
+  .admin-tabs::-webkit-scrollbar{display:none}
+  .admin-tabs button{flex:0 0 auto;min-height:42px;padding:9px 13px}
+  .service-admin{grid-template-columns:minmax(0,1fr);gap:12px}
+  .service-editor,.service-admin-list{min-width:0;padding:15px;border-radius:14px}
+  .service-editor input,.service-editor select,.service-editor textarea,
+  .wallet-deposit-form input,.wallet-deposit-form select{font-size:16px!important;min-height:48px}
+  .wallet-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .wallet-deposit-form{padding:15px}
+  .wallet-overview{grid-template-columns:minmax(0,1fr)}
+  .wallet-overview-card{min-width:0;padding:17px}
+  .wallet-overview-card strong{font-size:clamp(23px,7vw,30px);overflow-wrap:anywhere}
+  .mobile-bottom-nav{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+  .mobile-bottom-nav button{min-height:52px;gap:3px}
+  .mobile-bottom-nav button span{font-size:clamp(8px,2.5vw,10px)}
+  .mobile-bottom-nav .mobile-nav-primary{transform:translateY(-7px)}
+  .mobile-bottom-nav .mobile-nav-primary>span{width:52px;height:52px}
+  .floating-contacts{right:12px;left:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));gap:9px}
+  .floating-contacts .contact-link{width:45px;height:45px}
+  .smm-inline-order,.smm-service-browser,.smm-service-cards,.smm-form-description{min-width:0}
+  .smm-category-chips button{min-height:40px;padding:8px 12px}
+  .smm-service-card{min-height:0}
+  .smm-form-charge{gap:12px;flex-wrap:wrap}
+  .order-submit,.provider-order-disabled,.primary,.secondary{min-height:48px}
+  input,select,textarea,button{touch-action:manipulation}
+}
+@media(max-width:420px){
+  .home-redesign-top b{font-size:1.2rem}
+  .home-wallet-card strong{font-size:1.12rem}
+  .home-wallet-icon{width:38px;height:38px}
+  .home-benefits article{min-width:0;padding:11px}
+  .home-popular-grid{grid-template-columns:minmax(0,1fr)}
+  .wallet-step-title h3{font-size:15px}
+  .wallet-copy-number{gap:8px;flex-wrap:wrap}
+  .wallet-copy-number strong{font-size:18px;letter-spacing:2px}
+  .support-columns{grid-template-columns:minmax(0,1fr)}
+  .support-thread{padding:12px}
+  .support-message{max-width:96%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
