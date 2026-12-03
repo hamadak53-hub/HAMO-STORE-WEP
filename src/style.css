@@ -2045,3 +2045,35 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .provider-catalog-unified .smm-category-dialog{border-radius:24px}
  .provider-catalog-unified .smm-category-option{min-height:68px;padding:12px 18px;font-size:1.12rem}
 }
+
+
+/* Service picker: expand downward like the category picker, using HAMO's dark/gold palette */
+.provider-catalog-unified .smm-service-select{position:relative!important;display:grid!important;gap:9px!important;min-width:0!important}
+.provider-catalog-unified .smm-service-select-list{
+  position:relative!important;inset:auto!important;z-index:8!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;max-height:min(56vh,480px)!important;
+  margin-top:2px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  border:1.5px solid rgba(218,181,103,.62)!important;border-radius:16px!important;
+  background:linear-gradient(160deg,#24221e 0%,#17181d 100%)!important;
+  color:#f3e5c4!important;box-shadow:0 14px 34px rgba(0,0,0,.34)!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+.provider-catalog-unified .smm-service-select-list>.smm-service-option{
+  display:grid!important;grid-template-columns:26px minmax(0,1fr) 18px!important;
+  align-items:center!important;gap:10px!important;width:100%!important;
+  min-height:66px!important;height:auto!important;max-height:none!important;
+  flex:0 0 auto!important;padding:12px 14px!important;
+  border:0!important;border-bottom:1px solid rgba(218,181,103,.19)!important;
+  border-radius:0!important;background:transparent!important;color:#f1e5ce!important;
+  text-align:right!important;white-space:normal!important;transform:none!important;
+}
+.provider-catalog-unified .smm-service-select-list>.smm-service-option:last-child{border-bottom:0!important}
+.provider-catalog-unified .smm-service-select-list>.smm-service-option:hover,
+.provider-catalog-unified .smm-service-select-list>.smm-service-option.selected{
+  background:rgba(211,174,109,.13)!important;color:#f7dfae!important;
+}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-icon,
+.provider-catalog-unified .smm-service-select-list .smm-service-option-arrow{color:#d8b66c!important}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-copy>b{color:#f3e5c4!important;font-weight:800!important}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-copy>small{color:#bcae91!important}
