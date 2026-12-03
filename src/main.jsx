@@ -280,7 +280,7 @@ return()=>{active=false};},[user,activeView,supabaseReady,walletRefresh]);
 useEffect(()=>{
   let startY=0,lastY=0,pulling=false,refreshing=false;
   const onStart=e=>{if(window.scrollY<=0&&!pulling&&!refreshing){startY=e.touches[0].clientY;lastY=startY;pulling=true;}};
-  const onMove=e=>{if(!pulling)return;lastY=e.touches[0].clientY;const distance=lastY-startY;if(distance>0&&window.scrollY<=0){if(distance>8)e.preventDefault();}};
+  const onMove=e=>{if(!pulling)return;lastY=e.touches[0].clientY;};
   const onEnd=async()=>{
     if(!pulling)return;const distance=lastY-startY;pulling=false;
     if(distance<85||window.scrollY>0||refreshing)return;
