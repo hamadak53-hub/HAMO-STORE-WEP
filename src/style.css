@@ -1946,3 +1946,82 @@ button.client-stat-card{font:inherit;cursor:pointer}
 
 /* Keep the final SMM package card clear of the fixed mobile navigation */
 .provider-catalog-unified{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
+
+
+/* Fix mobile SMM service dropdown rows: isolate each service and allow long names to wrap */
+.provider-catalog-unified .smm-service-select-list{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  max-height:min(62vh,560px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  contain:layout paint!important;
+}
+.provider-catalog-unified .smm-service-select-list>.smm-service-option{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:26px minmax(0,1fr) 18px!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  flex:0 0 auto!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:68px!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:12px 13px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  transform:none!important;
+  line-height:1.45!important;
+  text-align:right!important;
+}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-copy{
+  position:static!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-copy>b{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.5!important;
+  text-align:right!important;
+}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-copy>small{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+  line-height:1.4!important;
+}
+.provider-catalog-unified .smm-service-select-list .smm-service-option-icon,
+.provider-catalog-unified .smm-service-select-list .smm-service-option-arrow{
+  position:static!important;
+  align-self:center!important;
+  flex:none!important;
+  min-width:0!important;
+  height:auto!important;
+  transform:none!important;
+}
