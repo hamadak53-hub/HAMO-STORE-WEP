@@ -358,15 +358,21 @@ async function submitOrder(e){
   setOrder(null);setCouponCode('');setCouponQuote(null);setActiveView('orders');
 }
 async function refreshMyOrders(){
-  if(!supabase)return;
-  const providerOrders=myOrders.filter(item=>item.provider==='drd3m'&&item.provider_order_id).slice(0,15);
-  await Promise.all(providerOrders.map(async item=>{
-    try{
-      await supabase.functions.invoke('drd3m-order-gateway',{body:{action:'status',order_id:item.id}});
-    }catch(error){console.error('Provider order status refresh failed:',item.id,error);}
+  if(!supabase||!user)return;
+  const {data:providerOrders,error:loadError}=await supabase.from('store_orders').select('id,provider,provider_order_id').eq('user_id',user.id).eq('provider','drd3m').not('provider_order_id','is',null).order('created_at',{ascending:false}).limit(15);
+  if(loadError){console.error('Provider orders load failed:',loadError);setOrdersRefresh(v=>v+1);return;}
+  await Promise.all((providerOrders||[]).map(async item=>{
+    const {data,error}=await supabase.functions.invoke('drd3m-order-gateway',{body:{action:'status',order_id:item.id}});
+    if(error||data?.error)console.error('Provider order status refresh failed:',item.id,error||data?.error);
   }));
   setOrdersRefresh(v=>v+1);
 }
+useEffect(()=>{
+  if(!user||activeView!=='orders'||!supabase)return;
+  let active=true;
+  const timer=window.setTimeout(()=>{if(active)refreshMyOrders();},250);
+  return()=>{active=false;window.clearTimeout(timer);};
+},[user,activeView,supabaseReady]);
 const visibleMyOrders=myOrders.filter(item=>{const status=String(item.provider_status||item.status||'').toLowerCase();const q=myOrdersQuery.trim().toLowerCase();const matchesQuery=!q||[item.id,item.provider_order_id,item.service,item.package_name,item.account_identifier].some(v=>String(v||'').toLowerCase().includes(q));const statusKey=({pending:['pending','awaiting','in progress'],processing:['processing','in progress','partial'],completed:['completed','complete'],partial:['partial'],cancelled:['cancelled','canceled'],rejected:['rejected','failed']});const matchesStatus=myOrdersStatus==='all'||(statusKey[myOrdersStatus]||[]).some(v=>status.includes(v));return matchesQuery&&matchesStatus;});
 
 return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={storeLanguage} dir={storeLanguage==='ar'?'rtl':'ltr'}>
