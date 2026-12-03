@@ -1727,3 +1727,45 @@ button.client-stat-card{font:inherit;cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Global store theme and language controls */
+.app.theme-light{background:#f5f6f8!important;color:#20232b!important;color-scheme:light}
+.app.theme-light main,.app.theme-light .home-redesign,.app.theme-light .account-dashboard,
+.app.theme-light .client-dashboard,.app.theme-light .service-editor,.app.theme-light .service-admin-list,
+.app.theme-light .support-thread,.app.theme-light .smm-inline-order,.app.theme-light .provider-catalog-unified.smm-order-page{
+ background:#fff!important;color:#20232b!important;border-color:#e1e4e9!important;box-shadow:0 8px 28px #18202b0d!important
+}
+.app.theme-light .nav{background:#ffffffed!important;border-color:#e3e5e9!important}
+.app.theme-light .nav a,.app.theme-light .nav button,.app.theme-light .home-redesign-top b,
+.app.theme-light .home-wallet-card small,.app.theme-light .home-redesign p,
+.app.theme-light .account-dashboard h2,.app.theme-light .service-editor label,
+.app.theme-light .service-admin-list h3,.app.theme-light .service-admin-list p,
+.app.theme-light .support-thread,.app.theme-light .provider-catalog-head h3{color:#252936!important}
+.app.theme-light .home-wallet-card,.app.theme-light .home-social-banner,.app.theme-light .wallet-overview-card,
+.app.theme-light .wallet-balance,.app.theme-light .smm-service-card,.app.theme-light .smm-platform-tile,
+.app.theme-light .smm-form-description,.app.theme-light .support-message,.app.theme-light .service-admin-row{
+ background:#f7f8fa!important;color:#20232b!important;border-color:#e0e3e8!important
+}
+.app.theme-light input,.app.theme-light select,.app.theme-light textarea,
+.app.theme-light .smm-form-field input,.app.theme-light .smm-form-field select{
+ background:#fff!important;color:#20232b!important;border-color:#d9dde4!important;color-scheme:light
+}
+.app.theme-light input::placeholder,.app.theme-light textarea::placeholder{color:#858b98!important}
+.app.theme-light .mobile-bottom-nav{background:#ffffffed!important;border-color:#e0e3e8!important}
+.app.theme-light .mobile-bottom-nav button{color:#626b7a}
+.app.theme-light .mobile-bottom-nav button.active{color:#a8791d}
+.app.theme-light .mobile-menu{background:#fff!important;color:#20232b!important}
+.app.theme-light .more-section-title,.app.theme-light .more-preference-row b,
+.app.theme-light .more-preference-pair b{color:#252936!important}
+.more-preference-choice{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff05;color:inherit;text-align:right;font:inherit;cursor:pointer}
+.more-preference-choice span{display:grid;gap:5px}
+.more-preference-choice small{color:#999;font-size:10px}
+.more-preference-choice b{font-size:13px}
+.app[dir="ltr"]{direction:ltr}
+.app[dir="ltr"] .home-redesign,.app[dir="ltr"] .account-dashboard,.app[dir="ltr"] .service-editor,
+.app[dir="ltr"] .service-admin-list,.app[dir="ltr"] .wallet-layout,.app[dir="ltr"] .support-columns{direction:ltr;text-align:left}
+.app[dir="ltr"] .home-redesign-top,.app[dir="ltr"] .home-wallet-card,.app[dir="ltr"] .home-social-banner,
+.app[dir="ltr"] .account-heading,.app[dir="ltr"] .service-admin-row{direction:ltr;text-align:left}
+.app[dir="ltr"] .smm-service-card{text-align:left}
+.app[dir="ltr"] .smm-service-card-top b{text-align:left}
+@media(max-width:760px){.app.theme-light .mobile-bottom-nav{box-shadow:0 -8px 28px #18202b12}}
