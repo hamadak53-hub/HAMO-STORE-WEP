@@ -134,7 +134,7 @@ const categories = [
  {icon:ShoppingBag,title:'حسابات للبيع',desc:'حسابات TikTok وPUBG'}
 ];
 function App(){
-useEffect(()=>{const root=document.querySelector('.app');if(!root)return;const originals=new WeakMap();const translate=()=>{const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(!originals.has(node))originals.set(node,node.nodeValue);const original=originals.get(node);const key=original.trim();const next=storeLanguage==='en'&&HAMO_EN[key]?original.replace(key,HAMO_EN[key]):original;if(node.nodeValue!==next)node.nodeValue=next;}root.querySelectorAll('input[placeholder],textarea[placeholder],button[aria-label]').forEach(el=>{for(const attr of ['placeholder','aria-label']){if(!el.hasAttribute(attr))continue;const key=el.getAttribute('data-hamo-'+attr)||el.getAttribute(attr);if(!el.hasAttribute('data-hamo-'+attr))el.setAttribute('data-hamo-'+attr,key);el.setAttribute(attr,storeLanguage==='en'?(HAMO_EN[key]||key):key);}});};translate();const observer=new MutationObserver(()=>translate());observer.observe(root,{subtree:true,childList:true,characterData:true});return()=>observer.disconnect();},[storeLanguage,activeView,menuOpen]);
+
 const [authOpen, setAuthOpen] = useState(false);
 const [menuOpen, setMenuOpen] = useState(false);
 const [menuDarkMode,setMenuDarkMode]=useState(true);
