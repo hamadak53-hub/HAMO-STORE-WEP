@@ -1769,3 +1769,17 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .app[dir="ltr"] .smm-service-card{text-align:left}
 .app[dir="ltr"] .smm-service-card-top b{text-align:left}
 @media(max-width:760px){.app.theme-light .mobile-bottom-nav{box-shadow:0 -8px 28px #18202b12}}
+
+/* Hard reset for SMM catalogue cards: prevent inherited positioning/layout collisions */
+.provider-catalog-unified .smm-service-cards{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;contain:none!important;overflow-y:auto!important;overflow-x:hidden!important}
+.provider-catalog-unified .smm-service-cards>.smm-service-card{position:relative!important;display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;white-space:normal!important;transform:none!important;text-align:right!important;line-height:1.5!important}
+.provider-catalog-unified .smm-service-card-top,
+.provider-catalog-unified .smm-service-card>small,
+.provider-catalog-unified .smm-service-card-meta{position:static!important;inset:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;float:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;transform:none!important;white-space:normal!important}
+.provider-catalog-unified .smm-service-card-top b,
+.provider-catalog-unified .smm-service-card-top strong,
+.provider-catalog-unified .smm-service-card>small,
+.provider-catalog-unified .smm-service-card-meta b,
+.provider-catalog-unified .smm-service-card-meta span{position:static!important;display:block!important;float:none!important;width:auto!important;height:auto!important;overflow-wrap:anywhere!important;white-space:normal!important;transform:none!important;line-height:1.55!important}
+.provider-catalog-unified .smm-service-card-top b{direction:ltr!important;text-align:right!important}
+.provider-catalog-unified .smm-service-card-top strong{direction:rtl!important}
