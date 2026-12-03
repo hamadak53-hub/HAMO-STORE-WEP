@@ -1909,3 +1909,36 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-catalog-unified .smm-form-limits{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 .provider-catalog-unified .smm-form-limits>span{min-width:0;align-items:flex-start;flex-direction:column;gap:5px}
 .provider-catalog-unified .smm-form-limits b{overflow-wrap:anywhere;text-align:start}
+
+
+/* HAMO STORE gold service picker and details */
+.provider-catalog-unified .smm-service-trigger{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+ min-height:60px;padding:12px 15px;border:1.5px solid rgba(218,181,103,.62);
+ border-radius:15px;background:linear-gradient(145deg,#24221e,#17181d);
+ color:#f3e5c4;text-align:right;font:inherit;font-weight:800;
+ box-shadow:0 5px 18px rgba(0,0,0,.18);transition:border-color .18s,background .18s
+}
+.provider-catalog-unified .smm-service-trigger:focus-visible{outline:2px solid #d8b66c;outline-offset:3px}
+.provider-catalog-unified .smm-service-trigger:disabled{opacity:.5;cursor:not-allowed}
+.provider-catalog-unified .smm-service-trigger-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.provider-catalog-unified .smm-service-trigger-copy b{font-size:.91rem;line-height:1.5;overflow-wrap:anywhere}
+.provider-catalog-unified .smm-service-trigger-copy small{color:#d8b66c;font-size:.73rem;direction:ltr;text-align:right}
+.provider-catalog-unified .smm-service-trigger-chevron{flex:0 0 auto;color:#d8b66c;font-size:1.35rem}
+.provider-catalog-unified .smm-service-select-list{border:1px solid rgba(218,181,103,.35);border-radius:14px;background:#17181d;box-shadow:0 12px 28px rgba(0,0,0,.24);overflow:hidden}
+.provider-catalog-unified .smm-service-option{grid-template-columns:28px minmax(0,1fr) 18px!important;min-height:60px!important;padding:11px 13px!important;color:#eee5d5!important}
+.provider-catalog-unified .smm-service-option.selected{background:rgba(218,181,103,.16)!important;box-shadow:inset -3px 0 #d8b66c!important}
+.provider-catalog-unified .smm-service-option-copy b{font-size:.9rem;color:#f0e5d0}
+.provider-catalog-unified .smm-service-option-copy small{color:#d8b66c}
+.provider-catalog-unified .smm-form-description{border-color:rgba(218,181,103,.32);background:linear-gradient(145deg,rgba(218,181,103,.075),rgba(255,255,255,.018));}
+.provider-catalog-unified .smm-form-description>b{color:#e4c77f;font-size:.88rem}
+.provider-catalog-unified .smm-form-limits>span{border:1px solid rgba(218,181,103,.10);background:rgba(255,255,255,.035)}
+.provider-catalog-unified .smm-form-limits b{color:#f0d99e}
+.app.theme-light .provider-catalog-unified .smm-service-trigger{background:#fffaf0;color:#302719;border-color:#c9a65c}
+.app.theme-light .provider-catalog-unified .smm-service-trigger-copy b{color:#302719}
+.app.theme-light .provider-catalog-unified .smm-service-trigger-copy small,
+.app.theme-light .provider-catalog-unified .smm-service-trigger-chevron{color:#8b6827}
+.app.theme-light .provider-catalog-unified .smm-service-select-list{background:#fff;border-color:#dfd2b8}
+.app.theme-light .provider-catalog-unified .smm-service-option{color:#302719!important}
+.app.theme-light .provider-catalog-unified .smm-service-option-copy b{color:#302719}
+.app.theme-light .provider-catalog-unified .smm-form-description{background:linear-gradient(145deg,#fffaf0,#fff);border-color:#e6d8b8}
