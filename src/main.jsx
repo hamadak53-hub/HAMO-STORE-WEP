@@ -379,14 +379,20 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <article><strong>{myOrders.filter(x=>['pending','awaiting','pending_payment_review'].includes(String(x.provider_status||x.status||'').toLowerCase())).length}</strong><span>قيد الانتظار</span></article>
 <article><strong>{myOrders.filter(x=>['processing','in progress'].includes(String(x.provider_status||x.status||'').toLowerCase())).length}</strong><span>قيد التنفيذ</span></article>
 </div>
-<div className="orders-reference-list">
-{ordersLoading?<p className="smm-orders-empty">جاري تحميل طلباتك...</p>:visibleMyOrders.length===0?<p className="smm-orders-empty">{myOrders.length?'لا توجد طلبات مطابقة للبحث أو الحالة المحددة.':'لا توجد طلبات مسجلة في هذا القسم. يمكنك إنشاء طلب جديد في أي وقت.'}</p>:visibleMyOrders.map(item=>{const st=String(item.provider_status||item.status||'pending').toLowerCase();const label=st==='pending'?'قيد الانتظار':['processing','in progress'].includes(st)?'قيد التنفيذ':['completed','complete'].includes(st)?'مكتمل':st==='partial'?'مكتمل جزئي':['cancelled','canceled'].includes(st)?'ملغي':st==='rejected'||st==='failed'?'ملغي':item.provider_status||item.status;return <article className="orders-reference-card" key={item.id}>
-<div className="orders-reference-card-head"><div><b>{item.service}</b><span>{item.package_name}</span></div><strong>{item.price_label}</strong></div>
-<div className="orders-reference-card-meta"><span>رقم الطلب: <b>{item.provider_order_id||item.id}</b></span><span>{new Date(item.created_at).toLocaleString('ar-EG')}</span></div>
-<div className="orders-reference-card-data"><span>الكمية <b>{Number(item.quantity||1).toLocaleString('en-US')}</b></span><span>عداد البداية <b>{item.provider_start_count==null?'—':Number(item.provider_start_count).toLocaleString('en-US')}</b></span><span>العدد المتبقي <b>{item.provider_remains==null?'—':Number(item.provider_remains).toLocaleString('en-US')}</b></span></div>
-{item.account_identifier&&<a href={/^https?:\/\//i.test(item.account_identifier)?item.account_identifier:undefined} target="_blank" rel="noreferrer" className="orders-reference-link">{item.account_identifier}</a>}
-<div className="orders-reference-card-foot"><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span><small>ID: {item.id}</small></div>
-</article>})}
+<div className="orders-reference-table-wrap">
+{ordersLoading?<p className="smm-orders-empty">جاري تحميل طلباتك...</p>:visibleMyOrders.length===0?<p className="smm-orders-empty">{myOrders.length?'لا توجد طلبات مطابقة للبحث أو الحالة المحددة.':'لا توجد طلبات مسجلة في هذا القسم. يمكنك إنشاء طلب جديد في أي وقت.'}</p>:<table className="orders-reference-table">
+<thead><tr><th>رقم الطلب</th><th>الخدمة</th><th>السعر</th><th>الكمية</th><th>عداد البداية</th><th>العدد المتبقي</th><th>الحالة</th><th>التاريخ</th><th>الرابط</th></tr></thead>
+<tbody>{visibleMyOrders.map(item=>{const st=String(item.provider_status||item.status||'pending').toLowerCase();const label=st==='pending'?'قيد الانتظار':['processing','in progress'].includes(st)?'قيد التنفيذ':['completed','complete'].includes(st)?'مكتمل':st==='partial'?'مكتمل جزئي':['cancelled','canceled'].includes(st)?'ملغي':st==='rejected'||st==='failed'?'ملغي':item.provider_status||item.status;return <tr key={item.id}>
+<td><bdi>{item.provider_order_id||item.id}</bdi><small className="orders-reference-table-id">ID: {item.id}</small></td>
+<td><strong>{item.service}</strong>{item.package_name&&<small className="orders-reference-table-package">{item.package_name}</small>}</td>
+<td>{item.price_label}</td>
+<td><bdi>{Number(item.quantity||1).toLocaleString('en-US')}</bdi></td>
+<td><bdi>{item.provider_start_count==null?'—':Number(item.provider_start_count).toLocaleString('en-US')}</bdi></td>
+<td><bdi>{item.provider_remains==null?'—':Number(item.provider_remains).toLocaleString('en-US')}</bdi></td>
+<td><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></td>
+<td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('ar-EG')}</time></td>
+<td>{item.account_identifier&&/^https?:\\/\\//i.test(item.account_identifier)?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:item.account_identifier||'—'}</td>
+</tr>})}</tbody></table>}
 </div>
 <p className="smm-orders-footnote">بيانات عداد البداية والعدد المتبقي ورقم المورد تظهر عند توفر تحديثات المورد للطلب.</p>
 </section>}{activeView==='store' && <><section className="services wrap" id="services">
