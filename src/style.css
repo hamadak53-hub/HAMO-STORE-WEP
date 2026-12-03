@@ -1858,3 +1858,47 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .customer-orders-page .customer-order-card{padding:14px}
  .customer-orders-page .customer-order-card .admin-order-top{flex-direction:column}
 }
+
+/* SMM service picker — clearer hierarchy and compact service details */
+.provider-catalog-unified .smm-inline-order{display:grid;gap:16px;padding:clamp(14px,2.5vw,24px);border:1px solid rgba(218,181,103,.2);border-radius:20px;background:linear-gradient(155deg,rgba(32,30,25,.96),rgba(17,19,25,.98));}
+.provider-catalog-unified .smm-service-search,.provider-catalog-unified .smm-category-select,.provider-catalog-unified .smm-service-select{display:grid;gap:8px;margin:0;min-width:0}
+.provider-catalog-unified .smm-service-search>span,.provider-catalog-unified .smm-category-select>span,.provider-catalog-unified .smm-service-select>span{font-size:.84rem;font-weight:800;letter-spacing:.01em;color:#e4c77f}
+.provider-catalog-unified .smm-browser-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(218,181,103,.2);border-radius:13px;background:rgba(218,181,103,.07)}
+.provider-catalog-unified .smm-browser-heading strong{font-size:1rem;font-weight:850;color:#f4dfaa}
+.provider-catalog-unified .smm-browser-heading span{flex:0 0 auto;color:#aaa;font-size:.78rem}
+.provider-catalog-unified .smm-service-browser{display:grid;gap:12px;min-width:0}
+.provider-catalog-unified .smm-search-control input{min-height:52px;border-radius:12px;padding-inline:14px}
+.provider-catalog-unified .smm-category-select select,.provider-catalog-unified .smm-service-select select{min-height:54px;border-radius:12px;padding:11px 14px;font-size:.91rem}
+.provider-catalog-unified .smm-selected-service-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.provider-catalog-unified .smm-selected-service-title strong{font-size:1rem;line-height:1.6;font-weight:850;overflow-wrap:anywhere}
+.provider-catalog-unified .smm-selected-service-title small{padding:4px 8px;border:1px solid rgba(218,181,103,.25);border-radius:8px;background:rgba(218,181,103,.08);font-size:.72rem}
+.provider-catalog-unified .smm-form-description{display:grid;gap:9px;padding:16px;border:1px solid rgba(218,181,103,.22);border-radius:15px;background:rgba(255,255,255,.025)}
+.provider-catalog-unified .smm-form-description>b{font-size:.8rem;color:#d9bd7d}
+.provider-catalog-unified .smm-form-description>p{margin:0;color:#c2c2c2;font-size:.87rem;line-height:1.8;overflow-wrap:anywhere}
+.provider-catalog-unified .smm-form-limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px}
+.provider-catalog-unified .smm-form-limits>span{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.045);font-size:.78rem;color:#aaa}
+.provider-catalog-unified .smm-form-limits b{color:#f0d99e;font-size:.9rem}
+.provider-catalog-unified .smm-inline-order>.smm-form-field{display:grid;gap:8px;margin:0}
+.provider-catalog-unified .smm-inline-order>.smm-form-field>span{font-size:.84rem;font-weight:800;color:#e4c77f}
+.provider-catalog-unified .smm-inline-order>.smm-form-field input{min-height:50px;border-radius:11px;padding:11px 13px}
+.provider-catalog-unified .smm-form-charge{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid rgba(218,181,103,.27);border-radius:13px;background:rgba(218,181,103,.08)}
+.provider-catalog-unified .smm-form-charge>span{font-size:.84rem;color:#c5b58e}
+.provider-catalog-unified .smm-form-charge>strong{font-size:1.12rem;color:#f0d38d}
+.provider-catalog-unified .smm-load-more{min-height:44px;border:1px dashed rgba(218,181,103,.4);border-radius:11px;background:transparent;color:#e1c27c;font:inherit;font-size:.84rem;font-weight:800}
+.provider-catalog-unified .provider-order-disabled{width:100%;min-height:50px;opacity:.55;cursor:not-allowed}
+.provider-catalog-unified .provider-detail-note{display:block;text-align:center;color:#999;font-size:.76rem;line-height:1.7}
+.app.theme-light .provider-catalog-unified .smm-inline-order{background:#fff;border-color:#e6dfd0}
+.app.theme-light .provider-catalog-unified .smm-browser-heading{background:#fffaf0;border-color:#eadfca}
+.app.theme-light .provider-catalog-unified .smm-browser-heading strong,.app.theme-light .provider-catalog-unified .smm-selected-service-title strong{color:#40331b}
+.app.theme-light .provider-catalog-unified .smm-form-description>p{color:#626775}
+.app.theme-light .provider-catalog-unified .smm-form-limits>span{background:#f5f6f8;color:#697080}
+.app.theme-light .provider-catalog-unified .smm-form-limits b{color:#805f22}
+.app.theme-light .provider-catalog-unified .smm-form-charge{background:#fff9eb;border-color:#ead9b4}
+.app.theme-light .provider-catalog-unified .smm-form-charge>strong{color:#805f22}
+@media(max-width:620px){
+ .provider-catalog-unified .smm-inline-order{gap:13px;padding:13px;border-radius:16px}
+ .provider-catalog-unified .smm-browser-heading{align-items:flex-start;flex-direction:column;gap:3px}
+ .provider-catalog-unified .smm-selected-service-title{flex-direction:column;gap:6px}
+ .provider-catalog-unified .smm-form-limits>span{align-items:flex-start;flex-direction:column;gap:4px}
+ .provider-catalog-unified .smm-form-charge{align-items:flex-start;flex-direction:column;gap:5px}
+}
