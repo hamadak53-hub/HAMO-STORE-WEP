@@ -591,7 +591,7 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
     font-weight:800;
     white-space:nowrap;
   }
-  .nav-actions .nav-logout{display:none!important}
+  
 }
 @media(max-width:420px){
   .nav-actions .login:first-child:not(.nav-logout){
@@ -727,7 +727,7 @@ footer{border-top:1px solid rgba(255,255,255,.045)}
   .nav>.brand small{font-size:6px;letter-spacing:1.1px}
   .nav>.brand .brand-mark{width:33px;height:33px}
   .nav>.nav-actions{grid-template-columns:39px minmax(0,1fr);gap:5px}
-  .nav-actions .menu{width:39px;height:39px}
+  
   .nav-actions .login:first-child:not(.nav-logout){max-width:116px;min-height:39px;font-size:10px}
 }
 
@@ -1687,7 +1687,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .admin-tabs{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap;gap:7px;padding:0 0 10px;margin-inline:-2px}
   .admin-tabs::-webkit-scrollbar{display:none}
   .admin-tabs button{flex:0 0 auto;min-height:42px;padding:9px 13px}
-  .service-admin{grid-template-columns:minmax(0,1fr);gap:12px}
+  
   .service-editor,.service-admin-list{min-width:0;padding:15px;border-radius:14px}
   .service-editor input,.service-editor select,.service-editor textarea,
   .wallet-deposit-form input,.wallet-deposit-form select{font-size:16px!important;min-height:48px}
