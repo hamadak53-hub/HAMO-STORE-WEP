@@ -303,7 +303,7 @@ async function deleteService(item){if(!confirm('متأكد إنك عايز تح�
 async function setOrderStatus(id,status){const {error}=await supabase.from('store_orders').update({status}).eq('id',id);if(error){alert('تعذر تحديث حالة الطلب');return;}setAdminOrders(rows=>rows.map(row=>row.id===id?{...row,status}:row));setMyOrders(rows=>rows.map(row=>row.id===id?{...row,status}:row));}
 async function signOut(){ if (supabase) await supabase.auth.signOut(); setUser(null); }
 async function refreshUnreadSupportCount(){if(!user||!supabase)return;const {count,error}=await supabase.from('store_support_notifications').select('id',{count:'exact',head:true}).is('read_at',null);if(!error)setUnreadSupportCount(count||0);}
-function openOrder(service, packageName, price, fieldLabel, serviceItem=null){ setOrderError(''); setCouponCode(''); setCouponQuote(null); setOrder({service, packageName, price, fieldLabel, provider:serviceItem?.provider||null, providerServiceId:serviceItem?.provider_service_id||null, providerMin:serviceItem?.provider_min??null, providerMax:serviceItem?.provider_max??null, basePrice:Number(String(price).replace(/[^0-9.]/g,''))}); setOrderForm({name:customerName || '', phone:'', accountId:'', quantity:'1', notes:''}); }
+function openOrder(service, packageName, price, fieldLabel, serviceItem=null){ setOrderError(''); setCouponCode(''); setCouponQuote(null); setOrder({service, packageName, price, fieldLabel, provider:serviceItem?.provider||null, providerServiceId:serviceItem?.provider_service_id||null, providerType:serviceItem?.provider_type||null, providerMin:serviceItem?.provider_min??null, providerMax:serviceItem?.provider_max??null, basePrice:Number(String(price).replace(/[^0-9.]/g,''))}); setOrderForm({name:customerName || '', phone:'', accountId:'', quantity:'1', notes:''}); }
 async function checkOrderCoupon(){if(!order||!couponCode.trim())return;setCouponChecking(true);setOrderError('');const {data,error}=await supabase.rpc('preview_store_coupon',{p_code:couponCode.trim(),p_service:order.service,p_package_name:order.packageName,p_quantity:Number(orderForm.quantity||1)});setCouponChecking(false);if(error||!data||!data.length){setCouponQuote(null);setOrderError(error?.message?.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل الكوبونات.':'الكوبون غير صالح أو منتهي أو لا ينطبق على هذه الباقة.');return;}setCouponQuote(data[0]);}
 async function submitOrder(e){
   e.preventDefault();
@@ -324,6 +324,7 @@ async function submitOrder(e){
   const minQuantity=Number(order.providerMin||1);
   const maxQuantity=Number(order.providerMax||10000000);
   if(!Number.isInteger(quantity)||quantity<minQuantity||quantity>maxQuantity){setOrderError('الكمية لازم تكون من '+minQuantity.toLocaleString('en-US')+' إلى '+maxQuantity.toLocaleString('en-US')+'.');return;}
+  if(order.provider==='drd3m' && order.providerType!=='Default'){setOrderError('الخدمة دي من نوع '+(order.providerType||'غير محدد')+' ولسه محتاجة نموذج طلب خاص. اختار خدمة من النوع Default حاليًا.');return;}
   if(/رابط|link|url/i.test(order.fieldLabel||'')){try{const parsed=new URL(orderForm.accountId.trim());if(!['http:','https:'].includes(parsed.protocol))throw new Error('invalid');}catch{setOrderError('من فضلك أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://.');return;}}
   if(!orderForm.name.trim()||!orderForm.accountId.trim()){
     setOrderError('من فضلك أكمل الاسم وبيانات الحساب المطلوبة.');
@@ -331,9 +332,17 @@ async function submitOrder(e){
   }
   setOrderSaving(true);
   const {data:savedRows,error}=await supabase.rpc('create_store_order_with_coupon',{p_customer_name:orderForm.name.trim(),p_customer_phone:phoneDigits,p_service:order.service,p_package_name:order.packageName,p_account_identifier:orderForm.accountId.trim(),p_notes:orderForm.notes.trim()||null,p_coupon_code:couponQuote?couponCode.trim():null,p_quantity:quantity});
-  setOrderSaving(false);
   const saved=savedRows?.[0];
-  if(error||!saved){console.error('HAMO STORE order save failed:',error);setOrderError(error?.message?.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل حفظ الطلبات والكوبونات.':error?.message||'تعذر حفظ الطلب. حاول مرة أخرى.');return;}
+  if(error||!saved){setOrderSaving(false);console.error('HAMO STORE order save failed:',error);setOrderError(error?.message?.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل حفظ الطلبات والكوبونات.':error?.message||'تعذر حفظ الطلب. حاول مرة أخرى.');return;}
+  let providerSubmission=null;
+  if(order.provider==='drd3m'){
+    const {data:providerData,error:providerError}=await supabase.functions.invoke('drd3m-order-gateway',{body:{action:'submit',order_id:saved.order_id}});
+    setOrderSaving(false);
+    if(providerError){console.error('DrD3M submission response uncertain:',providerError);setOrder(null);setActiveView('orders');alert('تم حفظ الطلب وخصم قيمته من المحفظة، لكن تعذر تأكيد رد المورد. لا تنشئ الطلب مرة أخرى؛ راجع حالة الطلب أو تواصل مع الدعم.');return;}
+    providerSubmission=providerData;
+    if(providerData?.refunded){setMyOrders(prev=>[{id:saved.order_id,service:order.service,package_name:order.packageName,price_label:orderPrice,status:'failed',created_at:new Date().toISOString()},...prev]);const {data:ledger}=await supabase.from('store_wallet_transactions').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(ledger){setWalletTransactions(ledger);setWalletBalance(ledger.reduce((sum,row)=>sum+Number(row.amount),0));}setOrder(null);setActiveView('orders');alert(providerData.error||'المورد رفض الطلب وتم رد المبلغ إلى محفظتك.');return;}
+    if(!providerData?.success){setMyOrders(prev=>[{id:saved.order_id,service:order.service,package_name:order.packageName,price_label:orderPrice,status:order.provider==='drd3m'?'processing':'pending',provider_order_id:providerSubmission?.provider_order_id||null,provider_status:providerSubmission?'Pending':null,created_at:new Date().toISOString()},...prev]);setOrder(null);setActiveView('orders');alert(providerData?.error||'الطلب قيد المراجعة. لا تعِد إرساله حتى تتأكد من حالته.');return;}
+  }else{setOrderSaving(false);}
   const finalPrice=Number(saved.final_total).toLocaleString('en-US')+' جنيه';
   const orderPrice=finalPrice;
   const chargedAmount=Number(saved.final_total);
@@ -342,11 +351,12 @@ async function submitOrder(e){
   const membershipDiscount=Math.max(0,Number(saved.discount_amount)-Number(couponQuote?.discount_amount||0));
   setMyOrders(prev=>[{id:saved.order_id,service:order.service,package_name:order.packageName,price_label:orderPrice,status:'pending',created_at:new Date().toISOString()},...prev]);
   const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.order_id}\nالخدمة: ${order.service}\nالباقة: ${order.packageName}\nالكمية: ${quantity}\nالسعر قبل الخصم: ${(order.provider==='drd3m'?Math.round(Number(order.basePrice)*quantity/1000*100)/100:Number(order.basePrice)).toLocaleString('en-US')} جنيه\nكود الخصم: ${saved.coupon_code||'بدون'}\nإجمالي الخصم: ${Number(saved.discount_amount).toLocaleString('en-US')} جنيه\nخصم العضوية (${memberTier.name}): ${membershipDiscount.toLocaleString('en-US')} جنيه\nالسعر النهائي: ${orderPrice}\nالاسم: ${orderForm.name}\nرقم الهاتف: ${phoneDigits}\n${order.fieldLabel}: ${orderForm.accountId}\nملاحظات: ${orderForm.notes || 'لا يوجد'}`;
-  const text = encodeURIComponent(message);
-  const waUrl = `https://wa.me/201031921290?text=${text}`;
-  const businessIntent = `intent://send?phone=201031921290&text=${text}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end`;
-  if(/Android/i.test(navigator.userAgent)) window.location.href=waUrl;
-  else window.open(waUrl,'_blank','noopener,noreferrer');
+  if(order.provider!=='drd3m'){
+    const text = encodeURIComponent(message);
+    const waUrl = `https://wa.me/201031921290?text=${text}`;
+    if(/Android/i.test(navigator.userAgent)) window.location.href=waUrl;
+    else window.open(waUrl,'_blank','noopener,noreferrer');
+  }
   setOrder(null);setCouponCode('');setCouponQuote(null);setActiveView('orders');
 }
 const visibleMyOrders=myOrders.filter(item=>{const status=String(item.provider_status||item.status||'').toLowerCase();const q=myOrdersQuery.trim().toLowerCase();const matchesQuery=!q||[item.id,item.provider_order_id,item.service,item.package_name,item.account_identifier].some(v=>String(v||'').toLowerCase().includes(q));const statusKey=({pending:['pending','awaiting','in progress'],processing:['processing','in progress','partial'],completed:['completed','complete'],partial:['partial'],cancelled:['cancelled','canceled'],rejected:['rejected','failed']});const matchesStatus=myOrdersStatus==='all'||(statusKey[myOrdersStatus]||[]).some(v=>status.includes(v));return matchesQuery&&matchesStatus;});
