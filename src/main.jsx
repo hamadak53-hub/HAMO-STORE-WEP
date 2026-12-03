@@ -391,7 +391,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <td><bdi>{item.provider_remains==null?'—':Number(item.provider_remains).toLocaleString('en-US')}</bdi></td>
 <td><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></td>
 <td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('ar-EG')}</time></td>
-<td>{item.account_identifier&&/^https?:\\/\\//i.test(item.account_identifier)?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:item.account_identifier||'—'}</td>
+<td>{item.account_identifier&&(String(item.account_identifier).startsWith('https://')||String(item.account_identifier).startsWith('http://'))?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:item.account_identifier||'—'}</td>
 </tr>})}</tbody></table>}
 </div>
 <p className="smm-orders-footnote">بيانات عداد البداية والعدد المتبقي ورقم المورد تظهر عند توفر تحديثات المورد للطلب.</p>
