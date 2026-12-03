@@ -155,9 +155,6 @@ const [ordersRefresh, setOrdersRefresh] = useState(0);
 const [myOrdersStatus,setMyOrdersStatus]=useState('all');
 const [myOrdersQuery,setMyOrdersQuery]=useState('');
 const [activeView, setActiveView] = useState('store');
-const [pullRefreshing,setPullRefreshing]=useState(false);
-const [walletRefresh,setWalletRefresh]=useState(0);
-const [adminRefresh,setAdminRefresh]=useState(0);
 const [orderError, setOrderError] = useState('');
 const [orderSaving,setOrderSaving]=useState(false);
 const [couponCode,setCouponCode]=useState('');
@@ -264,7 +261,7 @@ useEffect(() => {
   return () => listener.subscription.unsubscribe();
 }, [supabaseReady]);
 useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,service,package_name,price_label,status,created_at,quantity,provider,provider_service_id,provider_order_id,provider_status,provider_remains,provider_start_count,provider_submitted_at,automation_status,account_identifier').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh,supabaseReady]);
-useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView,supabaseReady,adminRefresh]);
+useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView,supabaseReady]);
 const PROVIDER_PAGE_SIZE=100;
 async function fetchInitialStoreServices(){const [{data:storeRows,error:storeError},{data:firstPage,error:providerError}]=await Promise.all([supabase.from('store_services').select('*').or('provider.is.null,provider.neq.drd3m').order('sort_order',{ascending:true}),supabase.rpc('get_public_smm_services_v2').range(0,999)]);if(storeError)throw storeError;if(providerError)throw providerError;return {rows:[...(storeRows||[]),...(firstPage||[])],firstProviderCount:(firstPage||[]).length};}
 async function fetchRemainingProviderServices(onBatch){const pageSize=1000;let from=1000;while(from<20000){const starts=[from,from+pageSize,from+pageSize*2,from+pageSize*3];const pages=await Promise.all(starts.map(start=>supabase.rpc('get_public_smm_services_v2').range(start,start+pageSize-1)));let done=false;for(let i=0;i<pages.length;i++){const {data,error}=pages[i];if(error)throw error;const page=data||[];if(page.length)onBatch(page);if(page.length<pageSize){done=true;break;}}if(done)break;from+=pageSize*4;}}
@@ -275,7 +272,7 @@ useEffect(()=>{let active=true;if(!supabaseReady)return;if(!supabase){setService
 useEffect(()=>{if(!user||!supabase){setUnreadSupportCount(0);return;}let active=true;supabase.from('store_support_notifications').select('id',{count:'exact',head:true}).is('read_at',null).then(({count,error})=>{if(active&&!error)setUnreadSupportCount(count||0);});return()=>{active=false};},[user,activeView,supabaseReady]);
 useEffect(()=>{if(!user||!supabase){setWalletBalance(0);setWalletTransactions([]);setDepositRequests([]);return;}let active=true;
 Promise.all([supabase.from('store_wallet_transactions').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),supabase.from('store_deposits').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100)]).then(([ledger,deposits])=>{if(!active)return;if(!ledger.error){setWalletTransactions(ledger.data||[]);setWalletBalance((ledger.data||[]).reduce((sum,row)=>sum+Number(row.amount),0));}if(!deposits.error)setDepositRequests(deposits.data||[]);});
-return()=>{active=false};},[user,activeView,supabaseReady,walletRefresh]);
+return()=>{active=false};},[user,activeView,supabaseReady]);
 
 async function submitDeposit(e){e.preventDefault();if(!user||!supabase)return;setDepositSaving(true);if(depositForm.payment_method==='Paymob'){const {data,error}=await supabase.functions.invoke('paymob-create-intention',{body:{amount:Number(depositForm.amount),phone:depositForm.phone}});setDepositSaving(false);if(error||!data?.checkout_url){alert(data?.error||error?.message||'تعذر بدء الدفع عبر Paymob.');return;}window.location.assign(data.checkout_url);return;}const {error}=await supabase.from('store_deposits').insert({...depositForm,user_id:user.id,amount:Number(depositForm.amount)});setDepositSaving(false);if(error){alert('تعذر إرسال طلب الإيداع: '+error.message);return;}setDepositForm({amount:'',payment_method:'Vodafone Cash',sender_name:'',transfer_reference:'',customer_note:'',phone:''});alert('تم إرسال طلب الإيداع للمراجعة. الرصيد لا يضاف إلا بعد التأكد من التحويل.');setActiveView('wallet');window.setTimeout(()=>document.querySelector('.wallet-top-balance')?.scrollIntoView({behavior:'smooth',block:'start'}),120);}
 async function reviewDeposit(id,approve){const {error}=await supabase.rpc('review_store_deposit',{p_deposit_id:id,p_approve:approve,p_admin_note:null});if(error){alert('تعذر مراجعة الإيداع: '+error.message);return;}const {data}=await supabase.from('store_deposits').select('*').order('created_at',{ascending:false}).limit(200);setDepositRequests(data||[]);}
@@ -373,7 +370,23 @@ useEffect(()=>{
   const timer=window.setTimeout(()=>{if(active)refreshMyOrders();},250);
   return()=>{active=false;window.clearTimeout(timer);};
 },[user,activeView,supabaseReady]);
-const visibleMyOrders=myOrders.filter(item=>{const status=String(item.provider_status||item.status||'').toLowerCase();const q=myOrdersQuery.trim().toLowerCase();const matchesQuery=!q||[item.id,item.provider_order_id,item.service,item.package_name,item.account_identifier].some(v=>String(v||'').toLowerCase().includes(q));const statusKey=({pending:['pending','awaiting','in progress'],processing:['processing','in progress','partial'],completed:['completed','complete'],partial:['partial'],cancelled:['cancelled','canceled'],rejected:['rejected','failed']});const matchesStatus=myOrdersStatus==='all'||(statusKey[myOrdersStatus]||[]).some(v=>status.includes(v));return matchesQuery&&matchesStatus;});
+function getCustomerOrderStatus(item){
+  const raw=String(item?.provider_status||item?.status||'pending').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
+  if(['completed','complete','success','finished'].includes(raw))return 'completed';
+  if(['processing','in progress','inprogress','running'].includes(raw))return 'processing';
+  if(['partial','partially completed'].includes(raw))return 'partial';
+  if(['cancelled','canceled','cancel'].includes(raw))return 'cancelled';
+  if(['rejected','failed','failure','error'].includes(raw))return 'rejected';
+  if(['pending','awaiting','queued','in queue','pending payment review','awaiting payment'].includes(raw))return 'pending';
+  return 'pending';
+}
+const visibleMyOrders=myOrders.filter(item=>{
+  const q=myOrdersQuery.trim().toLowerCase();
+  const matchesQuery=!q||[item.id,item.provider_order_id,item.service,item.package_name,item.account_identifier].some(v=>String(v||'').toLowerCase().includes(q));
+  const status=getCustomerOrderStatus(item);
+  const matchesStatus=myOrdersStatus==='all'||(myOrdersStatus==='cancelled'?['cancelled','rejected'].includes(status):status===myOrdersStatus);
+  return matchesQuery&&matchesStatus;
+});
 
 return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={storeLanguage} dir={storeLanguage==='ar'?'rtl':'ltr'}>
 
@@ -392,17 +405,17 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 </div>
 <div className="orders-reference-search"><input value={myOrdersQuery} onChange={e=>setMyOrdersQuery(e.target.value)} placeholder="البحث في الطلبات (بالمعرف، الرابط، أو الخدمة)." aria-label="البحث في طلباتي"/><span>⌕</span></div>
 <div className="orders-reference-filters">
-{[{key:'all',label:'الكل',icon:'▰'},{key:'pending',label:'قيد الانتظار',icon:'⌛'},{key:'processing',label:'قيد التنفيذ',icon:'⟳'},{key:'completed',label:'مكتمل',icon:'✓'},{key:'partial',label:'مكتمل جزئي',icon:'◔'},{key:'cancelled',label:'ملغي',icon:'×'}].map(tab=><button type="button" key={tab.key} className={myOrdersStatus===tab.key?'active':''} onClick={()=>setMyOrdersStatus(tab.key)}><span>{tab.icon}</span>{tab.label}<small>{tab.key==='all'?myOrders.length:myOrders.filter(x=>(tab.key==='processing'?['processing','in progress']:tab.key==='pending'?['pending','awaiting','pending_payment_review']:tab.key==='cancelled'?['cancelled','canceled','failed','rejected']:[tab.key]).includes(String(x.provider_status||x.status||'').toLowerCase())).length}</small></button>)}
+{[{key:'all',label:'الكل',icon:'▰'},{key:'pending',label:'قيد الانتظار',icon:'⌛'},{key:'processing',label:'قيد التنفيذ',icon:'⟳'},{key:'completed',label:'مكتمل',icon:'✓'},{key:'partial',label:'مكتمل جزئي',icon:'◔'},{key:'cancelled',label:'ملغي / مرفوض',icon:'×'}].map(tab=><button type="button" key={tab.key} className={myOrdersStatus===tab.key?'active':''} onClick={()=>setMyOrdersStatus(tab.key)}><span>{tab.icon}</span>{tab.label}<small>{tab.key==='all'?myOrders.length:myOrders.filter(x=>tab.key==='cancelled'?['cancelled','rejected'].includes(getCustomerOrderStatus(x)):getCustomerOrderStatus(x)===tab.key).length}</small></button>)}
 </div>
 <div className="orders-reference-stats">
 <article><strong>{myOrders.length}</strong><span>إجمالي الطلبات</span></article>
-<article><strong>{myOrders.filter(x=>['pending','awaiting','pending_payment_review'].includes(String(x.provider_status||x.status||'').toLowerCase())).length}</strong><span>قيد الانتظار</span></article>
-<article><strong>{myOrders.filter(x=>['processing','in progress'].includes(String(x.provider_status||x.status||'').toLowerCase())).length}</strong><span>قيد التنفيذ</span></article>
+<article><strong>{myOrders.filter(x=>getCustomerOrderStatus(x)==='pending').length}</strong><span>قيد الانتظار</span></article>
+<article><strong>{myOrders.filter(x=>getCustomerOrderStatus(x)==='processing').length}</strong><span>قيد التنفيذ</span></article>
 </div>
 <div className="orders-reference-table-wrap">
 {ordersLoading?<p className="smm-orders-empty">جاري تحميل طلباتك...</p>:visibleMyOrders.length===0?<p className="smm-orders-empty">{myOrders.length?'لا توجد طلبات مطابقة للبحث أو الحالة المحددة.':'لا توجد طلبات مسجلة في هذا القسم. يمكنك إنشاء طلب جديد في أي وقت.'}</p>:<table className="orders-reference-table">
 <thead><tr><th>رقم الطلب</th><th>الخدمة</th><th>السعر</th><th>الكمية</th><th>عداد البداية</th><th>العدد المتبقي</th><th>الحالة</th><th>التاريخ</th><th>الرابط</th></tr></thead>
-<tbody>{visibleMyOrders.map(item=>{const st=String(item.provider_status||item.status||'pending').toLowerCase();const label=st==='pending'?'قيد الانتظار':['processing','in progress'].includes(st)?'قيد التنفيذ':['completed','complete'].includes(st)?'مكتمل':st==='partial'?'مكتمل جزئي':['cancelled','canceled'].includes(st)?'ملغي':st==='rejected'||st==='failed'?'ملغي':item.provider_status||item.status;return <tr key={item.id}>
+<tbody>{visibleMyOrders.map(item=>{const st=getCustomerOrderStatus(item);const label=st==='pending'?'قيد الانتظار':st==='processing'?'قيد التنفيذ':st==='completed'?'مكتمل':st==='partial'?'مكتمل جزئي':st==='cancelled'?'ملغي':st==='rejected'?'مرفوض':'قيد الانتظار';return <tr key={item.id}>
 <td><bdi>{item.provider_order_id||item.id}</bdi><small className="orders-reference-table-id">ID: {item.id}</small></td>
 <td><strong>{item.service}</strong>{item.package_name&&<small className="orders-reference-table-package">{item.package_name}</small>}</td>
 <td>{item.price_label}</td>
