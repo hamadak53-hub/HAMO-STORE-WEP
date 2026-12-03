@@ -2137,3 +2137,31 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .orders-reference-card-head b{font-size:.88rem}
 .orders-reference-card-head>strong{font-size:.88rem}
 }
+
+
+/* Customer orders: reference-style table structure, preserving HAMO STORE colors */
+.orders-reference-table-wrap{
+  width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;border-radius:12px;
+}
+.orders-reference-table{
+  width:100%;min-width:920px;border-collapse:collapse;border-spacing:0;
+  color:inherit;text-align:center;font:inherit;background:transparent;
+}
+.orders-reference-table th,.orders-reference-table td{
+  padding:13px 12px;border:1px solid rgba(255,255,255,.11);
+  vertical-align:middle;line-height:1.55;
+}
+.orders-reference-table th{font-weight:850;white-space:nowrap;background:rgba(255,255,255,.035)}
+.orders-reference-table td{font-size:.86rem}
+.orders-reference-table td>bdi{direction:ltr;unicode-bidi:plaintext;white-space:nowrap}
+.orders-reference-table td>strong{display:block;font-size:.88rem;line-height:1.6}
+.orders-reference-table-id,.orders-reference-table-package{
+  display:block;margin-top:4px;font-size:.72rem;opacity:.72;overflow-wrap:anywhere
+}
+.orders-reference-table time{display:block;min-width:145px;font-size:.78rem;white-space:nowrap}
+.orders-reference-table-link{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;text-decoration:none;white-space:nowrap;font-size:.78rem}
+@media(max-width:600px){
+  .orders-reference-table th,.orders-reference-table td{padding:11px 10px}
+  .orders-reference-table td{font-size:.82rem}
+}
