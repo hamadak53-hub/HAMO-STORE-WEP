@@ -4,8 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   build: {
-    // Keep CSS minification enabled and split stable vendor libraries into cacheable chunks.
-    cssMinify: 'esbuild',
+    // Split stable vendor libraries into cacheable chunks.
     rollupOptions: {
       output: {
         manualChunks(id) {
