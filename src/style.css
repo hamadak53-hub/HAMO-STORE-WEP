@@ -2025,3 +2025,23 @@ button.client-stat-card{font:inherit;cursor:pointer}
   height:auto!important;
   transform:none!important;
 }
+
+/* DrD3M-inspired SMM category picker modal */
+.provider-catalog-unified .smm-category-select{position:relative;display:grid;gap:9px;min-width:0}
+.provider-catalog-unified .smm-category-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:12px 15px;border:1.5px solid rgba(218,181,103,.62);border-radius:15px;background:linear-gradient(145deg,#24221e,#17181d);color:#f3e5c4;text-align:right;font:inherit;font-weight:800}
+.provider-catalog-unified .smm-category-trigger:disabled{opacity:.5}
+.provider-catalog-unified .smm-category-chevron{flex:0 0 auto;color:#d8b66c;font-size:1.35rem}
+.provider-catalog-unified .smm-category-overlay{position:fixed;z-index:10050;inset:0;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:rgba(0,0,0,.58);backdrop-filter:blur(2px)}
+.provider-catalog-unified .smm-category-dialog{width:min(100%,620px);max-height:min(84dvh,900px);overflow:hidden;border-radius:28px;background:#fff;color:#171717;box-shadow:0 24px 80px rgba(0,0,0,.38)}
+.provider-catalog-unified .smm-category-options{max-height:min(84dvh,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.provider-catalog-unified .smm-category-option{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 22px;border:0;border-bottom:1px solid #dedede;border-radius:0;background:#fff;color:#171717;text-align:right;font:inherit;font-size:clamp(1rem,4.2vw,1.45rem);font-weight:500;line-height:1.5}
+.provider-catalog-unified .smm-category-option:last-child{border-bottom:0}
+.provider-catalog-unified .smm-category-radio{display:grid;place-items:center;width:24px;height:24px;border:2px solid #626262;border-radius:50%;color:#1670cf;font-size:14px;line-height:1}
+.provider-catalog-unified .smm-category-option.selected .smm-category-radio{border-color:#1670cf}
+.provider-catalog-unified .smm-category-option.selected{background:#f8fbff}
+.app.theme-light .provider-catalog-unified .smm-category-trigger{background:#fffaf0;color:#302719;border-color:#c9a65c}
+@media(max-width:520px){
+ .provider-catalog-unified .smm-category-overlay{padding:16px 14px}
+ .provider-catalog-unified .smm-category-dialog{border-radius:24px}
+ .provider-catalog-unified .smm-category-option{min-height:68px;padding:12px 18px;font-size:1.12rem}
+}
