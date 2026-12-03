@@ -1942,3 +1942,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .app.theme-light .provider-catalog-unified .smm-service-option{color:#302719!important}
 .app.theme-light .provider-catalog-unified .smm-service-option-copy b{color:#302719}
 .app.theme-light .provider-catalog-unified .smm-form-description{background:linear-gradient(145deg,#fffaf0,#fff);border-color:#e6d8b8}
+
+
+/* Keep the final SMM package card clear of the fixed mobile navigation */
+.provider-catalog-unified{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
