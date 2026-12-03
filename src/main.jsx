@@ -1,14 +1,15 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Star, Wallet, ClipboardList, Headset, Layers, ShoppingCart, Send, UserRound, Bell, Ticket, Gem, BookOpen, WandSparkles, Handshake, Code2, Lightbulb, Moon, Globe, CircleDollarSign, LogOut, PlusCircle } from 'lucide-react';
+import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Wallet, ClipboardList, Headset, Layers, ShoppingCart, UserRound, Bell, Ticket, Gem, BookOpen, WandSparkles, Handshake, Lightbulb, Moon, Globe, CircleDollarSign, LogOut, PlusCircle } from 'lucide-react';
 import './style.css';
 import './futuristic.css';
 const AuthModal = lazy(() => import('./components/AuthModal'));
 const SupportCenter = lazy(() => import('./components/SupportCenter'));
 const AdminPanel = lazy(() => import('./AdminPanel.jsx'));
 const LazyFallback = () => <div className="catalog-empty" role="status">جاري التحميل...</div>;
-import { isSupabaseConfigured, supabase } from './lib/supabase';
+let isSupabaseConfigured = false;
+let supabase = null;
 const providerPlatforms = [
  {value:'pubg-recharge',label:'شحن ببجي',icon:'🎮'},
  {value:'coins-recharge',label:'شحن عملات',icon:'🪙'},
@@ -135,7 +136,9 @@ const categories = [
  {icon:ShoppingBag,title:'حسابات للبيع',desc:'حسابات TikTok وPUBG'}
 ];
 function App(){
+const [supabaseReady, setSupabaseReady] = useState(false);
 useEffect(() => { window.__HAMO_APP_MOUNTED__?.(); }, []);
+useEffect(() => { let active = true; import('./lib/supabase').then((module) => { if (!active) return; isSupabaseConfigured = module.isSupabaseConfigured; supabase = module.supabase; setSupabaseReady(true); }).catch((error) => { console.error('Supabase client failed to load:', error); if (active) setSupabaseReady(true); }); return () => { active = false; }; }, []);
 
 const [authOpen, setAuthOpen] = useState(false);
 const [menuOpen, setMenuOpen] = useState(false);
@@ -252,24 +255,24 @@ const filteredProviderServices=useMemo(()=>{const terms=providerDebouncedSearch.
 useEffect(()=>{const timer=window.setTimeout(()=>setProviderDebouncedSearch(providerModalSearch),180);return()=>window.clearTimeout(timer);},[providerModalSearch]);
 
 useEffect(() => {
-  if (!isSupabaseConfigured) return;
+  if (!supabaseReady || !isSupabaseConfigured || !supabase) return;
   supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
   const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
   return () => listener.subscription.unsubscribe();
-}, []);
-useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,service,package_name,price_label,status,created_at,quantity,provider,provider_service_id,provider_order_id,provider_status,provider_remains,provider_start_count,provider_submitted_at,automation_status,account_identifier').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh]);
-useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView]);
+}, [supabaseReady]);
+useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,service,package_name,price_label,status,created_at,quantity,provider,provider_service_id,provider_order_id,provider_status,provider_remains,provider_start_count,provider_submitted_at,automation_status,account_identifier').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh,supabaseReady]);
+useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView,supabaseReady]);
 const PROVIDER_PAGE_SIZE=100;
 async function fetchInitialStoreServices(){const [{data:storeRows,error:storeError},{data:firstPage,error:providerError}]=await Promise.all([supabase.from('store_services').select('*').or('provider.is.null,provider.neq.drd3m').order('sort_order',{ascending:true}),supabase.rpc('get_public_smm_services_v2').range(0,999)]);if(storeError)throw storeError;if(providerError)throw providerError;return {rows:[...(storeRows||[]),...(firstPage||[])],firstProviderCount:(firstPage||[]).length};}
 async function fetchRemainingProviderServices(onBatch){const pageSize=1000;let from=1000;while(from<20000){const starts=[from,from+pageSize,from+pageSize*2,from+pageSize*3];const pages=await Promise.all(starts.map(start=>supabase.rpc('get_public_smm_services_v2').range(start,start+pageSize-1)));let done=false;for(let i=0;i<pages.length;i++){const {data,error}=pages[i];if(error)throw error;const page=data||[];if(page.length)onBatch(page);if(page.length<pageSize){done=true;break;}}if(done)break;from+=pageSize*4;}}
 async function loadMoreProviderServices(){setProviderHasMore(false);}
 async function loadStoreServices(){if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);try{const result=await fetchInitialStoreServices();setServicesData(result.rows);setProviderHasMore(result.hasMore);}catch(error){setServicesError(true);}finally{setServicesLoading(false);}}
-useEffect(()=>{let active=true;if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);setServicesData([]);fetchInitialStoreServices().then(async result=>{if(!active)return;setServicesData(result.rows);setProviderHasMore(false);setServicesLoading(false);if(result.firstProviderCount<1000)return;try{await fetchRemainingProviderServices(page=>{if(active)setServicesData(current=>{const seen=new Set(current.filter(x=>x.provider==='drd3m').map(x=>String(x.provider_service_id||x.id)));const fresh=page.filter(x=>!seen.has(String(x.provider_service_id||x.id)));return fresh.length?[...current,...fresh]:current;});});}catch(error){console.error('Background SMM catalogue loading failed:',error);}}).catch(error=>{console.error('Store catalogue initial load failed:',error);if(active){setServicesError(true);setServicesLoading(false);}});return()=>{active=false};},[]);
+useEffect(()=>{let active=true;if(!supabaseReady)return;if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);setServicesData([]);fetchInitialStoreServices().then(async result=>{if(!active)return;setServicesData(result.rows);setProviderHasMore(false);setServicesLoading(false);if(result.firstProviderCount<1000)return;try{await fetchRemainingProviderServices(page=>{if(active)setServicesData(current=>{const seen=new Set(current.filter(x=>x.provider==='drd3m').map(x=>String(x.provider_service_id||x.id)));const fresh=page.filter(x=>!seen.has(String(x.provider_service_id||x.id)));return fresh.length?[...current,...fresh]:current;});});}catch(error){console.error('Background SMM catalogue loading failed:',error);}}).catch(error=>{console.error('Store catalogue initial load failed:',error);if(active){setServicesError(true);setServicesLoading(false);}});return()=>{active=false};},[supabaseReady]);
 
-useEffect(()=>{if(!user||!supabase){setUnreadSupportCount(0);return;}let active=true;supabase.from('store_support_notifications').select('id',{count:'exact',head:true}).is('read_at',null).then(({count,error})=>{if(active&&!error)setUnreadSupportCount(count||0);});return()=>{active=false};},[user,activeView]);
+useEffect(()=>{if(!user||!supabase){setUnreadSupportCount(0);return;}let active=true;supabase.from('store_support_notifications').select('id',{count:'exact',head:true}).is('read_at',null).then(({count,error})=>{if(active&&!error)setUnreadSupportCount(count||0);});return()=>{active=false};},[user,activeView,supabaseReady]);
 useEffect(()=>{if(!user||!supabase){setWalletBalance(0);setWalletTransactions([]);setDepositRequests([]);return;}let active=true;
 Promise.all([supabase.from('store_wallet_transactions').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),supabase.from('store_deposits').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100)]).then(([ledger,deposits])=>{if(!active)return;if(!ledger.error){setWalletTransactions(ledger.data||[]);setWalletBalance((ledger.data||[]).reduce((sum,row)=>sum+Number(row.amount),0));}if(!deposits.error)setDepositRequests(deposits.data||[]);});
-return()=>{active=false};},[user,activeView]);
+return()=>{active=false};},[user,activeView,supabaseReady]);
 
 async function submitDeposit(e){e.preventDefault();if(!user)return;setDepositSaving(true);const {error}=await supabase.from('store_deposits').insert({...depositForm,user_id:user.id,amount:Number(depositForm.amount)});setDepositSaving(false);if(error){alert('تعذر إرسال طلب الإيداع: '+error.message);return;}setDepositForm({amount:'',payment_method:'Vodafone Cash',sender_name:'',transfer_reference:'',customer_note:''});alert('تم إرسال طلب الإيداع للمراجعة. الرصيد لا يضاف إلا بعد التأكد من التحويل.');setActiveView('wallet');window.setTimeout(()=>document.querySelector('.wallet-top-balance')?.scrollIntoView({behavior:'smooth',block:'start'}),120);}
 async function reviewDeposit(id,approve){const {error}=await supabase.rpc('review_store_deposit',{p_deposit_id:id,p_approve:approve,p_admin_note:null});if(error){alert('تعذر مراجعة الإيداع: '+error.message);return;}const {data}=await supabase.from('store_deposits').select('*').order('created_at',{ascending:false}).limit(200);setDepositRequests(data||[]);}
