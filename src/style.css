@@ -1815,3 +1815,10 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .app.theme-light .provider-catalog-unified .smm-category-select select{background:#fff;color:#242630;border-color:#d8b66c}
 .app.theme-light .provider-catalog-unified .smm-service-select select option,
 .app.theme-light .provider-catalog-unified .smm-category-select select option{background:#fff;color:#242630}
+
+/* Cleaner mobile platform picker */
+.provider-catalog-unified .smm-platform-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.provider-catalog-unified .smm-platforms-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin:10px 0 18px;border:1px dashed rgba(218,181,103,.45);border-radius:12px;background:transparent;color:#d9bb78;font:inherit;font-size:.85rem;font-weight:700}
+.provider-catalog-unified .smm-platforms-more span{font-size:1.2rem}
+@media(max-width:420px){.provider-catalog-unified .smm-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.app.theme-light .provider-catalog-unified .smm-platforms-more{color:#8b6827;border-color:#c9a65c}
