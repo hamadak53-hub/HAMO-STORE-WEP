@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Star, Wallet, ClipboardList, Headset, Layers, ShoppingCart, Send, UserRound, Bell, Ticket, Gem, BookOpen, WandSparkles, Handshake, Code2, Lightbulb, Moon, Globe, CircleDollarSign, LogOut, PlusCircle } from 'lucide-react';
+import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Wallet, ClipboardList, Headset, Layers, ShoppingCart, UserRound, Bell, Ticket, Gem, BookOpen, WandSparkles, Handshake, Lightbulb, Moon, Globe, CircleDollarSign, LogOut, PlusCircle } from 'lucide-react';
 import './style.css';
 import './futuristic.css';
 const AuthModal = lazy(() => import('./components/AuthModal'));
