@@ -4,15 +4,26 @@ import {supabase} from '../lib/supabase';
 const labels={pending:'قيد المراجعة',approved:'موزع معتمد',rejected:'مرفوض',suspended:'موقوف'};
 const API_URL='https://ufkdrdkwenimhyzqeduh.supabase.co/functions/v1/reseller-api';
 export default function ResellerCenter({user,isAdmin,onBack}){
- const [profile,setProfile]=useState(null),[apps,setApps]=useState([]),[keys,setKeys]=useState([]),[transactions,setTransactions]=useState([]),[balance,setBalance]=useState(0),[services,setServices]=useState([]),[prices,setPrices]=useState({}),[selected,setSelected]=useState(''),[serviceSearch,setServiceSearch]=useState(''),[credit,setCredit]=useState(''),[creditNote,setCreditNote]=useState('شحن رصيد موزع'),[form,setForm]=useState({display_name:user?.user_metadata?.full_name||'',website_url:'',contact_phone:''}),[secret,setSecret]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [profile,setProfile]=useState(null),[apps,setApps]=useState([]),[keys,setKeys]=useState([]),[transactions,setTransactions]=useState([]),[balance,setBalance]=useState(0),[services,setServices]=useState([]),[serviceTotal,setServiceTotal]=useState(0),[servicePage,setServicePage]=useState(0),[prices,setPrices]=useState({}),[selected,setSelected]=useState(''),[serviceSearch,setServiceSearch]=useState(''),[credit,setCredit]=useState(''),[creditNote,setCreditNote]=useState('شحن رصيد موزع'),[form,setForm]=useState({display_name:user?.user_metadata?.full_name||'',website_url:'',contact_phone:''}),[secret,setSecret]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const call=useCallback(async(action,extra={})=>{const {data,error}=await supabase.functions.invoke('reseller-management',{body:{action,...extra}});if(error||data?.error)throw new Error(data?.error||error?.message||'تعذر إكمال العملية');return data;},[]);
+ const SERVICE_PAGE_SIZE=50;
+ const loadServices=useCallback(async()=>{
+  if(!isAdmin)return;
+  const from=servicePage*SERVICE_PAGE_SIZE;
+  let query=supabase.from('store_services').select('id,name,package_name,provider_min,provider_max,provider_type,provider',{count:'exact'}).eq('active',true).eq('provider','drd3m').eq('provider_type','Default').order('name').range(from,from+SERVICE_PAGE_SIZE-1);
+  const term=serviceSearch.trim().replace(/[%_,()]/g,' ').slice(0,80);
+  if(term)query=query.or('name.ilike.%'+term+'%,package_name.ilike.%'+term+'%');
+  const {data,error,count}=await query;
+  if(error){setError(error.message||'تعذر تحميل الخدمات');return;}
+  setServices(data||[]);setServiceTotal(count||0);
+ },[isAdmin,servicePage,serviceSearch]);
+ useEffect(()=>{loadServices();},[loadServices]);
  const load=useCallback(async()=>{
   if(!user)return;setBusy(true);setError('');
   try{
    if(isAdmin){
     const d=await call('admin_list');setApps(d.applications||[]);
-    const {data:s,error:e}=await supabase.from('store_services').select('id,name,package_name,provider_min,provider_max,provider_type,provider').eq('active',true).eq('provider','drd3m').eq('provider_type','Default').order('name').limit(1000);
-    if(e)throw e;setServices(s||[]);
+
    }else{
     const {data,error}=await supabase.from('store_resellers').select('*').eq('user_id',user.id).maybeSingle();if(error)throw error;setProfile(data);
     if(data?.status==='approved'){
@@ -37,7 +48,7 @@ export default function ResellerCenter({user,isAdmin,onBack}){
    <div className="service-admin-list"><h3>طلبات اعتماد الموزعين</h3>{apps.length===0?<p>لا توجد طلبات.</p>:apps.map(a=><article className="service-admin-row" key={a.id}><div><b>{a.display_name}</b><small>{a.contact_phone||'—'} · {a.website_url||'—'}</small><small>الحالة: {labels[a.status]||a.status}</small></div><div className="admin-order-actions">{a.status!=='approved'&&<button className="status-action" disabled={busy} onClick={()=>review(a.id,'approved')}>اعتماد</button>}{a.status!=='rejected'&&<button className="status-action danger" disabled={busy} onClick={()=>review(a.id,'rejected')}>رفض</button>}{a.status==='approved'&&<button className="status-action danger" disabled={busy} onClick={()=>review(a.id,'suspended')}>إيقاف</button>}</div></article>)}</div>
    <div className="service-editor reseller-admin-tools"><h3><Wallet size={18}/> رصيد وأسعار الموزعين</h3><label>اختار الموزع المعتمد<select value={selected} onChange={e=>chooseReseller(e.target.value)}><option value="">اختيار موزع</option>{apps.filter(a=>a.status==='approved').map(a=><option key={a.id} value={a.id}>{a.display_name}</option>)}</select></label>
     {selected&&<><form className="reseller-credit-form" onSubmit={addCredit}><label>مبلغ الشحن بالجنيه<input type="number" min="0.01" step="0.01" value={credit} onChange={e=>setCredit(e.target.value)} placeholder="مثال: 500"/></label><label>وصف العملية<input value={creditNote} onChange={e=>setCreditNote(e.target.value)}/></label><button className="order-submit" disabled={busy}>إضافة الرصيد</button></form>
-     <h4><SlidersHorizontal size={16}/> أسعار الموزع (لكل 1000 وحدة)</h4><input type="search" value={serviceSearch} onChange={e=>setServiceSearch(e.target.value)} placeholder="ابحث باسم الخدمة أو الباقة..." aria-label="البحث في خدمات الموزع"/><div className="reseller-price-list">{services.filter(s=>(s.name+' '+s.package_name).toLowerCase().includes(serviceSearch.trim().toLowerCase())).slice(0,80).map(s=><article key={s.id}><div><b>{s.name}</b><small>{s.package_name} · أقل {s.provider_min||1} / أقصى {s.provider_max||'—'}</small></div><input aria-label={'سعر الموزع '+s.name} type="number" min="0.01" step="0.01" value={prices[s.id]||''} placeholder="سعر جنيه" onChange={e=>setPrices(p=>({...p,[s.id]:e.target.value}))}/><button className="status-action" disabled={busy} onClick={()=>savePrice(s.id)}>حفظ</button></article>)}</div>
+     <h4><SlidersHorizontal size={16}/> أسعار الموزع (لكل 1000 وحدة)</h4><input type="search" value={serviceSearch} onChange={e=>{setServiceSearch(e.target.value);setServicePage(0);}} placeholder="ابحث باسم الخدمة أو الباقة..." aria-label="البحث في خدمات الموزع"/><div className="reseller-price-list">{services.map(s=><article key={s.id}><div><b>{s.name}</b><small>{s.package_name} · أقل {s.provider_min||1} / أقصى {s.provider_max||'—'}</small></div><input aria-label={'سعر الموزع '+s.name} type="number" min="0.01" step="0.01" value={prices[s.id]||''} placeholder="سعر جنيه" onChange={e=>setPrices(p=>({...p,[s.id]:e.target.value}))}/><button className="status-action" disabled={busy} onClick={()=>savePrice(s.id)}>حفظ</button></article>)}</div><div className="reseller-pagination"><small>عرض {serviceTotal===0?0:servicePage*SERVICE_PAGE_SIZE+1}–{Math.min((servicePage+1)*SERVICE_PAGE_SIZE,serviceTotal)} من {serviceTotal} خدمة</small><div><button type="button" className="status-action" disabled={busy||servicePage===0} onClick={()=>setServicePage(p=>Math.max(0,p-1))}>السابق</button><button type="button" className="status-action" disabled={busy||(servicePage+1)*SERVICE_PAGE_SIZE>=serviceTotal} onClick={()=>setServicePage(p=>p+1)}>التالي</button></div></div>
     </>}
    </div>
   </>:profile?<>
