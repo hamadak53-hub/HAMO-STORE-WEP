@@ -10,9 +10,9 @@ All requests are JSON POST requests. Amounts are EGP.
 
 ### List enabled services
 ```json
-{ "action": "services" }
+{ "action": "services", "limit": 100, "offset": 0 }
 ```
-Returns only active DrD3M Default-type services for which HAMO STORE has configured a reseller-specific rate.
+Returns only active DrD3M Default-type services for which HAMO STORE has configured a reseller-specific rate. Pagination is supported: `limit` defaults to 100 (maximum 500), and `offset` defaults to 0. Continue with the returned `next_offset` while `has_more` is true. `total_catalog_services` is the total active Default catalog size before filtering to services priced for this reseller; `count` is the number of priced services in the current page.
 
 ### Get balance
 ```json
