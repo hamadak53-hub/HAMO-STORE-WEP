@@ -155,6 +155,10 @@ const [ordersRefresh, setOrdersRefresh] = useState(0);
 const [myOrdersStatus,setMyOrdersStatus]=useState('all');
 const [myOrdersQuery,setMyOrdersQuery]=useState('');
 const [activeView, setActiveView] = useState('store');
+const [pullRefreshing,setPullRefreshing]=useState(false);
+const [walletRefresh,setWalletRefresh]=useState(0);
+const [adminRefresh,setAdminRefresh]=useState(0);
+const [servicesRefresh,setServicesRefresh]=useState(0);
 const [orderError, setOrderError] = useState('');
 const [orderSaving,setOrderSaving]=useState(false);
 const [couponCode,setCouponCode]=useState('');
@@ -267,7 +271,7 @@ async function fetchInitialStoreServices(){const [{data:storeRows,error:storeErr
 async function fetchRemainingProviderServices(onBatch){const pageSize=1000;let from=1000;while(from<20000){const starts=[from,from+pageSize,from+pageSize*2,from+pageSize*3];const pages=await Promise.all(starts.map(start=>supabase.rpc('get_public_smm_services_v2').range(start,start+pageSize-1)));let done=false;for(let i=0;i<pages.length;i++){const {data,error}=pages[i];if(error)throw error;const page=data||[];if(page.length)onBatch(page);if(page.length<pageSize){done=true;break;}}if(done)break;from+=pageSize*4;}}
 async function loadMoreProviderServices(){setProviderHasMore(false);}
 async function loadStoreServices(){if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);try{const result=await fetchInitialStoreServices();setServicesData(result.rows);setProviderHasMore(result.hasMore);}catch(error){setServicesError(true);}finally{setServicesLoading(false);}}
-useEffect(()=>{let active=true;if(!supabaseReady)return;if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);setServicesData([]);fetchInitialStoreServices().then(async result=>{if(!active)return;setServicesData(result.rows);setProviderHasMore(false);setServicesLoading(false);if(result.firstProviderCount<1000)return;try{await fetchRemainingProviderServices(page=>{if(active)setServicesData(current=>{const seen=new Set(current.filter(x=>x.provider==='drd3m').map(x=>String(x.provider_service_id||x.id)));const fresh=page.filter(x=>!seen.has(String(x.provider_service_id||x.id)));return fresh.length?[...current,...fresh]:current;});});}catch(error){console.error('Background SMM catalogue loading failed:',error);}}).catch(error=>{console.error('Store catalogue initial load failed:',error);if(active){setServicesError(true);setServicesLoading(false);}});return()=>{active=false};},[supabaseReady]);
+useEffect(()=>{let active=true;if(!supabaseReady)return;if(!supabase){setServicesLoading(false);setServicesError(true);return;}setServicesLoading(true);setServicesError(false);setServicesData([]);fetchInitialStoreServices().then(async result=>{if(!active)return;setServicesData(result.rows);setProviderHasMore(false);setServicesLoading(false);if(result.firstProviderCount<1000)return;try{await fetchRemainingProviderServices(page=>{if(active)setServicesData(current=>{const seen=new Set(current.filter(x=>x.provider==='drd3m').map(x=>String(x.provider_service_id||x.id)));const fresh=page.filter(x=>!seen.has(String(x.provider_service_id||x.id)));return fresh.length?[...current,...fresh]:current;});});}catch(error){console.error('Background SMM catalogue loading failed:',error);}}).catch(error=>{console.error('Store catalogue initial load failed:',error);if(active){setServicesError(true);setServicesLoading(false);}});return()=>{active=false};},[supabaseReady,servicesRefresh]);
 
 useEffect(()=>{if(!user||!supabase){setUnreadSupportCount(0);return;}let active=true;supabase.from('store_support_notifications').select('id',{count:'exact',head:true}).is('read_at',null).then(({count,error})=>{if(active&&!error)setUnreadSupportCount(count||0);});return()=>{active=false};},[user,activeView,supabaseReady]);
 useEffect(()=>{if(!user||!supabase){setWalletBalance(0);setWalletTransactions([]);setDepositRequests([]);return;}let active=true;
@@ -380,6 +384,56 @@ function getCustomerOrderStatus(item){
   if(['pending','awaiting','queued','in queue','pending payment review','awaiting payment'].includes(raw))return 'pending';
   return 'pending';
 }
+useEffect(()=>{
+  let startY=0,startX=0,tracking=false,triggered=false;
+  const canScrollUp=(target)=>{
+    let node=target instanceof Element?target:null;
+    while(node&&node!==document.body){
+      const style=window.getComputedStyle(node);
+      const scrollable=/(auto|scroll)/.test(style.overflowY);
+      if(scrollable&&node.scrollTop>0)return true;
+      node=node.parentElement;
+    }
+    return false;
+  };
+  const onStart=(event)=>{
+    if(event.touches.length!==1||window.scrollY>2||pullRefreshing||canScrollUp(event.target)){tracking=false;return;}
+    startY=event.touches[0].clientY;startX=event.touches[0].clientX;tracking=true;triggered=false;
+  };
+  const onMove=(event)=>{
+    if(!tracking||event.touches.length!==1)return;
+    const dy=event.touches[0].clientY-startY;
+    const dx=event.touches[0].clientX-startX;
+    if(dy>8&&dy>Math.abs(dx)&&window.scrollY<=2){
+      event.preventDefault();
+      if(dy>85)triggered=true;
+    }else if(Math.abs(dx)>Math.abs(dy))tracking=false;
+  };
+  const onEnd=async()=>{
+    if(!tracking)return;
+    tracking=false;
+    if(!triggered||pullRefreshing)return;
+    setPullRefreshing(true);
+    try{
+      setOrdersRefresh(v=>v+1);
+      setWalletRefresh(v=>v+1);
+      setAdminRefresh(v=>v+1);
+      setServicesRefresh(v=>v+1);
+      await Promise.allSettled([refreshMyOrders(),refreshUnreadSupportCount()]);
+    }finally{window.setTimeout(()=>setPullRefreshing(false),350);}
+  };
+  const onCancel=()=>{tracking=false;};
+  document.addEventListener('touchstart',onStart,{passive:true});
+  document.addEventListener('touchmove',onMove,{passive:false});
+  document.addEventListener('touchend',onEnd,{passive:true});
+  document.addEventListener('touchcancel',onCancel,{passive:true});
+  return()=>{
+    document.removeEventListener('touchstart',onStart);
+    document.removeEventListener('touchmove',onMove);
+    document.removeEventListener('touchend',onEnd);
+    document.removeEventListener('touchcancel',onCancel);
+  };
+},[pullRefreshing,user,supabaseReady]);
 const visibleMyOrders=myOrders.filter(item=>{
   const q=myOrdersQuery.trim().toLowerCase();
   const matchesQuery=!q||[item.id,item.provider_order_id,item.service,item.package_name,item.account_identifier].some(v=>String(v||'').toLowerCase().includes(q));
@@ -389,6 +443,7 @@ const visibleMyOrders=myOrders.filter(item=>{
 });
 
 return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={storeLanguage} dir={storeLanguage==='ar'?'rtl':'ltr'}>
+{pullRefreshing&&<div className="hamo-pull-refresh" role="status"><span className="hamo-pull-spinner"/> جاري تحديث البيانات...</div>}
 
 <header className="nav wrap"><a className="brand" href="/" onClick={e=>{e.preventDefault();setMenuOpen(false);window.location.assign("/");}} aria-label="HAMO STORE - العودة للمتجر"><span className="brand-mark">H</span><span>HAMO <b>STORE</b><small>YOUR DIGITAL MARKET</small></span></a><nav><a href="#services">الخدمات</a><a href="#why">ليه HAMO STORE؟</a><a href="#support">الدعم</a></nav><div className="nav-actions"><button className={`login ${user ? 'nav-logout' : ''}`} onClick={() => user ? signOut() : setAuthOpen(true)}>{user ? 'تسجيل الخروج' : 'تسجيل الدخول'}</button>{user && <><span className="customer-name">أهلاً، {customerName}</span><button className="login" onClick={()=>setActiveView(activeView==='orders'?'store':'orders')}>طلباتي</button><button className="login" onClick={()=>setActiveView(activeView==='wallet'?'store':'wallet')}>المحفظة</button><button className="login" onClick={()=>setActiveView(activeView==='support'?'store':'support')}>الدعم</button>{isAdmin&&<button className="login" onClick={()=>setActiveView(activeView==='admin'?'store':'admin')}>الإدارة</button>}</>}<button className="menu" aria-label="فتح القائمة" aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?'×':<Menu/>}</button></div>{menuOpen && createPortal(<><button type="button" className="mobile-menu-backdrop" aria-label="إغلاق القائمة" onClick={()=>setMenuOpen(false)}></button><aside className={`mobile-menu premium-sidebar hamo-more-sheet ${menuDarkMode?'':'menu-light'}`} dir="rtl"><div className="more-sheet-handle"></div><div className="more-sheet-head"><div><small>HAMO STORE · YOUR SPACE</small><h2>حسابي</h2></div><button className="sidebar-close" onClick={()=>setMenuOpen(false)} aria-label="إغلاق القائمة">×</button></div>{user?<div className="more-account-card"><div className="more-account-main"><span className="more-avatar">{(customerName||'H').trim().charAt(0).toUpperCase()}</span><div className="more-account-copy"><strong>{customerName}</strong><small>{memberTier?.name||'عضو HAMO STORE'}</small><span className="more-account-id">{user.email||'حساب HAMO STORE'}</span></div><span className="more-account-spark">✦</span></div><div className="more-balance-row"><div><small>رصيدك المتاح</small><strong>{Number(walletBalance||0).toLocaleString('en-US',{maximumFractionDigits:2})} <i>EGP</i></strong></div><button onClick={()=>{setActiveView('wallet');window.setTimeout(()=>document.querySelector('.wallet-top-balance')?.scrollIntoView({behavior:'smooth',block:'start'}),120);setMenuOpen(false);}}><PlusCircle size={17}/> إضافة رصيد</button></div></div>:<div className="more-guest-card"><div><strong>أهلاً بيك في HAMO STORE</strong><small>سجّل دخولك لإدارة رصيدك وطلباتك</small></div><button onClick={()=>{setMenuOpen(false);setAuthOpen(true);}}>تسجيل الدخول <ArrowLeft size={16}/></button></div>}<div className="more-sheet-scroll"><section className="more-section"><div className="more-section-title">حسابك وخدماتك <span>ACCOUNT</span></div><div className="more-shortcut-grid"><button onClick={()=>{setMenuOpen(false);if(!user){setAuthOpen(true);return;}setActiveView('account');window.scrollTo({top:0,behavior:'smooth'});}}><span><UserRound/></span><b>حسابي</b></button><button onClick={()=>{setMenuOpen(false);if(!user){setAuthOpen(true);return;}setActiveView('support');}}><span><Ticket/></span><b>التذاكر</b></button><button onClick={()=>{setMenuOpen(false);if(!user){setAuthOpen(true);return;}setActiveView('store');window.setTimeout(()=>document.querySelector('.member-progress-card')?.scrollIntoView({behavior:'smooth',block:'center'}),80);}}><span><Gem/></span><b>العضوية</b></button><button onClick={()=>{setMenuOpen(false);if(!user){setAuthOpen(true);return;}setActiveView('support');}}><span><Bell/></span><b>الإشعارات</b>{unreadSupportCount>0&&<em>{unreadSupportCount>9?'9+':unreadSupportCount}</em>}</button></div></section><section className="more-section"><div className="more-section-title">الطلبات والخدمات <span>STORE</span></div><div className="more-shortcut-grid"><button onClick={()=>{setMenuOpen(false);setActiveView('store');document.getElementById('services')?.scrollIntoView({behavior:'smooth'});}}><span><WandSparkles/></span><b>طلب جديد</b></button><button onClick={()=>{setMenuOpen(false);setActiveView('orders');if(!user)setAuthOpen(true);}}><span><ClipboardList/></span><b>الطلبات</b></button><button onClick={()=>{setMenuOpen(false);setActiveView('store');document.getElementById('services')?.scrollIntoView({behavior:'smooth'});}}><span><Gem/></span><b>الخدمات</b></button><button onClick={()=>{setMenuOpen(false);setActiveView('wallet');window.setTimeout(()=>document.querySelector('.wallet-top-balance')?.scrollIntoView({behavior:'smooth',block:'start'}),120);if(!user)setAuthOpen(true);}}><span><CircleDollarSign/></span><b>الرصيد</b></button></div></section><section className="more-section"><div className="more-section-title">الربح والنمو <span>GROW</span></div><div className="more-feature-list"><a href="https://wa.me/201031921290?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20HAMO%20STORE%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82%20%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A9" target="_blank" rel="noreferrer" onClick={()=>setMenuOpen(false)}><Handshake/><span><b>التسويق بالعمولة</b><small>اسألنا عن نظام الشراكة</small></span><ArrowLeft/></a><button onClick={()=>{setMenuOpen(false);setActiveView('store');document.getElementById('services')?.scrollIntoView({behavior:'smooth'});}}><BookOpen/><span><b>دليل الخدمات</b><small>استكشف الباقات المتاحة</small></span><ArrowLeft/></button><a href="https://wa.me/201031921290?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20HAMO%20STORE%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB%D8%A7%D8%AA" target="_blank" rel="noreferrer" onClick={()=>setMenuOpen(false)}><Lightbulb/><span><b>التحديثات والمساعدة</b><small>آخر المستجدات والتواصل</small></span><ArrowLeft/></a>{isAdmin&&<button onClick={()=>{setMenuOpen(false);setActiveView('admin');}}><ShieldCheck/><span><b>لوحة الإدارة</b><small>إدارة المتجر والطلبات</small></span><ArrowLeft/></button>}</div></section><section className="more-section more-settings"><div className="more-section-title">تفضيلاتك <span>PREFERENCES</span></div><div className="more-preference-row"><div><Moon/><span><b>الوضع الداكن</b><small>تغيير مظهر المتجر بالكامل</small></span></div><button className={storeDarkMode?'more-switch on':'more-switch'} onClick={()=>setStoreDarkMode(v=>!v)} aria-label="تبديل الوضع الداكن"><i/></button></div><div className="more-preference-pair"><button type="button" className="more-preference-choice" onClick={()=>setStoreLanguage(v=>v==='ar'?'en':'ar')}><Globe/><span><small>اللغة / Language</small><b>{storeLanguage==='ar'?'العربية · AR':'English · EN'}</b></span></button><div><CircleDollarSign/><span><small>العملة</small><b>جنيه مصري · EGP</b></span></div></div></section></div><div className="more-sheet-footer">{user?<button className="more-logout" onClick={()=>{setMenuOpen(false);signOut();}}><LogOut/> تسجيل الخروج</button>:<button className="more-logout" onClick={()=>{setMenuOpen(false);setAuthOpen(true);}}>إنشاء حساب جديد</button>}<small>HAMO STORE © 2026 · YOUR DIGITAL MARKET</small></div></aside></>, document.body)}</header><main>{user && activeView==='store' && <section className="client-dashboard wrap"><div className="client-dashboard-head"><div><span className="client-dashboard-kicker">HAMO STORE · CUSTOMER CENTER</span><h2>أهلاً بيك، <em>{customerName}</em></h2><p>تابع رصيدك وطلباتك واستمتع بخدماتك من مكان واحد.</p></div></div></section>}{activeView==='store' && <section className="home-redesign wrap" aria-label="واجهة HAMO STORE">
 <div className="home-redesign-top"><div><span className="home-crown">♛</span><div><b>HAMO STORE</b><small>خدمات السوشيال ميديا والشحن</small></div></div><span className="home-notice">♢</span></div>
