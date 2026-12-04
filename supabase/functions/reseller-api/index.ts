@@ -31,18 +31,34 @@ Deno.serve(async(req:Request)=>{
    return json({success:true,action,count:visible.length,services:visible});
   }
   if(action==="balance"){
-   const {data:rows,error}=await db.from("store_reseller_transactions").select("amount").eq("reseller_id",reseller.id);
+   const {data:balance,error}=await db.rpc("get_store_reseller_balance",{p_reseller_id:reseller.id});
    if(error)throw error;
-   const balance=(rows||[]).reduce((sum,row)=>sum+Number(row.amount||0),0);
-   return json({success:true,balance:Number(balance.toFixed(2)),currency:"EGP"});
+   return json({success:true,balance:Number(balance||0),currency:"EGP"});
   }
   if(action==="status"){
    const requested=String(body?.order||"").trim();
-   let query=db.from("store_orders").select("order_number,id,status,provider_status,provider_remains,provider_start_count,price_label,created_at").eq("reseller_id",reseller.id);
+   let query=db.from("store_orders").select("order_number,id,status,provider,provider_order_id,provider_status,provider_remains,provider_start_count,price_label,created_at").eq("reseller_id",reseller.id);
    if(/^\d+$/.test(requested))query=query.eq("order_number",Number(requested));
    else if(uuid(requested))query=query.eq("id",requested);
    else return json({error:"A valid order number or UUID is required"},400);
    const {data:order,error}=await query.maybeSingle();if(error)throw error;if(!order)return json({error:"Order not found"},404);
+   if(order.provider==="drd3m"&&order.provider_order_id&&/^\\d+$/.test(String(order.provider_order_id))){
+    const providerKey=Deno.env.get("DRD3M_API_KEY");
+    if(providerKey){
+     try{
+      const response=await fetch("https://drd3m.me/api/v2",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({key:providerKey,action:"status",order:String(order.provider_order_id)}),signal:AbortSignal.timeout(15000)});
+      if(response.ok){
+       const state:any=await response.json();if(state&&typeof state==="object"&&!Array.isArray(state)&&state.status){
+        const normalized=String(state.status).toLowerCase(),update:any={provider_status:String(state.status)};
+        if(state.remains!==undefined&&Number.isFinite(Number(state.remains)))update.provider_remains=Math.max(0,Math.trunc(Number(state.remains)));
+        if(state.start_count!==undefined&&Number.isFinite(Number(state.start_count)))update.provider_start_count=Math.max(0,Math.trunc(Number(state.start_count)));
+        if(["completed","complete"].includes(normalized))update.status="completed";else if(normalized==="partial")update.status="partial";else if(["cancelled","canceled"].includes(normalized))update.status="cancelled";else if(["in progress","processing"].includes(normalized))update.status="processing";
+        await db.from("store_orders").update(update).eq("id",order.id).eq("reseller_id",reseller.id);Object.assign(order,update);
+       }
+      }
+     }catch(e){console.warn("Reseller status refresh deferred",e);}
+    }
+   }
    return json({success:true,order:order.order_number||order.id,order_id:order.id,status:order.status,provider_status:order.provider_status,remains:order.provider_remains,start_count:order.provider_start_count,charge:order.price_label,created_at:order.created_at});
   }
   if(action!=="add")return json({error:"Unsupported action. Use services, balance, add, or status."},400);
@@ -69,7 +85,11 @@ Deno.serve(async(req:Request)=>{
   const {data:claim,error:claimError}=await db.rpc("claim_store_provider_submission",{p_order_id:orderId,p_idempotency_key:claimKey,p_provider:"drd3m"});
   if(claimError)throw claimError;
   const claimRow=Array.isArray(claim)?claim[0]:claim;
-  if(!claimRow?.claimed)return json({success:true,order:created.order,order_id:orderId,charge:created.charge,currency:"EGP",status:"processing",message:"Order already queued or submitted. Use status action to track it."},202);
+  if(!claimRow?.claimed){
+   if(claimRow?.current_state==="submitted"&&claimRow?.provider_order_id)return json({success:true,order:created.order,order_id:orderId,provider_order_id:claimRow.provider_order_id,charge:created.charge,currency:"EGP",status:"processing",already_submitted:true});
+   if(claimRow?.current_state==="failed_safe")return json({success:false,order:created.order,order_id:orderId,refunded:true,status:"failed",message:"The provider rejected this order and the reseller balance was refunded."});
+   return json({success:true,order:created.order,order_id:orderId,charge:created.charge,currency:"EGP",status:"pending_review",message:"Order submission is already in progress or needs reconciliation. Do not resubmit."},202);
+  }
   const {data:order,error:orderError}=await db.from("store_orders").select("provider_service_id,account_identifier,quantity").eq("id",orderId).maybeSingle();
   if(orderError||!order)throw orderError||new Error("Order details not found");
   let response:Response;
@@ -81,24 +101,24 @@ Deno.serve(async(req:Request)=>{
   }
   const raw=await response.text();let payload:any;try{payload=JSON.parse(raw);}catch{
    await db.rpc("update_store_provider_submission",{p_order_id:orderId,p_state:"unknown",p_provider_order_id:null,p_last_error:"Provider returned non-JSON; manual reconciliation required."});
-   return json({success:true,order:created.order,order_id:orderId,charge:created.charge,currency:"EGP",status:"pending_review",message:"Provider response is unclear. Do not resubmit."},202);
+   const pendingResponse={success:true,order:created.order,order_id:orderId,charge:created.charge,currency:"EGP",status:"pending_review",message:"Provider response is unclear. Do not resubmit."};await db.from("store_reseller_api_requests").update({response_json:pendingResponse}).eq("reseller_id",reseller.id).eq("idempotency_key",idem);return json(pendingResponse,202);
   }
   const providerOrder=payload?.order!=null?String(payload.order).trim():"";
   if(!response.ok){
    await db.rpc("update_store_provider_submission",{p_order_id:orderId,p_state:"unknown",p_provider_order_id:null,p_last_error:"Provider HTTP "+response.status});
-   return json({success:true,order:created.order,order_id:orderId,charge:created.charge,currency:"EGP",status:"pending_review",message:"Provider response is uncertain. Do not resubmit."},202);
+   const pendingResponse={success:true,order:created.order,order_id:orderId,charge:created.charge,currency:"EGP",status:"pending_review",message:"Provider response is uncertain. Do not resubmit."};await db.from("store_reseller_api_requests").update({response_json:pendingResponse}).eq("reseller_id",reseller.id).eq("idempotency_key",idem);return json(pendingResponse,202);
   }
   if(!/^\d+$/.test(providerOrder)){
    const reason=String(payload?.error||payload?.message||"Provider rejected order").slice(0,300);
    await db.rpc("refund_store_reseller_order",{p_order_id:orderId,p_reason:reason});
    await db.rpc("update_store_provider_submission",{p_order_id:orderId,p_state:"failed_safe",p_provider_order_id:null,p_last_error:reason});
-   return json({success:false,order:created.order,order_id:orderId,refunded:true,error:"Provider rejected the order; reseller balance was refunded."},200);
+   const rejectedResponse={success:false,order:created.order,order_id:orderId,refunded:true,status:"failed",error:"Provider rejected the order; reseller balance was refunded."};await db.from("store_reseller_api_requests").update({response_json:rejectedResponse}).eq("reseller_id",reseller.id).eq("idempotency_key",idem);return json(rejectedResponse,200);
   }
   const {error:updateError}=await db.rpc("update_store_provider_submission",{p_order_id:orderId,p_state:"submitted",p_provider_order_id:providerOrder,p_last_error:null});
   if(updateError)throw updateError;
   const {error:statusError}=await db.from("store_orders").update({status:"processing",provider_status:"Pending"}).eq("id",orderId);
   if(statusError)throw statusError;
-  return json({success:true,order:created.order,order_id:orderId,provider_order_id:providerOrder,charge:created.charge,currency:"EGP",status:"processing"});
+  const successResponse={success:true,order:created.order,order_id:orderId,provider_order_id:providerOrder,charge:created.charge,currency:"EGP",status:"processing"};await db.from("store_reseller_api_requests").update({response_json:successResponse}).eq("reseller_id",reseller.id).eq("idempotency_key",idem);return json(successResponse);
  }catch(error){
   console.error("HAMO reseller API error",error);
   return json({error:"Unable to process API request"},500);
