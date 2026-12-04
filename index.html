@@ -103,10 +103,6 @@ html,body{margin:0;min-height:100%;background:#090908;color:#f6f0e5;font-family:
  window.__HAMO_SHOW_ERROR__=showError;
 })();
 </script>
-<script type="module">
-import('/src/main.jsx')
- .then(function(){})
- .catch(function(error){window.__HAMO_SHOW_ERROR__?.(error?.stack||error?.message||error);});
-</script>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
