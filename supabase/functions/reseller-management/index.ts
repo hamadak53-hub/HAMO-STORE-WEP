@@ -50,8 +50,11 @@ Deno.serve(async(req:Request)=>{
    const {error}=await db.from("store_reseller_api_keys").update({revoked_at:new Date().toISOString()}).eq("id",id).eq("reseller_id",reseller.id).is("revoked_at",null);if(error)throw error;return json({success:true});
   }
   if(action==="balance"||action==="ledger"){
-   const {data,error}=await db.from("store_reseller_transactions").select("id,amount,transaction_type,description,created_at,reference_order_id").eq("reseller_id",reseller.id).order("created_at",{ascending:false}).limit(100);if(error)throw error;
-   return json({transactions:data||[],balance:Number((data||[]).reduce((s,x)=>s+Number(x.amount||0),0).toFixed(2)),currency:"EGP"});
+   const [{data,error},{data:balance,error:balanceError}]=await Promise.all([
+    db.from("store_reseller_transactions").select("id,amount,transaction_type,description,created_at,reference_order_id").eq("reseller_id",reseller.id).order("created_at",{ascending:false}).limit(100),
+    db.rpc("get_store_reseller_balance",{p_reseller_id:reseller.id})
+   ]);if(error)throw error;if(balanceError)throw balanceError;
+   return json({transactions:data||[],balance:Number(balance||0),currency:"EGP"});
   }
   return json({error:"Unsupported action."},400);
  }catch(e){console.error("HAMO reseller management error",e);return json({error:"تعذر إكمال العملية حاليًا."},500);}
