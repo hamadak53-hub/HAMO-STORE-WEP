@@ -11,7 +11,7 @@ export default function ResellerCenter({user,isAdmin,onBack}){
   if(!isAdmin)return;
   const from=servicePage*SERVICE_PAGE_SIZE;
   let query=supabase.from('store_services').select('id,name,package_name,provider_min,provider_max,provider_type,provider',{count:'exact'}).eq('active',true).eq('provider','drd3m').eq('provider_type','Default').order('name').range(from,from+SERVICE_PAGE_SIZE-1);
-  const term=serviceSearch.trim().replace(/[^\\p{L}\\p{N}\\s-]/gu,' ').slice(0,80);
+  const term=serviceSearch.trim().replace(/[^\p{L}\p{N}\s-]/gu,' ').slice(0,80);
   if(term)query=query.or('name.ilike.%'+term+'%,package_name.ilike.%'+term+'%');
   const {data,error,count}=await query;
   if(error){setError(error.message||'تعذر تحميل الخدمات');return;}
