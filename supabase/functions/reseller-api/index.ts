@@ -22,13 +22,16 @@ Deno.serve(async(req:Request)=>{
   await db.from("store_reseller_api_keys").update({last_used_at:new Date().toISOString()}).eq("id",key.id);
   const body=await req.json().catch(()=>({})),action=String(body?.action||"");
   if(action==="services"){
-   const {data:services,error}=await db.from("store_services").select("id,category,name,package_name,description,provider_min,provider_max,provider_type,provider_refill,provider_cancel").eq("active",true).eq("provider","drd3m").eq("provider_type","Default").order("sort_order").limit(1000);
+   const requestedLimit=Number(body?.limit??100),requestedOffset=Number(body?.offset??0);
+   if(!Number.isInteger(requestedLimit)||requestedLimit<1||requestedLimit>500||!Number.isInteger(requestedOffset)||requestedOffset<0||requestedOffset>1000000)return json({error:"limit must be 1-500 and offset must be a non-negative integer"},400);
+   const {data:services,error,count}=await db.from("store_services").select("id,category,name,package_name,description,provider_min,provider_max,provider_type,provider_refill,provider_cancel",{count:"exact"}).eq("active",true).eq("provider","drd3m").eq("provider_type","Default").order("sort_order").range(requestedOffset,requestedOffset+requestedLimit-1);
    if(error)throw error;
    const {data:prices,error:priceError}=await db.from("store_reseller_pricing").select("service_id,price,currency").eq("reseller_id",reseller.id).eq("active",true);
    if(priceError)throw priceError;
    const priceMap=new Map((prices||[]).map(p=>[p.service_id,p]));
    const visible=(services||[]).filter(s=>priceMap.has(s.id)).map(s=>({service:s.id,name:s.name,category:s.category,package:s.package_name,rate:Number(priceMap.get(s.id).price),currency:"EGP",min:s.provider_min||1,max:s.provider_max||10000000,type:s.provider_type,refill:s.provider_refill,cancel:s.provider_cancel}));
-   return json({success:true,action,count:visible.length,services:visible});
+   const nextOffset=requestedOffset+(services||[]).length;
+   return json({success:true,action,count:visible.length,total_catalog_services:count||0,offset:requestedOffset,limit:requestedLimit,next_offset:nextOffset,has_more:nextOffset<(count||0),services:visible});
   }
   if(action==="balance"){
    const {data:balance,error}=await db.rpc("get_store_reseller_balance",{p_reseller_id:reseller.id});
@@ -42,7 +45,7 @@ Deno.serve(async(req:Request)=>{
    else if(uuid(requested))query=query.eq("id",requested);
    else return json({error:"A valid order number or UUID is required"},400);
    const {data:order,error}=await query.maybeSingle();if(error)throw error;if(!order)return json({error:"Order not found"},404);
-   if(order.provider==="drd3m"&&order.provider_order_id&&/^\\d+$/.test(String(order.provider_order_id))){
+   if(order.provider==="drd3m"&&order.provider_order_id&&/^\d+$/.test(String(order.provider_order_id))){
     const providerKey=Deno.env.get("DRD3M_API_KEY");
     if(providerKey){
      try{
