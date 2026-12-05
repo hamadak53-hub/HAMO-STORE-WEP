@@ -14,7 +14,6 @@ export default function AuthModal({ onClose, onSignedIn }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
 
   function normalizePhone(value) {
     let digits = value.replace(/[^0-9+]/g, '');
@@ -141,7 +140,7 @@ export default function AuthModal({ onClose, onSignedIn }) {
           <label><span>رقم الموبايل</span><div className="auth-input"><Phone size={17}/><input type="tel" required value={phone} onChange={e=>setPhone(e.target.value)} placeholder="01012345678 أو +201012345678" dir="ltr" autoComplete="tel"/></div></label>
           {otpSent && <label><span>كود التحقق</span><div className="auth-input"><Lock size={17}/><input required inputMode="numeric" pattern="[0-9]*" maxLength={8} value={code} onChange={e=>setCode(e.target.value)} placeholder="اكتب كود SMS" dir="ltr" autoComplete="one-time-code"/></div></label>}
         </>}
-        {method === 'email' && mode === 'login' && <div className="auth-login-options"><label className="auth-remember"><input type="checkbox" checked={rememberMe} onChange={e=>setRememberMe(e.target.checked)}/> تذكرني</label><button type="button" className="auth-forgot" onClick={resetPassword} disabled={busy}>نسيت كلمة المرور؟</button></div>}
+        {method === 'email' && mode === 'login' && <div className="auth-login-options"><span>دخول آمن إلى حسابك</span><button type="button" className="auth-forgot" onClick={resetPassword} disabled={busy}>نسيت كلمة المرور؟</button></div>}
         <button className="auth-submit" disabled={busy}>{busy ? <LoaderCircle className="spin" size={18}/> : <ArrowRight size={17}/>}{method === 'phone' ? (otpSent ? 'تأكيد الكود والدخول' : 'إرسال كود التحقق') : (mode === 'login' ? 'تسجيل الدخول' : 'إنشاء الحساب')}</button>
         {method === 'phone' && otpSent && <button type="button" className="auth-resend" disabled={busy} onClick={()=>{setOtpSent(false);setCode('');setMessage('اطلب إرسال الكود مرة تانية.');}}>تغيير الرقم أو إعادة طلب الكود</button>}
       </form>
