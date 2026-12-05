@@ -24,7 +24,7 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
   if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
-  if (req.url === '/health') return send(res, 200, { ok: true, providerConfigured: Boolean(API_KEY) });
+  if (req.url === '/' || req.url === '/health') return send(res, 200, { ok: true, service: 'HAMO STORE API', providerConfigured: Boolean(API_KEY) });
   if (!API_KEY) return send(res, 503, { error: 'Supplier API key is not configured' });
   const match = req.url?.match(/^\/(balance|services|orders\/([A-Za-z0-9_-]+))$/);
   if (!match) return send(res, 404, { error: 'Not found' });
