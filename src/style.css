@@ -2451,3 +2451,68 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .wallet-layout>.wallet-deposit-form{width:100%;min-width:0;}
 .wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;}
 @media(max-width:760px){.wallet-layout{grid-template-columns:minmax(0,1fr)!important;}}
+
+
+/* 2026 mobile-first refinement — HAMO STORE */
+@media(max-width:800px){
+  html{scroll-padding-top:78px} body{overflow-x:hidden}
+  .app{width:100%;min-width:0;overflow-x:clip}
+  .wrap{width:min(100% - 24px,680px)!important;max-width:680px!important}
+  .nav{width:calc(100% - 20px)!important;min-height:66px!important;height:auto!important;padding:9px 0!important;gap:8px!important}
+  .brand{min-width:0;gap:7px!important;font-size:13px!important}
+  .brand-mark{width:36px!important;height:36px!important;flex:none}
+  .brand small{font-size:7px!important;letter-spacing:.8px}
+  .nav-actions{min-width:0;gap:6px!important}
+  .nav-actions .login{min-height:40px!important;padding:8px 10px!important;border-radius:11px!important;font-size:11px!important}
+  .nav-actions .menu{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border-radius:12px!important}
+  .hero{padding:28px 0 22px!important;gap:18px!important}
+  .hero h1{font-size:clamp(31px,8vw,43px)!important;line-height:1.2!important}
+  .hero-copy>p{font-size:14px!important;line-height:1.9!important}
+  .hero-art{height:230px!important;min-width:0}
+  .hero-actions{gap:9px!important}.hero-actions>*{min-height:46px!important}
+  .services,.why,.support{padding-top:25px!important;padding-bottom:25px!important}
+  .section-head h2,.why h2,.support h2{font-size:clamp(21px,5.8vw,28px)!important;line-height:1.35!important}
+  .catalog-group{padding:14px!important;margin-bottom:16px!important;border-radius:17px!important}
+  .catalog-heading{gap:10px!important;margin-bottom:12px!important}
+  .catalog-heading .service-icon{width:42px!important;height:42px!important}
+  .smm-service-card,.service{min-width:0!important;overflow-wrap:anywhere}
+  .smm-service-card{padding:13px!important;border-radius:14px!important}
+  .smm-service-card button,.smm-service-card .primary{width:100%;min-height:44px}
+  .account-dashboard,.account-profile-page{width:calc(100% - 20px)!important;margin:12px auto 24px!important;padding:0!important}
+  .account-heading{align-items:flex-start!important;gap:10px!important;flex-wrap:wrap}
+  .account-heading h2{font-size:clamp(22px,6vw,29px)!important}
+  .account-heading p{font-size:12px!important;line-height:1.8!important}
+  .account-heading>.secondary{min-height:40px!important}
+  .wallet-overview,.wallet-layout,.profile-info-grid,.profile-stats-grid{grid-template-columns:minmax(0,1fr)!important}
+  .wallet-deposit-form,.service-editor,.service-admin-list{min-width:0!important;padding:14px!important;border-radius:16px!important}
+  .wallet-deposit-form input,.wallet-deposit-form textarea,.wallet-deposit-form select,.order-form input,.order-form textarea,.auth-input{font-size:16px!important}
+  .order-modal{width:calc(100vw - 18px)!important;max-height:calc(100dvh - 18px)!important;padding:17px!important;border-radius:18px!important}
+  .order-form-grid{grid-template-columns:minmax(0,1fr)!important}
+  .order-submit,.primary,.secondary,.status-action{min-height:48px!important}
+  .mobile-menu.premium-sidebar.hamo-more-sheet{width:min(92vw,420px)!important;max-width:420px!important}
+  .mobile-bottom-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:480px){
+  .wrap{width:calc(100% - 20px)!important}.nav{width:calc(100% - 16px)!important}
+  .nav-actions .login:first-child:not(.nav-logout){left:50%!important;transform:translateX(-50%)!important;width:auto!important;min-width:100px!important;max-width:116px!important}
+  .hero{padding-top:20px!important}.hero-art{height:195px!important}.hero h1{font-size:34px!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .service{min-height:0!important;padding:13px 10px!important}.catalog-group{padding:12px!important}
+  .wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .wallet-deposit-form .wallet-quick-amounts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .auth-backdrop{padding:8px!important}
+  .auth-modal-enhanced{width:100%!important;max-height:calc(100dvh - 16px)!important;padding:21px 15px!important;border-radius:18px!important}
+  .auth-modal-enhanced .auth-input{height:52px!important}
+  .auth-modal-enhanced .auth-submit,.auth-modal-enhanced .google-auth{min-height:52px!important;font-size:14px!important}
+  .mobile-bottom-nav{left:0!important;right:0!important;width:100%!important}
+  .floating-contacts{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:360px){
+  .brand{font-size:11px!important}.brand-mark{width:32px!important;height:32px!important}
+  .nav-actions .login:first-child:not(.nav-logout){min-width:88px!important;font-size:10px!important}
+  .nav-actions .menu{width:36px!important;height:36px!important}
+  .hero h1{font-size:30px!important}.grid{grid-template-columns:minmax(0,1fr)!important}
+  .wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@supports(padding:max(0px)){.mobile-bottom-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}}
