@@ -2991,3 +2991,75 @@ button.client-stat-card{font:inherit;cursor:pointer}
 @media(max-width:600px){
  .wallet-deposit-form .wallet-method-card .pay-orange .orange-logo{font-size:9px!important}
 }
+
+
+/* Social platform picker — responsive cards, no clipped carousel */
+.provider-catalog-unified .smm-platform-grid{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;min-width:0!important;
+  overflow:visible!important;overflow-x:visible!important;
+  padding:6px 2px 16px!important;
+  scroll-snap-type:none!important;
+}
+.provider-catalog-unified .smm-platform-tile{
+  box-sizing:border-box!important;
+  flex:initial!important;width:100%!important;min-width:0!important;
+  min-height:104px!important;height:104px!important;
+  padding:12px 6px!important;gap:9px!important;
+  overflow:hidden!important;scroll-snap-align:none!important;
+  border-radius:17px!important;
+}
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon{
+  flex:0 0 48px!important;width:48px!important;height:48px!important;
+  min-width:48px!important;min-height:48px!important;
+  border-radius:15px!important;
+}
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon img{
+  display:block!important;width:27px!important;height:27px!important;
+  object-fit:contain!important;filter:brightness(0) invert(1)!important;
+}
+.provider-catalog-unified .smm-platform-tile .brand-snapchat img{
+  filter:brightness(0)!important;
+}
+.provider-catalog-unified .smm-platform-tile .brand-snapchat{background:#fffc00!important}
+.provider-catalog-unified .smm-platform-tile .brand-instagram{
+  background:linear-gradient(145deg,#833ab4 0%,#e1306c 52%,#f77737 100%)!important;
+}
+.provider-catalog-unified .smm-platform-tile .brand-youtube{background:#ff0033!important}
+.provider-catalog-unified .smm-platform-tile .brand-facebook{background:#0866ff!important}
+.provider-catalog-unified .smm-platform-tile .brand-telegram{background:#26a5e4!important}
+.provider-catalog-unified .smm-platform-tile .brand-linkedin{background:#0a66c2!important}
+.provider-catalog-unified .smm-platform-tile .brand-whatsapp{background:#25d366!important}
+.provider-catalog-unified .smm-platform-tile .brand-discord{background:#5865f2!important}
+.provider-catalog-unified .smm-platform-tile .brand-reddit{background:#ff4500!important}
+.provider-catalog-unified .smm-platform-tile .brand-spotify{background:#1db954!important}
+.provider-catalog-unified .smm-platform-tile .brand-pinterest{background:#e60023!important}
+.provider-catalog-unified .smm-platform-tile .brand-twitch{background:#9146ff!important}
+.provider-catalog-unified .smm-platform-tile .brand-soundcloud{background:#ff5500!important}
+.provider-catalog-unified .smm-platform-tile .brand-tumblr{background:#35465c!important}
+.provider-catalog-unified .smm-platform-tile .brand-vk{background:#0077ff!important}
+.provider-catalog-unified .smm-platform-tile .brand-vimeo{background:#1ab7ea!important}
+.provider-catalog-unified .smm-platform-tile .brand-line{background:#00c300!important}
+.provider-catalog-unified .smm-platform-tile small{
+  display:block!important;max-width:100%!important;
+  font-size:11px!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+@media(max-width:700px){
+ .provider-catalog-unified .smm-platform-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;
+ }
+ .provider-catalog-unified .smm-platform-tile{
+  min-height:94px!important;height:94px!important;padding:9px 4px!important;
+ }
+ .provider-catalog-unified .smm-platform-tile .smm-platform-icon{
+  flex-basis:44px!important;width:44px!important;height:44px!important;
+  min-width:44px!important;min-height:44px!important;border-radius:14px!important;
+ }
+ .provider-catalog-unified .smm-platform-tile .smm-platform-icon img{
+  width:25px!important;height:25px!important;
+ }
+ .provider-catalog-unified .smm-platform-tile small{font-size:10px!important}
+}
