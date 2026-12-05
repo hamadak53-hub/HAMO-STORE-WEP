@@ -2972,3 +2972,22 @@ button.client-stat-card{font:inherit;cursor:pointer}
    width:24px!important;height:24px!important;min-width:0!important;
  }
 }
+
+
+/* Orange Cash — recognizable Orange wordmark */
+.wallet-deposit-form .wallet-method-card .pay-orange{
+  background:#ff7900!important;border:1px solid #ffb36c!important;
+  border-radius:13px!important;box-shadow:0 4px 12px rgba(255,121,0,.22)!important;
+}
+.wallet-deposit-form .wallet-method-card .pay-orange .orange-logo{
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;
+  color:#fff!important;background:transparent!important;
+  font-family:Arial,sans-serif!important;font-size:10px!important;
+  font-weight:900!important;letter-spacing:-.6px!important;
+  line-height:1!important;text-transform:lowercase!important;
+  white-space:nowrap!important;
+}
+@media(max-width:600px){
+ .wallet-deposit-form .wallet-method-card .pay-orange .orange-logo{font-size:9px!important}
+}
