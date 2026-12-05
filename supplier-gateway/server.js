@@ -73,6 +73,7 @@ async function requireUser(req) {
     return { ok: false, status: 502, error: 'Authentication service unavailable' };
   }
 }
+
 async function readJsonBody(req) {
   let raw = '';
   for await (const chunk of req) {
@@ -84,14 +85,14 @@ async function readJsonBody(req) {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
+  let pathname = new URL(req.url || '/', 'http://localhost').pathname;
+  while (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
   if (origin && !ALLOWED_ORIGINS.has(origin)) return send(res, 403, { error: 'Origin not allowed' });
   res.setHeader('Access-Control-Allow-Origin', origin || [...ALLOWED_ORIGINS][0]);
   res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
-  let pathname = new URL(req.url || '/', 'http://localhost').pathname;
-  while (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
 
   if (pathname === '/smmfedex/order') {
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -101,52 +102,88 @@ const server = http.createServer(async (req, res) => {
     let input;
     try { input = await readJsonBody(req); } catch { return send(res, 400, { error: 'بيانات الطلب غير صالحة.' }); }
     const orderId = String(input.order_id || '');
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)) return send(res, 400, { error: 'رقم الطلب غير صالح.' });
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)) {
+      return send(res, 400, { error: 'رقم الطلب غير صالح.' });
+    }
     try {
       const orderUrl = new URL(`${SUPABASE_URL}/rest/v1/store_orders`);
       orderUrl.searchParams.set('id', `eq.${orderId}`);
       orderUrl.searchParams.set('select', 'id,user_id,provider,provider_service_id,account_identifier,quantity,automation_status,provider_order_id');
       orderUrl.searchParams.set('limit', '1');
-      const orderResponse = await fetch(orderUrl, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}` }, signal: AbortSignal.timeout(10000) });
+      const orderResponse = await fetch(orderUrl, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}` },
+        signal: AbortSignal.timeout(10000)
+      });
       if (!orderResponse.ok) return send(res, 403, { error: 'تعذر التحقق من ملكية الطلب.' });
       const orders = await orderResponse.json();
       const order = Array.isArray(orders) ? orders[0] : null;
-      if (!order || order.user_id !== auth.userId || order.provider !== 'smmfedex') return send(res, 404, { error: 'الطلب غير موجود أو ليس تابعًا لخدمات SMMFedex.' });
+      if (!order || order.user_id !== auth.userId || order.provider !== 'smmfedex') {
+        return send(res, 404, { error: 'الطلب غير موجود أو ليس تابعًا لخدمات SMMFedex.' });
+      }
       if (order.provider_order_id) return send(res, 200, { ok: true, order_id: order.provider_order_id, duplicate: true });
       if (order.automation_status !== 'queued') return send(res, 409, { error: 'الطلب ليس في حالة انتظار الإرسال، ولن نكرر إرساله.' });
       const quantity = Number(order.quantity);
-      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10000000 || !order.provider_service_id) return send(res, 400, { error: 'بيانات الخدمة أو الكمية غير صالحة.' });
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10000000 || !order.provider_service_id) {
+        return send(res, 400, { error: 'بيانات الخدمة أو الكمية غير صالحة.' });
+      }
       let parsedLink;
-      try { parsedLink = new URL(String(order.account_identifier || '')); if (!['http:', 'https:'].includes(parsedLink.protocol)) throw new Error('invalid'); }
-      catch { return send(res, 400, { error: 'رابط الخدمة غير صالح.' }); }
-      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'add', service: String(order.provider_service_id), link: parsedLink.toString(), quantity: String(quantity) });
-      let upstream, data;
       try {
-        upstream = await fetch(SOCIAL_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body, signal: AbortSignal.timeout(25000) });
+        parsedLink = new URL(String(order.account_identifier || ''));
+        if (!['http:', 'https:'].includes(parsedLink.protocol)) throw new Error('invalid');
+      } catch { return send(res, 400, { error: 'رابط الخدمة غير صالح.' }); }
+
+      const body = new URLSearchParams({
+        key: SOCIAL_API_KEY,
+        action: 'add',
+        service: String(order.provider_service_id),
+        link: parsedLink.toString(),
+        quantity: String(quantity)
+      });
+      let upstream;
+      let data;
+      try {
+        upstream = await fetch(SOCIAL_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+          body,
+          signal: AbortSignal.timeout(25000)
+        });
         const raw = await upstream.text();
         try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 500) }; }
       } catch {
-        await fetch(`${SUPABASE_URL}/rest/v1/rpc/mark_smmfedex_order_unknown`, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_error: 'تعذر تأكيد استجابة المورد بعد إرسال الطلب؛ يلزم فحصه قبل إعادة الإرسال.' }) }).catch(() => {});
+        await fetch(`${SUPABASE_URL}/rest/v1/rpc/mark_smmfedex_order_unknown`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_order_id: orderId, p_error: 'تعذر تأكيد استجابة المورد بعد إرسال الطلب؛ يلزم فحصه قبل إعادة الإرسال.' })
+        }).catch(() => {});
         return send(res, 202, { ok: false, uncertain: true, error: 'تعذر تأكيد استجابة المورد. تم تعليق الطلب للمراجعة ومنع تكرار الإرسال.' });
       }
       const providerOrderId = data?.order == null ? '' : String(data.order);
       if (!upstream.ok || data?.error || !providerOrderId) {
         const reason = String(data?.error || data?.message || 'رفض المورد الطلب').slice(0, 450);
-        const refundResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/fail_smmfedex_order`, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_error: reason }) });
+        const refundResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/fail_smmfedex_order`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_order_id: orderId, p_error: reason })
+        });
         if (!refundResponse.ok) return send(res, 502, { error: 'رفض المورد الطلب، وتعذر تأكيد الاسترداد تلقائيًا. تواصل مع الدعم مع رقم الطلب.' });
         return send(res, 502, { error: 'المورد رفض الطلب وتم إرجاع المبلغ إلى محفظتك.', refunded: true });
       }
-      const updateResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/complete_smmfedex_order`, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_provider_order_id: providerOrderId, p_provider_charge: data?.charge == null ? null : Number(data.charge), p_provider_status: 'Pending' }) });
-      if (!updateResponse.ok) {
-        await fetch(`${SUPABASE_URL}/rest/v1/rpc/mark_smmfedex_order_unknown`, {
-          method: 'POST',
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_order_id: orderId, p_error: `تم الإرسال للمورد برقم ${providerOrderId} لكن تعذرت مزامنة الحالة.` })
-        }).catch(() => {});
-        return send(res, 202, { ok: true, submitted: true, unconfirmed: true, order_id: providerOrderId, message: 'تم إرسال الطلب للمورد، والطلب قيد المراجعة حتى تكتمل المزامنة.' });
-      }
+      const updateResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/complete_smmfedex_order`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          p_order_id: orderId,
+          p_provider_order_id: providerOrderId,
+          p_provider_charge: data?.charge == null ? null : Number(data.charge),
+          p_provider_status: 'Pending'
+        })
+      });
+      if (!updateResponse.ok) return send(res, 202, { ok: true, submitted: true, unconfirmed: true, order_id: providerOrderId, message: 'تم إرسال الطلب للمورد، لكن تعذر تحديث سجل المتجر تلقائيًا.' });
       return send(res, 200, { ok: true, order_id: providerOrderId, status: 'Pending' });
-    } catch { return send(res, 502, { error: 'حدث خطأ أثناء تنفيذ طلب المورد.' }); }
+    } catch {
+      return send(res, 502, { error: 'حدث خطأ أثناء تنفيذ طلب المورد.' });
+    }
   }
 
   if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
@@ -156,10 +193,40 @@ const server = http.createServer(async (req, res) => {
       ok: true,
       service: 'HAMO STORE API',
       providerConfigured: Boolean(API_KEY),
-      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY),
-      socialApiConfigured: Boolean(SOCIAL_API_KEY)
+      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
     });
   }
+
+  if (pathname === '/social-services') {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح API الخاص بكتالوج السوشيال غير مضبوط في Render (SMMFEDEX_V2_API_KEY).' });
+    try {
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'services' });
+      const upstream = await fetch(SOCIAL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout(20000)
+      });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
+      if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج السوشيال من المورد.', details: data });
+      if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
+      const platforms = /tiktok|instagram|facebook|youtube|telegram|twitter|\\bx\\b|snapchat|linkedin|whatsapp|discord|reddit|spotify|pinterest|twitch|soundcloud|tumblr|vkontakte|\\bvk\\b|threads|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب|فيس بوك/i;
+      const excluded = /pubg|ببجي|free\\s?fire|فري\\s?فاير|cod\\s?mobile|call\\s?of\\s?duty|gaming|game\\s?top.?up|شحن\\s?(العاب|يوسي|جواهر)|اشتراك|subscription|membership|netflix|canva\\s?pro|spotify\\s?premium|youtube\\s?premium|chatgpt\\s?plus|telegram\\s?stars|e.?sim/i;
+      const social = data.map(item => ({ ...item, rate: item.rate ?? item.price ?? item.cost ?? item.amount }))
+        .filter(item => {
+          const searchable = [item.category, item.platform, item.name, item.description, item.type, item.service_type].filter(Boolean).join(' ').toLowerCase();
+          return platforms.test(searchable) && !excluded.test(searchable) && Number.isFinite(Number(item.rate)) && Number(item.rate) > 0;
+        });
+      return send(res, 200, { services: social, total: data.length, socialCount: social.length, source: 'SMMFedex API v2' });
+    } catch {
+      return send(res, 502, { error: 'تعذر الاتصال بكتالوج السوشيال.' });
+    }
+  }
+
 
   if (pathname === '/all-services') {
     const auth = await requireAdmin(req);
@@ -184,30 +251,6 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (pathname === '/social-services') {
-    const auth = await requireAdmin(req);
-    if (!auth.ok) return send(res, auth.status, { error: auth.error });
-    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح API الخاص بكتالوج السوشيال غير مضبوط في Render (SMMFEDEX_V2_API_KEY).' });
-    try {
-      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'services' });
-      const upstream = await fetch(SOCIAL_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body,
-        signal: AbortSignal.timeout(20000)
-      });
-      const raw = await upstream.text();
-      let data;
-      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
-      if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج السوشيال من المورد.', details: data });
-      if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
-      const platforms = /tiktok|instagram|facebook|youtube|telegram|twitter|\bx\b|snapchat|linkedin|whatsapp|discord|reddit|spotify|pinterest|twitch|soundcloud|tumblr|vkontakte|\bvk\b|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب/;
-      const social = data.filter(item => platforms.test([item.category, item.name, item.description].filter(Boolean).join(' ').toLowerCase()));
-      return send(res, 200, { services: social, total: data.length, socialCount: social.length, source: 'SMMFedex API v2' });
-    } catch {
-      return send(res, 502, { error: 'تعذر الاتصال بكتالوج السوشيال.' });
-    }
-  }
 
   if (!API_KEY) return send(res, 503, { error: 'Supplier API key is not configured' });
   const match = pathname.match(/^\/(balance|services|orders\/([A-Za-z0-9_-]+))$/);
