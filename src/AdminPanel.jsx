@@ -4,7 +4,7 @@ import React from 'react';
 function SmmFedexPanel({data,loading,error,onRefresh,onImportMissingSocial,usdRate,marginPercent}){
   const [margin,setMargin]=React.useState(String(marginPercent??'10'));
   React.useEffect(()=>setMargin(String(marginPercent??'10')),[marginPercent]);
-  const missingSocial=(data?.comparison?.missing||[]).filter(item=>/tiktok|instagram|insta|facebook|youtube|telegram|twitter|snapchat|linkedin|whatsapp|discord|reddit|pinterest|twitch|soundcloud|threads|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب|فيس بوك/i.test([item.name,item.category,item.platform,item.description,item.type,item.service_type].filter(Boolean).join(' '))&&!/pubg|ببجي|free\\s?fire|فري\\s?فاير|gaming|game\\s?top.?up|شحن|اشتراك|subscription|membership|premium|netflix|canva|spotify|chatgpt|e.?sim/i.test([item.name,item.category,item.platform,item.description,item.type,item.service_type].filter(Boolean).join(' ')));
+  const missingSocial=data?.comparison?.missingSocial||[];
   const fmt=value=>value==null||value===''?'—':String(value);
   return <section className="service-admin"><div className="service-editor">
     <div className="admin-order-top"><div><h3>مورد HAMO STORE</h3><p>مزامنة خدمات السوشيال وأسعارها من SMMFedex</p></div><button className="order-submit" type="button" onClick={onRefresh} disabled={loading}>{loading?'جاري التحديث...':'تحديث الكتالوج'}</button></div>
