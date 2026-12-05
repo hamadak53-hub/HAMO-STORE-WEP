@@ -7,13 +7,13 @@ const SOCIAL_API_URL = (process.env.SMMFEDEX_V2_BASE_URL || 'https://smmfedex.co
 const SOCIAL_API_KEY = process.env.SMMFEDEX_V2_API_KEY || '';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://hamo-store-preview.onrender.com';
+const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || 'https://hamo-store-preview.onrender.com').split(',').map(value => value.trim()).filter(Boolean));
 
 function send(res, status, body) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+    'Access-Control-Allow-Origin': res.getHeader('Access-Control-Allow-Origin') || [...ALLOWED_ORIGINS][0],
     'Vary': 'Origin'
   });
   res.end(JSON.stringify(body));
@@ -57,8 +57,8 @@ async function requireAdmin(req) {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
-  if (origin && origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Origin not allowed' });
-  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return send(res, 403, { error: 'Origin not allowed' });
+  res.setHeader('Access-Control-Allow-Origin', origin || [...ALLOWED_ORIGINS][0]);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
