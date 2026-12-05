@@ -2355,3 +2355,11 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .wallet-provider-logos .brand-etisalat{background:#087b43;color:#fff}
 .wallet-provider-logos .brand-we{background:#5425a8;color:#fff}
 .wallet-method-icon.instapay-mark{font:900 12px/1 Arial,sans-serif;letter-spacing:-.5px;background:linear-gradient(135deg,#6d36c7,#392077)!important;color:#fff!important;border:1px solid #a98be9}
+
+
+.wallet-deposit-form .wallet-instapay-recipient{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;margin:12px 0;padding:13px;border:1px solid rgba(207,173,99,.3);border-radius:13px;background:rgba(232,189,105,.055)}
+.wallet-instapay-recipient span{width:100%;font-size:12px;color:#aaa39a}
+.wallet-instapay-recipient strong{font-size:14px;color:#f2d18b;direction:ltr;overflow-wrap:anywhere}
+.wallet-instapay-recipient button{border:1px solid rgba(232,189,105,.4);border-radius:9px;padding:8px 11px;background:#28231b;color:#f3d38f;font-weight:800}
+.wallet-deposit-form .wallet-instapay-open{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin:13px 0;padding:13px 16px;border-radius:14px;background:linear-gradient(110deg,#e9bd70,#f3d99b);color:#17130c!important;text-decoration:none!important;font-weight:900;font-size:15px;box-shadow:0 7px 18px rgba(0,0,0,.2)}
+.wallet-deposit-form .wallet-instapay-open:active{transform:scale(.985)}
