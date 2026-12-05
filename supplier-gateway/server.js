@@ -7,13 +7,13 @@ const SOCIAL_API_URL = (process.env.SMMFEDEX_V2_BASE_URL || 'https://smmfedex.co
 const SOCIAL_API_KEY = process.env.SMMFEDEX_V2_API_KEY || '';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://hamo-store-preview.onrender.com';
+const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || 'https://hamo-store-preview.onrender.com').split(',').map(value => value.trim()).filter(Boolean));
 
 function send(res, status, body) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+    'Access-Control-Allow-Origin': res.getHeader('Access-Control-Allow-Origin') || [...ALLOWED_ORIGINS][0],
     'Vary': 'Origin'
   });
   res.end(JSON.stringify(body));
@@ -57,8 +57,8 @@ async function requireAdmin(req) {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
-  if (origin && origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Origin not allowed' });
-  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return send(res, 403, { error: 'Origin not allowed' });
+  res.setHeader('Access-Control-Allow-Origin', origin || [...ALLOWED_ORIGINS][0]);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -74,6 +74,29 @@ const server = http.createServer(async (req, res) => {
       providerConfigured: Boolean(API_KEY),
       authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
     });
+  }
+
+  if (pathname === '/all-services') {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح API الخاص بكتالوج الخدمات غير مضبوط في Render.' });
+    try {
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'services' });
+      const upstream = await fetch(SOCIAL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout(20000)
+      });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
+      if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج الخدمات من المورد.', details: data });
+      if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
+      return send(res, 200, { services: data, total: data.length, source: 'SMMFedex API v2' });
+    } catch {
+      return send(res, 502, { error: 'تعذر الاتصال بكتالوج الخدمات.' });
+    }
   }
 
   if (pathname === '/social-services') {
