@@ -214,12 +214,11 @@ const server = http.createServer(async (req, res) => {
       try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
       if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج السوشيال من المورد.', details: data });
       if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
-      const platforms = /tiktok|instagram|facebook|youtube|telegram|twitter|\\bx\\b|snapchat|linkedin|whatsapp|discord|reddit|spotify|pinterest|twitch|soundcloud|tumblr|vkontakte|\\bvk\\b|threads|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب|فيس بوك/i;
-      const excluded = /pubg|ببجي|free\\s?fire|فري\\s?فاير|cod\\s?mobile|call\\s?of\\s?duty|gaming|game\\s?top.?up|شحن\\s?(العاب|يوسي|جواهر)|اشتراك|subscription|membership|netflix|canva\\s?pro|spotify\\s?premium|youtube\\s?premium|chatgpt\\s?plus|telegram\\s?stars|e.?sim/i;
-      const social = data.map(item => ({ ...item, rate: item.rate ?? item.price ?? item.cost ?? item.amount }))
+      const excluded = /pubg|ببجي|free\\s?fire|فري\\s?فاير|cod\\s?mobile|call\\s?of\\s?duty|gaming|\\bgames?\\b|game\\s?top.?up|شحن\\s?(العاب|يوسي|جواهر)|\\buc\\b|اشتراك|subscription|membership|\\bsubscriptions?\\b|netflix|canva\\s?pro|spotify\\s?premium|youtube\\s?premium|chatgpt\\s?plus|telegram\\s?stars|e.?sim/i;
+      const social = data.map(item => ({ ...item, rate: item.rate ?? item.price ?? item.cost ?? item.amount ?? item.price_per_1000 ?? item.rate_per_1000 }))
         .filter(item => {
           const searchable = [item.category, item.platform, item.name, item.description, item.type, item.service_type].filter(Boolean).join(' ').toLowerCase();
-          return platforms.test(searchable) && !excluded.test(searchable) && Number.isFinite(Number(item.rate)) && Number(item.rate) > 0;
+          return !excluded.test(searchable) && Number.isFinite(Number(item.rate)) && Number(item.rate) > 0;
         });
       return send(res, 200, { services: social, total: data.length, socialCount: social.length, source: 'SMMFedex API v2' });
     } catch {
