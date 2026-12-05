@@ -2931,3 +2931,44 @@ button.client-stat-card{font:inherit;cursor:pointer}
   grid-template-columns:minmax(0,1fr) 54px!important;
  }
 }
+
+
+/* Hard override for legacy wallet-page mobile flex rules */
+@media(max-width:600px){
+ #wallet-page .wallet-method-grid .wallet-method-card{
+   display:flex!important;flex-direction:row!important;direction:rtl!important;
+   align-items:center!important;justify-content:flex-start!important;
+   gap:10px!important;width:100%!important;height:88px!important;
+   min-height:88px!important;max-height:88px!important;
+   padding:10px!important;overflow:hidden!important;
+   text-align:right!important;white-space:normal!important;
+ }
+ #wallet-page .wallet-method-grid .wallet-method-card .wallet-method-icon,
+ #wallet-page .wallet-method-grid .wallet-method-card .wallet-card-brands{
+   position:static!important;order:0!important;flex:0 0 44px!important;
+   width:44px!important;height:44px!important;min-width:44px!important;
+   min-height:44px!important;max-width:44px!important;max-height:44px!important;
+   margin:0!important;padding:4px!important;transform:none!important;
+ }
+ #wallet-page .wallet-method-grid .wallet-method-card b{
+   order:1!important;display:block!important;flex:1 1 auto!important;
+   width:auto!important;min-width:0!important;max-width:none!important;
+   height:auto!important;margin:0!important;padding:0!important;
+   writing-mode:horizontal-tb!important;white-space:normal!important;
+   word-break:normal!important;overflow-wrap:normal!important;
+   text-align:right!important;font-size:12px!important;line-height:1.35!important;
+ }
+ #wallet-page .wallet-method-grid .wallet-method-card small,
+ #wallet-page .wallet-method-grid .wallet-method-card em{
+   display:none!important;
+ }
+ #wallet-page .wallet-method-grid .wallet-method-card.wallet-method-coming{
+   height:88px!important;min-height:88px!important;max-height:88px!important;
+ }
+ #wallet-page .wallet-method-grid .wallet-method-card .wallet-card-brands{
+   flex-basis:58px!important;width:58px!important;min-width:58px!important;max-width:58px!important;
+ }
+ #wallet-page .wallet-method-grid .wallet-method-card .wallet-card-brands img{
+   width:24px!important;height:24px!important;min-width:0!important;
+ }
+}
