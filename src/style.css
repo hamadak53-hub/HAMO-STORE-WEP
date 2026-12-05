@@ -2345,3 +2345,13 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .wallet-method-card b{font-size:13px!important}
  .wallet-deposit-form .wallet-quick-amounts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* Wallet and InstaPay brand marks */
+.wallet-provider-logos{display:flex;align-items:center;gap:6px;margin-top:3px;direction:ltr}
+.wallet-provider-logos i{display:grid;place-items:center;min-width:29px;height:23px;padding:0 5px;border-radius:7px;font:900 10px/1 Arial,sans-serif;font-style:normal;letter-spacing:-.3px;border:1px solid rgba(255,255,255,.14)}
+.wallet-provider-logos .brand-vodafone{background:#e60000;color:#fff}
+.wallet-provider-logos .brand-orange{background:#ff7900;color:#fff}
+.wallet-provider-logos .brand-etisalat{background:#087b43;color:#fff}
+.wallet-provider-logos .brand-we{background:#5425a8;color:#fff}
+.wallet-method-icon.instapay-mark{font:900 12px/1 Arial,sans-serif;letter-spacing:-.5px;background:linear-gradient(135deg,#6d36c7,#392077)!important;color:#fff!important;border:1px solid #a98be9}
