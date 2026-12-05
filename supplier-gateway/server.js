@@ -76,29 +76,6 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  if (pathname === '/all-services') {
-    const auth = await requireAdmin(req);
-    if (!auth.ok) return send(res, auth.status, { error: auth.error });
-    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح API الخاص بكتالوج الخدمات غير مضبوط في Render.' });
-    try {
-      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'services' });
-      const upstream = await fetch(SOCIAL_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body,
-        signal: AbortSignal.timeout(20000)
-      });
-      const raw = await upstream.text();
-      let data;
-      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
-      if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج الخدمات من المورد.', details: data });
-      if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
-      return send(res, 200, { services: data, total: data.length, source: 'SMMFedex API v2' });
-    } catch {
-      return send(res, 502, { error: 'تعذر الاتصال بكتالوج الخدمات.' });
-    }
-  }
-
   if (pathname === '/social-services') {
     const auth = await requireAdmin(req);
     if (!auth.ok) return send(res, auth.status, { error: auth.error });
@@ -123,6 +100,31 @@ const server = http.createServer(async (req, res) => {
       return send(res, 502, { error: 'تعذر الاتصال بكتالوج السوشيال.' });
     }
   }
+
+
+  if (pathname === '/all-services') {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح API الخاص بكتالوج الخدمات غير مضبوط في Render.' });
+    try {
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'services' });
+      const upstream = await fetch(SOCIAL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout(20000)
+      });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
+      if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج الخدمات من المورد.', details: data });
+      if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
+      return send(res, 200, { services: data, total: data.length, source: 'SMMFedex API v2' });
+    } catch {
+      return send(res, 502, { error: 'تعذر الاتصال بكتالوج الخدمات.' });
+    }
+  }
+
 
   if (!API_KEY) return send(res, 503, { error: 'Supplier API key is not configured' });
   const match = pathname.match(/^\/(balance|services|orders\/([A-Za-z0-9_-]+))$/);
