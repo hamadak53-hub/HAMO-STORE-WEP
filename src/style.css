@@ -2624,3 +2624,29 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .provider-catalog-unified .smm-platform-tile .smm-platform-icon{width:43px;height:43px;border-radius:13px}
  .provider-catalog-unified .smm-platform-tile small{font-size:11px}
 }
+
+
+/* Authentic brand marks for platform and payment selectors */
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon img{
+  display:block;width:25px;height:25px;max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
+}
+.wallet-deposit-form .wallet-method-card .wallet-method-icon img{
+  display:block;width:29px;height:29px;max-width:100%;max-height:100%;object-fit:contain;
+}
+.wallet-deposit-form .wallet-method-card .pay-vodafone img{filter:none;width:34px;height:34px}
+.wallet-deposit-form .wallet-method-card .pay-orange img{width:35px;height:35px}
+.wallet-deposit-form .wallet-method-card .instapay-logo{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(145deg,#8c35d7,#4b168f);color:#fff;
+  font:900 italic 27px/1 Arial,sans-serif;letter-spacing:-3px;padding-right:3px;
+}
+.wallet-deposit-form .wallet-method-card .instapay-logo span{color:#d9c2ff}
+.wallet-deposit-form .wallet-method-card .we-logo{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:9px;
+  background:#7b16a8;color:#fff;font:900 17px/1 Arial,sans-serif;letter-spacing:-1px;
+}
+.wallet-deposit-form .wallet-card-brands img{
+  display:block;width:55px;height:34px;padding:5px 7px;border-radius:7px;
+  background:#fff;object-fit:contain;box-shadow:0 3px 8px rgba(0,0,0,.2)
+}
