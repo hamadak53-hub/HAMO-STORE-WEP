@@ -156,7 +156,8 @@ const server = http.createServer(async (req, res) => {
       ok: true,
       service: 'HAMO STORE API',
       providerConfigured: Boolean(API_KEY),
-      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY),\n      socialApiConfigured: Boolean(SOCIAL_API_KEY)
+      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY),
+      socialApiConfigured: Boolean(SOCIAL_API_KEY)
     });
   }
 
