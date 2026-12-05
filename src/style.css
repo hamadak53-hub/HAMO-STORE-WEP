@@ -2779,3 +2779,21 @@ button.client-stat-card{font:inherit;cursor:pointer}
 @media(max-width:700px){
  .provider-catalog-unified .smm-platform-tile .smm-platform-icon{width:46px;height:46px;border-radius:14px}
 }
+
+
+/* Use the recognizable InstaPay Egypt brand mark */
+.wallet-deposit-form .wallet-method-card .instapay-mark{
+  background:#fff!important;border:1px solid rgba(255,255,255,.8)!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.22)!important;
+}
+.wallet-deposit-form .wallet-method-card .instapay-logo{
+  display:grid!important;place-items:center!important;
+  width:50px!important;height:50px!important;padding:0!important;
+  border-radius:11px!important;background:#fff!important;
+  overflow:hidden!important;letter-spacing:normal!important;
+}
+.wallet-deposit-form .wallet-method-card .instapay-logo img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:contain!important;
+  filter:none!important;
+}
