@@ -23,7 +23,8 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportAll,onReprice,usdRa
   </div></section>;
 }
 
-export default function AdminPanel({\n  repriceSmmFedexServices,
+export default function AdminPanel({
+  repriceSmmFedexServices,
   adminLoading,
   adminOrderQuery,
   adminOrders,
