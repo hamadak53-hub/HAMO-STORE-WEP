@@ -415,9 +415,8 @@ async function submitOrder(e, orderOverride=null, formOverride=null, couponOverr
       if(!response.ok&&!result?.uncertain&&!result?.unconfirmed)throw new Error(result?.error||'تعذر إرسال الطلب للمورد.');
       providerSubmission=result;
     }catch(error){
-      setOrderSaving(false);
-      setOrderError(error?.message||'تعذر تأكيد إرسال الطلب. راجع حالة الطلب قبل إعادة المحاولة.');
-      return;
+      await supabase.rpc('mark_smmfedex_order_unknown',{p_order_id:saved.order_id,p_error:'تعذر تأكيد الإرسال من واجهة المتجر؛ يلزم فحص الطلب قبل إعادة المحاولة.'}).catch(()=>{});
+      providerSubmission={uncertain:true};
     }
   }
   setOrderSaving(false);
@@ -428,7 +427,7 @@ async function submitOrder(e, orderOverride=null, formOverride=null, couponOverr
   setWalletTransactions(prev=>[{id:'purchase-'+saved.order_id,user_id:user.id,amount:-chargedAmount,transaction_type:'purchase',reference_id:saved.order_id,description:'شراء خدمة '+activeOrder.service+' - طلب '+saved.order_id,created_at:new Date().toISOString()},...prev]);
   const membershipDiscount=Math.max(0,Number(saved.discount_amount)-Number(activeCouponQuote?.discount_amount||0));
   setMyOrders(prev=>[{id:saved.order_id,service:activeOrder.service,package_name:activeOrder.packageName,price_label:orderPrice,status:'pending',created_at:new Date().toISOString()},...prev]);
-  const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.order_id}\nالخدمة: ${activeOrder.service}\nالباقة: ${activeOrder.packageName}\nالكمية: ${quantity}\nالسعر قبل الخصم: ${Number(activeOrder.basePrice).toLocaleString('en-US')} جنيه\nكود الخصم: ${saved.coupon_code||'بدون'}\nإجمالي الخصم: ${Number(saved.discount_amount).toLocaleString('en-US')} جنيه\nخصم العضوية (${memberTier.name}): ${membershipDiscount.toLocaleString('en-US')} جنيه\nالسعر النهائي: ${orderPrice}\nالاسم: ${activeForm.name}\n${activeOrder.fieldLabel}: ${activeForm.accountId}\nملاحظات: ${activeForm.notes || 'لا يوجد'}`;
+  const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.order_id}\nرقم المورد: ${providerSubmission?.order_id||'قيد التأكيد'}\nحالة التنفيذ: ${providerSubmission?.uncertain?'معلق للمراجعة':providerSubmission?'تم الإرسال':'يدوي'}\nالخدمة: ${activeOrder.service}\nالباقة: ${activeOrder.packageName}\nالكمية: ${quantity}\nالسعر قبل الخصم: ${Number(activeOrder.basePrice).toLocaleString('en-US')} جنيه\nكود الخصم: ${saved.coupon_code||'بدون'}\nإجمالي الخصم: ${Number(saved.discount_amount).toLocaleString('en-US')} جنيه\nخصم العضوية (${memberTier.name}): ${membershipDiscount.toLocaleString('en-US')} جنيه\nالسعر النهائي: ${orderPrice}\nالاسم: ${activeForm.name}\n${activeOrder.fieldLabel}: ${activeForm.accountId}\nملاحظات: ${activeForm.notes || 'لا يوجد'}`;
   const text = encodeURIComponent(message);
   const waUrl = `https://wa.me/201031921290?text=${text}`;
   if(/Android/i.test(navigator.userAgent)) window.location.href=waUrl;
