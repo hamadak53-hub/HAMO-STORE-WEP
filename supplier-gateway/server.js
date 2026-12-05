@@ -3,6 +3,8 @@ import http from 'node:http';
 const PORT = Number(process.env.PORT || 10000);
 const BASE_URL = (process.env.SMMFEDEX_BASE_URL || 'https://smmfedex-store.botzaro.com/api/v1').replace(/\/$/, '');
 const API_KEY = process.env.SMMFEDEX_API_KEY || '';
+const SOCIAL_API_URL = (process.env.SMMFEDEX_V2_BASE_URL || 'https://smmfedex.com/api/v2').replace(/\/$/, '');
+const SOCIAL_API_KEY = process.env.SMMFEDEX_V2_API_KEY || '';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://hamo-store-preview.onrender.com';
@@ -72,6 +74,31 @@ const server = http.createServer(async (req, res) => {
       providerConfigured: Boolean(API_KEY),
       authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
     });
+  }
+
+  if (pathname === '/social-services') {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح API الخاص بكتالوج السوشيال غير مضبوط في Render (SMMFEDEX_V2_API_KEY).' });
+    try {
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'services' });
+      const upstream = await fetch(SOCIAL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout(20000)
+      });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
+      if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج السوشيال من المورد.', details: data });
+      if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
+      const platforms = /tiktok|instagram|facebook|youtube|telegram|twitter|\bx\b|snapchat|linkedin|whatsapp|discord|reddit|spotify|pinterest|twitch|soundcloud|tumblr|vkontakte|\bvk\b|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب/;
+      const social = data.filter(item => platforms.test([item.category, item.name, item.description].filter(Boolean).join(' ').toLowerCase()));
+      return send(res, 200, { services: social, total: data.length, socialCount: social.length, source: 'SMMFedex API v2' });
+    } catch {
+      return send(res, 502, { error: 'تعذر الاتصال بكتالوج السوشيال.' });
+    }
   }
 
   if (!API_KEY) return send(res, 503, { error: 'Supplier API key is not configured' });
