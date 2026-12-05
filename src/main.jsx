@@ -35,7 +35,7 @@ const providerPlatforms = [
  {value:'line',label:'LINE',icon:'L'},
  {value:'social',label:'منصات أخرى',icon:'＋'}
 ];
-function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/DrD3M|Dr\\s*D3m|دكتور\\s*دعم/gi,'HAMO STORE').replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
+function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
 const providerServiceGroups=[
  {value:'all',label:'كل خدمات المنصة'},
  {value:'likes-mix',label:'إعجابات / لايكات مكس'},
@@ -310,7 +310,7 @@ const memberProgress=nextMemberTier?Math.min(100,Math.max(0,((totalCustomerSpend
 const recentCustomerOrders=myOrders.slice(0,3);
 const adminCustomers=Object.values(adminOrders.reduce((groups,row)=>{const key=String(row.user_id||row.customer_phone||row.customer_name||row.id);if(!groups[key])groups[key]={key,user_id:row.user_id,name:row.customer_name||'عميل بدون اسم',phone:row.customer_phone||'—',orders:[]};groups[key].orders.push(row);return groups;},{})).sort((a,b)=>b.orders.length-a.orders.length);
 const visibleAdminCustomers=adminCustomers.filter(customer=>[customer.name,customer.phone,customer.user_id].some(value=>String(value||'').toLowerCase().includes(customerSearch.trim().toLowerCase())));
-const filteredProviderServices=useMemo(()=>{const terms=providerDebouncedSearch.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);return servicesData.filter(x=>x.provider==='drd3m').filter(x=>{const t=[x.name,x.package_name,x.category,x.provider_category,x.description,x.service_code,x.provider_service_id,x.id].filter(Boolean).join(' ').toLocaleLowerCase();return (providerModalCategory==='all'||(Boolean(providerModalCategory)&&getProviderPlatform(x)===providerModalCategory))&&(providerSubcategory==='all'||String(x.provider_category||'').trim()===providerSubcategory)&&terms.every(term=>t.includes(term));});},[servicesData,providerModalCategory,providerSubcategory,providerDebouncedSearch]);
+const filteredProviderServices=useMemo(()=>{const terms=providerDebouncedSearch.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);return servicesData.filter(x=>x.provider==='smmfedex'&&x.active&&Number(x.price)>0).filter(x=>{const t=[x.name,x.package_name,x.category,x.provider_category,x.description,x.service_code,x.provider_service_id,x.id].filter(Boolean).join(' ').toLocaleLowerCase();return (providerModalCategory==='all'||(Boolean(providerModalCategory)&&getProviderPlatform(x)===providerModalCategory))&&(providerSubcategory==='all'||String(x.provider_category||'').trim()===providerSubcategory)&&terms.every(term=>t.includes(term));});},[servicesData,providerModalCategory,providerSubcategory,providerDebouncedSearch]);
 useEffect(()=>{const timer=window.setTimeout(()=>setProviderDebouncedSearch(providerModalSearch),180);return()=>window.clearTimeout(timer);},[providerModalSearch]);
 
 useEffect(() => {
@@ -386,7 +386,7 @@ async function submitOrder(e, orderOverride=null, formOverride=null, couponOverr
   const minQuantity=Number(activeOrder.providerMin||1);
   const maxQuantity=Number(activeOrder.providerMax||10000000);
   if(!Number.isInteger(quantity)||quantity<minQuantity||quantity>maxQuantity){setOrderError('الكمية لازم تكون من '+minQuantity.toLocaleString('en-US')+' إلى '+maxQuantity.toLocaleString('en-US')+'.');return;}
-  if(activeOrder.provider==='drd3m' && activeOrder.providerType!=='Default'){setOrderError('الخدمة دي من نوع '+(activeOrder.providerType||'غير محدد')+' ولسه محتاجة نموذج طلب خاص. اختار خدمة من النوع Default حاليًا.');return;}
+  if(activeOrder.provider==='smmfedex'){setOrderError('خدمات المورد الجديد غير متاحة للطلب الآلي حتى اكتمال ربط التنفيذ.');return;}
   if(/رابط|link|url/i.test(activeOrder.fieldLabel||'')){try{const parsed=new URL(activeForm.accountId.trim());if(!['http:','https:'].includes(parsed.protocol))throw new Error('invalid');}catch{setOrderError('من فضلك أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://.');return;}}
   if(!activeForm.name.trim()||!activeForm.accountId.trim()){
     setOrderError('من فضلك أكمل الاسم وبيانات الحساب المطلوبة.');
@@ -398,53 +398,33 @@ async function submitOrder(e, orderOverride=null, formOverride=null, couponOverr
   let publicOrderNumber=null;
   if(saved?.order_id){const {data:numberRow,error:numberError}=await supabase.from('store_orders').select('order_number').eq('id',saved.order_id).single();if(numberError)console.error('Public order number lookup failed:',numberError);else publicOrderNumber=numberRow?.order_number??null;}
   if(error||!saved){setOrderSaving(false);console.error('HAMO STORE order save failed:',error);setOrderError(error?.message?.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل حفظ الطلبات والكوبونات.':error?.message||'تعذر حفظ الطلب. حاول مرة أخرى.');return;}
-  let providerSubmission=null;
-  if(activeOrder.provider==='drd3m'){
-    const {data:providerData,error:providerError}=await supabase.functions.invoke('drd3m-order-gateway',{body:{action:'submit',order_id:saved.order_id}});
-    setOrderSaving(false);
-    if(providerError){console.error('DrD3M submission response uncertain:',providerError);setOrder(null);setActiveView('orders');alert('تم حفظ الطلب وخصم قيمته من المحفظة، لكن تعذر تأكيد رد المورد. لا تنشئ الطلب مرة أخرى؛ راجع حالة الطلب أو تواصل مع الدعم.');return;}
-    providerSubmission=providerData;
-    if(providerData?.refunded){setMyOrders(prev=>[{id:saved.order_id,order_number:publicOrderNumber,service:activeOrder.service,package_name:activeOrder.packageName,price_label:Number(saved.final_total).toLocaleString('en-US')+' جنيه',status:'failed',created_at:new Date().toISOString()},...prev]);const {data:ledger}=await supabase.from('store_wallet_transactions').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(ledger){setWalletTransactions(ledger);setWalletBalance(ledger.reduce((sum,row)=>sum+Number(row.amount),0));}setOrder(null);setActiveView('orders');alert(providerData.error||'المورد رفض الطلب وتم رد المبلغ إلى محفظتك.');return;}
-    if(!providerData?.success){setMyOrders(prev=>[{id:saved.order_id,service:activeOrder.service,package_name:activeOrder.packageName,price_label:Number(saved.final_total).toLocaleString('en-US')+' جنيه',status:'pending',created_at:new Date().toISOString()},...prev]);setOrder(null);setActiveView('orders');alert(providerData?.error||'الطلب قيد المراجعة. لا تعِد إرساله حتى تتأكد من حالته.');return;}
-  }else{setOrderSaving(false);}
+  const providerSubmission=null;
+  setOrderSaving(false);
   const finalPrice=Number(saved.final_total).toLocaleString('en-US')+' جنيه';
   const orderPrice=finalPrice;
   const chargedAmount=Number(saved.final_total);
   setWalletBalance(prev=>Math.max(0,Number((prev-chargedAmount).toFixed(2))));
   setWalletTransactions(prev=>[{id:'purchase-'+saved.order_id,user_id:user.id,amount:-chargedAmount,transaction_type:'purchase',reference_id:saved.order_id,description:'شراء خدمة '+activeOrder.service+' - طلب '+saved.order_id,created_at:new Date().toISOString()},...prev]);
   const membershipDiscount=Math.max(0,Number(saved.discount_amount)-Number(activeCouponQuote?.discount_amount||0));
-  setMyOrders(prev=>[{id:saved.order_id,service:activeOrder.service,package_name:activeOrder.packageName,price_label:orderPrice,status:activeOrder.provider==='drd3m'?'processing':'pending',provider_order_id:providerSubmission?.provider_order_id||null,provider_status:providerSubmission?'Pending':null,created_at:new Date().toISOString()},...prev]);
-  const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.order_id}\nالخدمة: ${activeOrder.service}\nالباقة: ${activeOrder.packageName}\nالكمية: ${quantity}\nالسعر قبل الخصم: ${(activeOrder.provider==='drd3m'?Math.round(Number(activeOrder.basePrice)*quantity/1000*100)/100:Number(activeOrder.basePrice)).toLocaleString('en-US')} جنيه\nكود الخصم: ${saved.coupon_code||'بدون'}\nإجمالي الخصم: ${Number(saved.discount_amount).toLocaleString('en-US')} جنيه\nخصم العضوية (${memberTier.name}): ${membershipDiscount.toLocaleString('en-US')} جنيه\nالسعر النهائي: ${orderPrice}\nالاسم: ${activeForm.name}\n${activeOrder.fieldLabel}: ${activeForm.accountId}\nملاحظات: ${activeForm.notes || 'لا يوجد'}`;
-  if(activeOrder.provider!=='drd3m'){
-    const text = encodeURIComponent(message);
-    const waUrl = `https://wa.me/201031921290?text=${text}`;
-    if(/Android/i.test(navigator.userAgent)) window.location.href=waUrl;
-    else window.open(waUrl,'_blank','noopener,noreferrer');
-  }
+  setMyOrders(prev=>[{id:saved.order_id,service:activeOrder.service,package_name:activeOrder.packageName,price_label:orderPrice,status:'pending',created_at:new Date().toISOString()},...prev]);
+  const message = `طلب جديد من موقع HAMO STORE\nرقم الطلب: ${saved.order_id}\nالخدمة: ${activeOrder.service}\nالباقة: ${activeOrder.packageName}\nالكمية: ${quantity}\nالسعر قبل الخصم: ${Number(activeOrder.basePrice).toLocaleString('en-US')} جنيه\nكود الخصم: ${saved.coupon_code||'بدون'}\nإجمالي الخصم: ${Number(saved.discount_amount).toLocaleString('en-US')} جنيه\nخصم العضوية (${memberTier.name}): ${membershipDiscount.toLocaleString('en-US')} جنيه\nالسعر النهائي: ${orderPrice}\nالاسم: ${activeForm.name}\n${activeOrder.fieldLabel}: ${activeForm.accountId}\nملاحظات: ${activeForm.notes || 'لا يوجد'}`;
+  const text = encodeURIComponent(message);
+  const waUrl = `https://wa.me/201031921290?text=${text}`;
+  if(/Android/i.test(navigator.userAgent)) window.location.href=waUrl;
+  else window.open(waUrl,'_blank','noopener,noreferrer');
   setOrder(null);setCouponCode('');setCouponQuote(null);
-  if(activeOrder.provider==='drd3m'){
-    setOrderSuccess({id:publicOrderNumber,providerId:providerSubmission?.provider_order_id||null,service:activeOrder.service,link:activeForm.accountId,quantity,price:orderPrice,balance:Math.max(0,Number((walletBalance-chargedAmount).toFixed(2)))});
-    setActiveView('store');
-  }else{
-    setActiveView('orders');
-  }
+  setActiveView('orders');
 }
 function repeatCustomerOrder(item){
   const quantity=Math.max(1,Number(item.quantity||1));
   const total=Number(String(item.price_label||'0').replace(/[^0-9.]/g,''))||0;
-  const unitPrice=item.provider==='drd3m'?total*1000/quantity:total;
+  const unitPrice=total;
   const serviceItem={provider:item.provider||null,provider_service_id:item.provider_service_id||null,provider_type:item.provider?'Default':null,provider_min:1,provider_max:10000000};
   openOrder(item.service||'خدمة سوشيال ميديا',item.package_name||'طلب مكرر',unitPrice.toFixed(4)+' جنيه', 'الرابط',serviceItem);
   setOrderForm(current=>({...current,name:customerName||current.name,accountId:item.account_identifier||'',quantity:String(quantity),notes:'تكرار للطلب رقم '+(item.order_number??item.id)}));
 }
 async function refreshMyOrders(){
   if(!supabase||!user)return;
-  const {data:providerOrders,error:loadError}=await supabase.from('store_orders').select('id,provider,provider_order_id').eq('user_id',user.id).eq('provider','drd3m').not('provider_order_id','is',null).order('created_at',{ascending:false}).limit(15);
-  if(loadError){console.error('Provider orders load failed:',loadError);setOrdersRefresh(v=>v+1);return;}
-  await Promise.all((providerOrders||[]).map(async item=>{
-    const {data,error}=await supabase.functions.invoke('drd3m-order-gateway',{body:{action:'status',order_id:item.id}});
-    if(error||data?.error)console.error('Provider order status refresh failed:',item.id,error||data?.error);
-  }));
   setOrdersRefresh(v=>v+1);
 }
 useEffect(()=>{
