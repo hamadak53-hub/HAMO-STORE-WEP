@@ -2395,3 +2395,18 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .wallet-deposit-form .wallet-method-card.wallet-method-coming em{font-size:10px;font-style:normal;font-weight:800;color:#e8bd69}
 .wallet-deposit-form .wallet-method-card.wallet-method-coming:disabled{pointer-events:none}
 @media(max-width:420px){.wallet-deposit-form .wallet-method-grid{gap:8px!important}.wallet-deposit-form .wallet-method-grid .wallet-method-card{min-height:126px!important;padding:11px 8px!important}.wallet-deposit-form .wallet-method-card b{font-size:12px!important}.wallet-deposit-form .wallet-method-card small{font-size:10px!important}}
+
+
+/* HAMO STORE payment selector refresh */
+.wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important}
+.wallet-deposit-form .wallet-method-grid .wallet-method-card{align-items:center!important;text-align:center!important;min-height:124px!important;padding:13px 8px!important}
+.wallet-deposit-form .wallet-method-card .wallet-method-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:15px!important;font-weight:950!important}
+.wallet-deposit-form .wallet-method-card .pay-vodafone{background:linear-gradient(145deg,#f20b16,#b9000b)!important;color:white!important;font-size:31px!important}
+.wallet-deposit-form .wallet-method-card .pay-orange{background:linear-gradient(145deg,#ff8500,#ed5700)!important;color:#fff!important;font-size:12px!important;letter-spacing:-.7px}
+.wallet-deposit-form .wallet-method-card .pay-we{background:linear-gradient(145deg,#8b19b5,#541079)!important;color:#fff!important;font-size:23px!important;font-style:italic}
+.wallet-deposit-form .wallet-method-card:disabled{opacity:.58!important;filter:saturate(.65);cursor:not-allowed!important}
+.wallet-deposit-form .wallet-method-card:disabled small{color:#c2b28e!important}
+.wallet-deposit-form .wallet-method-card.active{position:relative}
+.wallet-deposit-form .wallet-method-card.active:after{content:"✓";position:absolute;top:7px;inset-inline-end:8px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#e9bd69;color:#17130c;font-size:13px;font-weight:1000}
+.wallet-deposit-form .wallet-method-card.wallet-method-coming .wallet-card-brands{min-height:48px}
+@media(max-width:600px){.wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.wallet-deposit-form .wallet-method-grid .wallet-method-card{min-height:120px!important;padding:11px 7px!important}.wallet-deposit-form .wallet-method-card b{font-size:12px!important}.wallet-deposit-form .wallet-method-card small{font-size:10px!important}}
