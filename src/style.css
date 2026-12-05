@@ -2213,3 +2213,6 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .orders-reference-table td:last-child{white-space:nowrap}
 .orders-reference-table td .status-action{min-height:34px}
 @media(max-width:620px){.provider-catalog-unified .smm-service-card-grid{grid-template-columns:1fr}.provider-catalog-unified .smm-category-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.provider-catalog-unified .smm-service-card{padding:12px}}
+
+/* Preview branch: hide legacy DrD3M supplier controls while onboarding a new provider. */
+.provider-import-panel { display: none !important; }
