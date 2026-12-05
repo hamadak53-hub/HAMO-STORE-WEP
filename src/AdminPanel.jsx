@@ -10,7 +10,8 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportAll,onReprice,usdRa
   const chosen=services.filter(item=>selected[String(item.id)]);
   const toggle=(item)=>setSelected(prev=>({...prev,[String(item.id)]:!prev[String(item.id)]}));
   const fmt=(value)=>value==null||value===''?'—':String(value);
-  const marginValue=Math.max(0,Math.min(500,Number(margin)||0));\n  React.useEffect(()=>setMargin(String(marginPercent??'10')),[marginPercent]);
+  const marginValue=Math.max(0,Math.min(500,Number(margin)||0));
+  React.useEffect(()=>setMargin(String(marginPercent??'10')),[marginPercent]);
   return <section className="service-admin"><div className="service-editor">
     <div className="admin-order-top"><div><h3>SMMFedex · مورد HAMO STORE</h3><p>اختيار الخدمات وتجهيزها للمراجعة قبل نشرها للعملاء.</p></div><button className="order-submit" type="button" onClick={onRefresh} disabled={loading}>{loading?'جاري التحديث...':'تحديث البيانات'}</button></div>
     {error&&<p className="order-error">{error}</p>}
