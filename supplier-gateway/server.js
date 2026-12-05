@@ -7,7 +7,7 @@ const SOCIAL_API_URL = (process.env.SMMFEDEX_V2_BASE_URL || 'https://smmfedex.co
 const SOCIAL_API_KEY = process.env.SMMFEDEX_V2_API_KEY || '';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
-const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || 'https://hamo-store-preview.onrender.com').split(',').map(value => value.trim()).filter(Boolean));
+const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || 'https://www.hamo-store.com,https://hamo-store.com,https://hamo-store-static.onrender.com').split(',').map(value => value.trim()).filter(Boolean));
 
 function send(res, status, body) {
   res.writeHead(status, {
