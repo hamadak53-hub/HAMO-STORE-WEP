@@ -181,6 +181,7 @@ const [orderForm, setOrderForm] = useState({name:'', phone:'', accountId:'', qua
 const [myOrders, setMyOrders] = useState([]);
 const [ordersLoading, setOrdersLoading] = useState(false);
 const [ordersRefresh, setOrdersRefresh] = useState(0);
+const [orderStatusNotice,setOrderStatusNotice]=useState('');
 const [myOrdersStatus,setMyOrdersStatus]=useState('all');
 const [myOrdersQuery,setMyOrdersQuery]=useState('');
 const [activeView, setActiveView] = useState('store');
@@ -406,6 +407,11 @@ async function submitOrder(e, orderOverride=null, formOverride=null, couponOverr
     setActiveView('orders');
   }
 }
+function repeatCustomerOrder(item){
+  const serviceItem={provider:item.provider||null,provider_service_id:item.provider_service_id||null,provider_type:item.provider?'Default':null,provider_min:1,provider_max:10000000};
+  openOrder(item.service||'خدمة سوشيال ميديا',item.package_name||'طلب مكرر',String(item.price_label||'0 جنيه'), 'الرابط',serviceItem);
+  setOrderForm(current=>({...current,name:customerName||current.name,accountId:item.account_identifier||'',quantity:String(Math.max(1,Number(item.quantity||1))),notes:'تكرار للطلب رقم '+(item.order_number??item.id)}));
+}
 async function refreshMyOrders(){
   if(!supabase||!user)return;
   const {data:providerOrders,error:loadError}=await supabase.from('store_orders').select('id,provider,provider_order_id').eq('user_id',user.id).eq('provider','drd3m').not('provider_order_id','is',null).order('created_at',{ascending:false}).limit(15);
@@ -421,6 +427,16 @@ useEffect(()=>{
   let active=true;
   const timer=window.setTimeout(()=>{if(active)refreshMyOrders();},250);
   return()=>{active=false;window.clearTimeout(timer);};
+},[user,activeView,supabaseReady]);
+useEffect(()=>{
+  if(!user||!supabase||activeView!=='orders')return;
+  const channel=supabase.channel('hamo-customer-orders-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'store_orders',filter:'user_id=eq.'+user.id},payload=>{
+    const changed=payload.new;
+    setMyOrders(current=>current.map(row=>row.id===changed.id?{...row,...changed}:row));
+    const labels={pending:'قيد الانتظار',processing:'جاري التنفيذ',completed:'مكتمل',partial:'تنفيذ جزئي',cancelled:'ملغي',rejected:'مرفوض'};
+    setOrderStatusNotice('تم تحديث حالة الطلب '+(changed.order_number??changed.id)+' إلى '+(labels[getCustomerOrderStatus(changed)]||changed.status||'حالة جديدة'));
+  }).subscribe();
+  return()=>{supabase.removeChannel(channel);};
 },[user,activeView,supabaseReady]);
 function getCustomerOrderStatus(item){
   const raw=String(item?.provider_status||item?.status||'pending').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
@@ -517,7 +533,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <article><strong>{myOrders.filter(x=>getCustomerOrderStatus(x)==='pending').length}</strong><span>قيد الانتظار</span></article>
 <article><strong>{myOrders.filter(x=>getCustomerOrderStatus(x)==='processing').length}</strong><span>قيد التنفيذ</span></article>
 </div>
-<div className="orders-reference-table-wrap">
+<div className="orders-reference-table-wrap">{orderStatusNotice&&<div className="orders-status-live" role="status">{orderStatusNotice}<button type="button" onClick={()=>setOrderStatusNotice('')}>إغلاق</button></div>}
 {ordersLoading?<p className="smm-orders-empty">جاري تحميل طلباتك...</p>:visibleMyOrders.length===0?<p className="smm-orders-empty">{myOrders.length?'لا توجد طلبات مطابقة للبحث أو الحالة المحددة.':'لا توجد طلبات مسجلة في هذا القسم. يمكنك إنشاء طلب جديد في أي وقت.'}</p>:<table className="orders-reference-table">
 <thead><tr><th>رقم الطلب</th><th>الخدمة</th><th>السعر</th><th>الكمية</th><th>عداد البداية</th><th>العدد المتبقي</th><th>الحالة</th><th>التاريخ</th><th>الرابط</th></tr></thead>
 <tbody>{visibleMyOrders.map(item=>{const st=getCustomerOrderStatus(item);const label=st==='pending'?'قيد الانتظار':st==='processing'?'قيد التنفيذ':st==='completed'?'مكتمل':st==='partial'?'مكتمل جزئي':st==='cancelled'?'ملغي':st==='rejected'?'مرفوض':'قيد الانتظار';return <tr key={item.id}>
@@ -530,9 +546,10 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <td><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></td>
 <td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('ar-EG')}</time></td>
 <td>{item.account_identifier&&(String(item.account_identifier).startsWith('https://')||String(item.account_identifier).startsWith('http://'))?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:item.account_identifier||'—'}</td>
+<td>{['completed','partial'].includes(st)&&<button type="button" className="status-action" onClick={()=>repeatCustomerOrder(item)}>تكرار الطلب</button>}</td>
 </tr>})}</tbody></table>}
 </div>
-<p className="smm-orders-footnote">بيانات عداد البداية والعدد المتبقي ورقم المورد تظهر عند توفر تحديثات المورد للطلب.</p>
+<p className="smm-orders-footnote">الطلبات قيد الانتظار: يجري انتظار بدء التنفيذ من المورد. الوقت يختلف حسب الخدمة والضغط، وسيظهر تحديث الحالة هنا تلقائيًا عند وصوله.</p>
 </section>}{activeView==='store' && <><section className="services wrap" id="services">
 <div className="catalog-tools compact-catalog-search"><label className="catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={catalogQuery} onChange={e=>{setCatalogQuery(e.target.value);setProviderCatalogLimit(30);}} placeholder="ابحث عن خدمة أو باقة..." aria-label="ابحث عن خدمة أو باقة"/></label></div>
 <section className="provider-catalog provider-catalog-unified smm-order-page">
