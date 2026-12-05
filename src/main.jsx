@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 const AdminPanel = lazy(() => import('./AdminPanel.jsx'));
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Wallet, ClipboardList, Headset, Layers, ShoppingCart, UserRound, Bell, Ticket, Gem, BookOpen, WandSparkles, Handshake, Lightbulb, Moon, Globe, CircleDollarSign, LogOut, PlusCircle, KeyRound, Instagram, Youtube, Facebook, Send, Music2, Ghost, Linkedin, MessageCircle, Coins, Grid3X3, AtSign, Radio, Cloud, Twitch, Pin, Video, Smartphone } from 'lucide-react';
+import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Wallet, ClipboardList, Headset, Layers, ShoppingCart, UserRound, Bell, Ticket, Gem, BookOpen, WandSparkles, Handshake, Lightbulb, Moon, Globe, CircleDollarSign, LogOut, PlusCircle, KeyRound } from 'lucide-react';
 import './style.css';
 import './futuristic.css';
 const AuthModal = lazy(() => import('./components/AuthModal'));
@@ -13,27 +13,27 @@ let isSupabaseConfigured = false;
 let supabase = null;
 const providerPlatforms = [
  {value:'pubg-recharge',label:'شحن ببجي',Icon:Gamepad2},
- {value:'coins-recharge',label:'شحن عملات',Icon:Coins},
- {value:'tiktok',label:'TikTok',Icon:Music2},
- {value:'instagram',label:'Instagram',Icon:Instagram},
- {value:'youtube',label:'YouTube',Icon:Youtube},
- {value:'facebook',label:'Facebook',Icon:Facebook},
- {value:'telegram',label:'Telegram',Icon:Send},
- {value:'x',label:'X / Twitter',Icon:AtSign},
- {value:'snapchat',label:'Snapchat',Icon:Ghost},
- {value:'linkedin',label:'LinkedIn',Icon:Linkedin},
- {value:'whatsapp',label:'WhatsApp',Icon:MessageCircle},
+ {value:'coins-recharge',label:'شحن عملات',Icon:CircleDollarSign},
+ {value:'tiktok',label:'TikTok',Icon:Music},
+ {value:'instagram',label:'Instagram',Icon:Camera},
+ {value:'youtube',label:'YouTube',Icon:Play},
+ {value:'facebook',label:'Facebook',Icon:Users},
+ {value:'telegram',label:'Telegram',Icon:ArrowUpRight},
+ {value:'x',label:'X / Twitter',Icon:Globe},
+ {value:'snapchat',label:'Snapchat',Icon:UserRound},
+ {value:'linkedin',label:'LinkedIn',Icon:BriefcaseBusiness},
+ {value:'whatsapp',label:'WhatsApp',Icon:Headset},
  {value:'discord',label:'Discord',Icon:Gamepad2},
- {value:'reddit',label:'Reddit',Icon:Radio},
- {value:'spotify',label:'Spotify',Icon:Music2},
- {value:'pinterest',label:'Pinterest',Icon:Pin},
- {value:'twitch',label:'Twitch',Icon:Twitch},
- {value:'soundcloud',label:'SoundCloud',Icon:Cloud},
+ {value:'reddit',label:'Reddit',Icon:Activity},
+ {value:'spotify',label:'Spotify',Icon:Music},
+ {value:'pinterest',label:'Pinterest',Icon:MapPin},
+ {value:'twitch',label:'Twitch',Icon:Gamepad2},
+ {value:'soundcloud',label:'SoundCloud',Icon:Globe},
  {value:'tumblr',label:'Tumblr',Icon:Smartphone},
  {value:'vk',label:'VK',Icon:Users},
- {value:'vimeo',label:'Vimeo',Icon:Video},
- {value:'line',label:'LINE',Icon:MessageCircle},
- {value:'social',label:'منصات أخرى',Icon:Grid3X3}
+ {value:'vimeo',label:'Vimeo',Icon:PlayCircle},
+ {value:'line',label:'LINE',Icon:Headset},
+ {value:'social',label:'منصات أخرى',Icon:Layers}
 ];
 function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
 const providerServiceGroups=[
@@ -591,7 +591,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <div className="provider-catalog-head"><div><div className="eyebrow">HAMO STORE · SOCIAL SERVICES</div><h3>كل خدمات السوشيال ميديا</h3><p>اختار منصتك، استعرض الخدمات المتاحة وأسعارها، واطلب مباشرة من نفس الصفحة.</p></div></div>
 <div className="smm-inline-order">
 
-<div className="smm-platform-grid" aria-label="اختيار المنصة"><button type="button" className={"smm-platform-tile"+(providerModalCategory==='all'&&!selectedRechargeCategory?' active':'')} aria-label="الكل" title="الكل" onClick={()=>{setSelectedRechargeCategory('');setCatalogCategory('all');setProviderModalCategory('all');setProviderSubcategory('all');setProviderModalSearch('');setProviderDebouncedSearch('');setProviderVisibleCount(100);setProviderDetail(null);setProviderDetailQuantity('');setProviderDetailLink('');setSmmDropdownOpen('');}}><span className="smm-platform-icon"><Grid3X3 size={25} strokeWidth={2.2}/></span><small>الكل</small></button>{providerPlatforms.filter(item=>item.value==='pubg-recharge'?servicesData.some(x=>!x.provider&&x.active&&x.category==='pubg'):item.value==='coins-recharge'?servicesData.some(x=>!x.provider&&x.active&&x.category==='tiktok'&&/coin|عملة|عملات/i.test((x.name||'')+' '+(x.package_name||''))):servicesData.some(x=>x.provider==='smmfedex'&&getProviderPlatform(x)===item.value)).map(item=><button type="button" key={item.value} className={'smm-platform-tile'+((item.value==='pubg-recharge'&&selectedRechargeCategory==='pubg'||item.value==='coins-recharge'&&selectedRechargeCategory==='tiktok'||!['pubg-recharge','coins-recharge'].includes(item.value)&&!selectedRechargeCategory&&providerModalCategory===item.value)?' active':'')} aria-label={item.label} title={item.label} onClick={()=>{if(item.value==='pubg-recharge'||item.value==='coins-recharge'){const category=item.value==='pubg-recharge'?'pubg':'tiktok';setSelectedRechargeCategory(category);setCatalogCategory(category);setCatalogQuery('');setProviderDetail(null);setSmmDropdownOpen('');return;}setSelectedRechargeCategory('');setProviderModalCategory(item.value);setProviderSubcategory('all');setProviderVisibleCount(100);setProviderDetail(null);setProviderDetailQuantity('');setProviderDetailLink('');setSmmDropdownOpen('');}}><span className="smm-platform-icon"><item.Icon size={25} strokeWidth={2.2}/></span><small>{item.label}</small></button>)}</div>
+<div className="smm-platform-grid" aria-label="اختيار المنصة"><button type="button" className={"smm-platform-tile"+(providerModalCategory==='all'&&!selectedRechargeCategory?' active':'')} aria-label="الكل" title="الكل" onClick={()=>{setSelectedRechargeCategory('');setCatalogCategory('all');setProviderModalCategory('all');setProviderSubcategory('all');setProviderModalSearch('');setProviderDebouncedSearch('');setProviderVisibleCount(100);setProviderDetail(null);setProviderDetailQuantity('');setProviderDetailLink('');setSmmDropdownOpen('');}}><span className="smm-platform-icon"><Layers size={25} strokeWidth={2.2}/></span><small>الكل</small></button>{providerPlatforms.filter(item=>item.value==='pubg-recharge'?servicesData.some(x=>!x.provider&&x.active&&x.category==='pubg'):item.value==='coins-recharge'?servicesData.some(x=>!x.provider&&x.active&&x.category==='tiktok'&&/coin|عملة|عملات/i.test((x.name||'')+' '+(x.package_name||''))):servicesData.some(x=>x.provider==='smmfedex'&&getProviderPlatform(x)===item.value)).map(item=><button type="button" key={item.value} className={'smm-platform-tile'+((item.value==='pubg-recharge'&&selectedRechargeCategory==='pubg'||item.value==='coins-recharge'&&selectedRechargeCategory==='tiktok'||!['pubg-recharge','coins-recharge'].includes(item.value)&&!selectedRechargeCategory&&providerModalCategory===item.value)?' active':'')} aria-label={item.label} title={item.label} onClick={()=>{if(item.value==='pubg-recharge'||item.value==='coins-recharge'){const category=item.value==='pubg-recharge'?'pubg':'tiktok';setSelectedRechargeCategory(category);setCatalogCategory(category);setCatalogQuery('');setProviderDetail(null);setSmmDropdownOpen('');return;}setSelectedRechargeCategory('');setProviderModalCategory(item.value);setProviderSubcategory('all');setProviderVisibleCount(100);setProviderDetail(null);setProviderDetailQuantity('');setProviderDetailLink('');setSmmDropdownOpen('');}}><span className="smm-platform-icon"><item.Icon size={25} strokeWidth={2.2}/></span><small>{item.label}</small></button>)}</div>
 {selectedRechargeCategory&&<section className="smm-recharge-packages" aria-live="polite">
 <div className="home-section-heading"><h3>{selectedRechargeCategory==='pubg'?'باقات شحن PUBG Mobile UC':'باقات شحن عملات TikTok'}</h3><button type="button" onClick={()=>setSelectedRechargeCategory('')}>إغلاق</button></div>
 <div className="package-grid">{servicesData.filter(item=>!item.provider&&item.active&&item.category===selectedRechargeCategory&&(selectedRechargeCategory!=='tiktok'||/coin|عملة|عملات/i.test((item.name||'')+' '+(item.package_name||'')))).sort((a,b)=>Number(a.price)-Number(b.price)).map(item=><article className="package-card" key={item.id}><div className="package-card-top"><span>{item.package_name}</span><small><i/> متاح</small></div><p className="package-card-description">{item.name}</p><strong>{Number(item.price).toLocaleString('en-US')} <i>جنيه</i></strong><button type="button" className="package-order" onClick={()=>openOrder(item.name,item.package_name,Number(item.price).toLocaleString('en-US')+' جنيه',item.field_label,item)}>اطلب الآن <ArrowLeft size={15}/></button></article>)}</div>
