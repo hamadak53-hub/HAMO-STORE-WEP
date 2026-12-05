@@ -135,7 +135,14 @@ const server = http.createServer(async (req, res) => {
         return send(res, 502, { error: 'المورد رفض الطلب وتم إرجاع المبلغ إلى محفظتك.', refunded: true });
       }
       const updateResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/complete_smmfedex_order`, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_provider_order_id: providerOrderId, p_provider_charge: data?.charge == null ? null : Number(data.charge), p_provider_status: 'Pending' }) });
-      if (!updateResponse.ok) return send(res, 202, { ok: true, submitted: true, unconfirmed: true, order_id: providerOrderId, message: 'تم إرسال الطلب للمورد، لكن تعذر تحديث سجل المتجر تلقائيًا.' });
+      if (!updateResponse.ok) {
+        await fetch(`${SUPABASE_URL}/rest/v1/rpc/mark_smmfedex_order_unknown`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_order_id: orderId, p_error: `تم الإرسال للمورد برقم ${providerOrderId} لكن تعذرت مزامنة الحالة.` })
+        }).catch(() => {});
+        return send(res, 202, { ok: true, submitted: true, unconfirmed: true, order_id: providerOrderId, message: 'تم إرسال الطلب للمورد، والطلب قيد المراجعة حتى تكتمل المزامنة.' });
+      }
       return send(res, 200, { ok: true, order_id: providerOrderId, status: 'Pending' });
     } catch { return send(res, 502, { error: 'حدث خطأ أثناء تنفيذ طلب المورد.' }); }
   }
@@ -149,7 +156,7 @@ const server = http.createServer(async (req, res) => {
       ok: true,
       service: 'HAMO STORE API',
       providerConfigured: Boolean(API_KEY),
-      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
+      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY),\n      socialApiConfigured: Boolean(SOCIAL_API_KEY)
     });
   }
 
