@@ -85,6 +85,8 @@ async function readJsonBody(req) {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
+  let pathname = new URL(req.url || '/', 'http://localhost').pathname;
+  while (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
   if (origin && !ALLOWED_ORIGINS.has(origin)) return send(res, 403, { error: 'Origin not allowed' });
   res.setHeader('Access-Control-Allow-Origin', origin || [...ALLOWED_ORIGINS][0]);
   res.setHeader('Vary', 'Origin');
@@ -186,8 +188,6 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
 
-  let pathname = new URL(req.url || '/', 'http://localhost').pathname;
-  while (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
   if (pathname === '/' || pathname === '/health') {
     return send(res, 200, {
       ok: true,
@@ -214,8 +214,13 @@ const server = http.createServer(async (req, res) => {
       try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 1000) }; }
       if (!upstream.ok) return send(res, upstream.status, { error: 'فشل جلب كتالوج السوشيال من المورد.', details: data });
       if (!Array.isArray(data)) return send(res, 502, { error: 'استجابة المورد ليست قائمة خدمات متوقعة.', details: data });
-      const platforms = /tiktok|instagram|facebook|youtube|telegram|twitter|\bx\b|snapchat|linkedin|whatsapp|discord|reddit|spotify|pinterest|twitch|soundcloud|tumblr|vkontakte|\bvk\b|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب/;
-      const social = data.filter(item => platforms.test([item.category, item.name, item.description].filter(Boolean).join(' ').toLowerCase()));
+      const platforms = /tiktok|instagram|facebook|youtube|telegram|twitter|\\bx\\b|snapchat|linkedin|whatsapp|discord|reddit|spotify|pinterest|twitch|soundcloud|tumblr|vkontakte|\\bvk\\b|threads|تيك.?توك|انستجرام|انستغرام|فيسبوك|يوتيوب|تيليجرام|تلجرام|تويتر|سناب|فيس بوك/i;
+      const excluded = /pubg|ببجي|free\\s?fire|فري\\s?فاير|cod\\s?mobile|call\\s?of\\s?duty|gaming|game\\s?top.?up|شحن\\s?(العاب|يوسي|جواهر)|اشتراك|subscription|membership|netflix|canva\\s?pro|spotify\\s?premium|youtube\\s?premium|chatgpt\\s?plus|telegram\\s?stars|e.?sim/i;
+      const social = data.map(item => ({ ...item, rate: item.rate ?? item.price ?? item.cost ?? item.amount }))
+        .filter(item => {
+          const searchable = [item.category, item.platform, item.name, item.description, item.type, item.service_type].filter(Boolean).join(' ').toLowerCase();
+          return platforms.test(searchable) && !excluded.test(searchable) && Number.isFinite(Number(item.rate)) && Number(item.rate) > 0;
+        });
       return send(res, 200, { services: social, total: data.length, socialCount: social.length, source: 'SMMFedex API v2' });
     } catch {
       return send(res, 502, { error: 'تعذر الاتصال بكتالوج السوشيال.' });
