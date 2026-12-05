@@ -2443,3 +2443,11 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .wallet-deposit-form .wallet-conversion-inline b{color:#f2cc77!important}
 @media(max-width:760px){.wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}.wallet-deposit-form .wallet-method-grid .wallet-method-card{min-height:112px!important;padding:11px 5px!important}.wallet-deposit-form .wallet-method-card .wallet-method-icon{width:46px!important;height:46px!important;border-radius:14px!important}.wallet-deposit-form .wallet-method-card b{font-size:11px!important}.wallet-payment-heading{padding:19px 16px}.wallet-deposit-form .wallet-payment-details{padding:15px!important}}
 @media(max-width:390px){.wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wallet-deposit-form .wallet-method-grid .wallet-method-card{min-height:108px!important}}
+
+
+/* Wallet checkout: use the full available width and keep deposit history below */
+.wallet-layout{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;}
+.wallet-layout>.service-admin-list{width:100%;min-width:0;}
+.wallet-layout>.wallet-deposit-form{width:100%;min-width:0;}
+.wallet-deposit-form .wallet-method-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;}
+@media(max-width:760px){.wallet-layout{grid-template-columns:minmax(0,1fr)!important;}}
