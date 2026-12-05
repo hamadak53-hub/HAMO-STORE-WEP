@@ -87,9 +87,11 @@ const server = http.createServer(async (req, res) => {
   if (origin && !ALLOWED_ORIGINS.has(origin)) return send(res, 403, { error: 'Origin not allowed' });
   res.setHeader('Access-Control-Allow-Origin', origin || [...ALLOWED_ORIGINS][0]);
   res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+  let pathname = new URL(req.url || '/', 'http://localhost').pathname;
+  while (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
 
   if (pathname === '/smmfedex/order') {
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -149,8 +151,6 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
 
-  let pathname = new URL(req.url || '/', 'http://localhost').pathname;
-  while (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
   if (pathname === '/' || pathname === '/health') {
     return send(res, 200, {
       ok: true,
