@@ -2871,3 +2871,63 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .wallet-deposit-form .wallet-method-card b{font-size:11px!important}
  .wallet-deposit-form .wallet-method-card small{font-size:9px!important}
 }
+
+
+/* Final mobile checkout polish from device screenshot */
+.wallet-deposit-form .wallet-method-grid .wallet-method-card{
+  grid-template-columns:minmax(0,1fr) 46px!important;
+  direction:rtl!important;
+  text-align:right!important;
+}
+.wallet-deposit-form .wallet-method-card .wallet-method-icon,
+.wallet-deposit-form .wallet-method-card .wallet-card-brands{
+  grid-column:2!important;
+}
+.wallet-deposit-form .wallet-method-card b,
+.wallet-deposit-form .wallet-method-card small,
+.wallet-deposit-form .wallet-method-card em{
+  grid-column:1!important;
+  justify-self:stretch!important;
+  width:100%!important;
+  text-align:right!important;
+  white-space:normal!important;
+  word-break:keep-all!important;
+  overflow-wrap:break-word!important;
+  writing-mode:horizontal-tb!important;
+}
+.wallet-deposit-form .wallet-method-card.wallet-method-coming{
+  grid-template-columns:minmax(0,1fr) 58px!important;
+  min-height:92px!important;
+}
+.wallet-deposit-form .wallet-method-card.wallet-method-coming b{
+  grid-row:1!important;font-size:11px!important;line-height:1.25!important;
+}
+.wallet-deposit-form .wallet-method-card.wallet-method-coming small{
+  grid-row:2!important;font-size:9px!important;line-height:1.2!important;
+}
+.wallet-deposit-form .wallet-method-card.wallet-method-coming em{
+  grid-row:3!important;font-size:8px!important;line-height:1.2!important;
+  color:#e8bd69!important;
+}
+.wallet-deposit-form .wallet-method-card .instapay-logo img{
+  transform:scale(1.55)!important;
+}
+.wallet-deposit-form .wallet-method-card .wallet-bank-icon{
+  background:linear-gradient(145deg,#30253e,#171321)!important;
+  border-color:#b99a64!important;
+}
+.wallet-deposit-form .wallet-method-card .wallet-bank-icon svg{
+  width:30px!important;height:30px!important;
+}
+.wallet-deposit-form .wallet-method-card .wallet-bank-icon svg path{
+  fill:#e7c77e!important;
+}
+@media(max-width:600px){
+ .wallet-deposit-form .wallet-method-grid .wallet-method-card{
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  min-height:88px!important;
+ }
+ .wallet-deposit-form .wallet-method-card.wallet-method-coming{
+  grid-template-columns:minmax(0,1fr) 54px!important;
+ }
+}
