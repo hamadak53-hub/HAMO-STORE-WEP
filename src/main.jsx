@@ -106,9 +106,9 @@ function getProviderServiceGroup(item){
 }
 function getProviderPlatform(item){
  const raw=String(item?.category||'').toLowerCase();
- const t=((item?.name||'')+' '+(item?.package_name||'')+' '+(item?.description||'')).toLowerCase();
+ const t=((item?.name||'')+' '+(item?.package_name||'')+' '+(item?.description||'')+' '+(item?.provider_category||'')+' '+(item?.provider_description||'')).toLowerCase().replace(/[أإآ]/g,'ا');
  if(raw==='tiktok'||/tiktok|تيك.?توك/.test(t))return 'tiktok';
- if(raw==='instagram'||/instagram|انستجرام|انستغرام/.test(t))return 'instagram';
+ if(raw==='instagram'||/instagram|insta|انستجرام|انستغرام/.test(t))return 'instagram';
  if(raw==='youtube'||/youtube|يوتيوب/.test(t))return 'youtube';
  if(raw==='facebook'||/facebook|فيسبوك/.test(t))return 'facebook';
  if(raw==='telegram'||/telegram|تيليجرام|تلجرام/.test(t))return 'telegram';
