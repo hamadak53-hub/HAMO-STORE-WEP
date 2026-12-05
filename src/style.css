@@ -2742,3 +2742,40 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .wallet-deposit-form .wallet-method-card .wallet-card-brands{width:52px!important;height:52px!important;min-height:52px!important;border-radius:15px!important}
   .wallet-deposit-form .wallet-method-card .wallet-card-brands{width:72px!important}
 }
+
+
+/* Brand-aware service icons */
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon{
+  width:52px;height:52px;border-radius:16px;
+  background:#f7f7f7;border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon img{
+  width:29px;height:29px;filter:none!important;
+}
+.provider-catalog-unified .smm-platform-tile .brand-tiktok,
+.provider-catalog-unified .smm-platform-tile .brand-x{background:#101010;color:#fff}
+.provider-catalog-unified .smm-platform-tile .brand-instagram{background:linear-gradient(145deg,#833ab4,#fd1d1d,#fcb045)}
+.provider-catalog-unified .smm-platform-tile .brand-youtube{background:#ff0033}
+.provider-catalog-unified .smm-platform-tile .brand-facebook{background:#0866ff}
+.provider-catalog-unified .smm-platform-tile .brand-telegram{background:#26a5e4}
+.provider-catalog-unified .smm-platform-tile .brand-snapchat{background:#fffc00}
+.provider-catalog-unified .smm-platform-tile .brand-linkedin{background:#0a66c2}
+.provider-catalog-unified .smm-platform-tile .brand-whatsapp{background:#25d366}
+.provider-catalog-unified .smm-platform-tile .brand-discord{background:#5865f2}
+.provider-catalog-unified .smm-platform-tile .brand-reddit{background:#ff4500}
+.provider-catalog-unified .smm-platform-tile .brand-spotify{background:#1db954}
+.provider-catalog-unified .smm-platform-tile .brand-pinterest{background:#e60023}
+.provider-catalog-unified .smm-platform-tile .brand-twitch{background:#9146ff}
+.provider-catalog-unified .smm-platform-tile .brand-soundcloud{background:#ff5500}
+.provider-catalog-unified .smm-platform-tile .brand-tumblr{background:#35465c}
+.provider-catalog-unified .smm-platform-tile .brand-vk{background:#0077ff}
+.provider-catalog-unified .smm-platform-tile .brand-vimeo{background:#1ab7ea}
+.provider-catalog-unified .smm-platform-tile .brand-line{background:#00c300}
+.provider-catalog-unified .smm-platform-tile .brand-all{background:linear-gradient(145deg,#f1d18d,#c59649);color:#17120a}
+.provider-catalog-unified .smm-platform-tile .brand-pubg{background:linear-gradient(145deg,#f5c518,#c78c13);color:#17120a}
+.provider-catalog-unified .smm-platform-tile .brand-tiktok img,
+.provider-catalog-unified .smm-platform-tile .brand-x img{filter:brightness(0) invert(1)!important}
+@media(max-width:700px){
+ .provider-catalog-unified .smm-platform-tile .smm-platform-icon{width:46px;height:46px;border-radius:14px}
+}
