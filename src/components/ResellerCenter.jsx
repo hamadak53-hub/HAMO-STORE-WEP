@@ -10,7 +10,7 @@ export default function ResellerCenter({user,isAdmin,onBack}){
  const loadServices=useCallback(async()=>{
   if(!isAdmin)return;
   const from=servicePage*SERVICE_PAGE_SIZE;
-  let query=supabase.from('store_services').select('id,name,package_name,provider_min,provider_max,provider_type,provider',{count:'exact'}).eq('active',true).eq('provider','drd3m').eq('provider_type','Default').order('name').range(from,from+SERVICE_PAGE_SIZE-1);
+  let query=supabase.from('store_services').select('id,name,package_name,provider_min,provider_max,provider_type,provider',{count:'exact'}).eq('active',true).eq('provider','smmfedex').order('name').range(from,from+SERVICE_PAGE_SIZE-1);
   const term=serviceSearch.trim().replace(/[^\p{L}\p{N}\s-]/gu,' ').slice(0,80);
   if(term)query=query.or('name.ilike.%'+term+'%,package_name.ilike.%'+term+'%');
   const {data,error,count}=await query;
@@ -63,6 +63,6 @@ export default function ResellerCenter({user,isAdmin,onBack}){
     <div className="service-admin-list"><h3>توثيق API</h3><p dir="ltr" className="reseller-api-url">{API_URL}</p><button className="status-action" onClick={()=>navigator.clipboard.writeText(API_URL)}><Copy size={14}/> نسخ رابط API</button><a href="https://github.com/hamadak53-hub/HAMO-STORE-WEP/blob/feature/multi-provider/docs/RESELLER_API.md" target="_blank" rel="noreferrer">فتح دليل الربط والأوامر</a><p className="reseller-note">لا تضع مفتاح API في كود واجهة الموقع. استخدمه من الخادم الخلفي فقط.</p></div>
    </>}
   </>:<form className="service-editor reseller-apply-form" onSubmit={apply}><h3>طلب الانضمام كموزع</h3><p>أرسل بيانات نشاطك لمراجعة الإدارة.</p><label>اسم النشاط<input required minLength="2" maxLength="120" value={form.display_name} onChange={e=>setForm({...form,display_name:e.target.value})}/></label><label>رابط الموقع (اختياري)<input type="url" dir="ltr" value={form.website_url} onChange={e=>setForm({...form,website_url:e.target.value})} placeholder="https://example.com"/></label><label>رقم التواصل<input value={form.contact_phone} onChange={e=>setForm({...form,contact_phone:e.target.value})}/></label><button className="order-submit" disabled={busy}>إرسال طلب الاعتماد</button></form>}
-  <div className="service-admin-list"><h3>نطاق API الحالي</h3><ol className="reseller-api-steps"><li>عرض الخدمات التي اعتمدت الإدارة أسعارها لهذا الموزع.</li><li>عرض الرصيد وحركات الحساب.</li><li>إنشاء طلب آلي لخدمات DrD3M من نوع Default فقط.</li><li>تتبع الطلب باستخدام رقم الطلب.</li></ol><p className="reseller-note">الخدمات الأخرى وأنواع التنفيذ المخصصة تظل غير متاحة عبر API حتى إضافة واختبار موصلاتها.</p></div>
+  <div className="service-admin-list"><h3>نطاق API الحالي</h3><ol className="reseller-api-steps"><li>عرض الخدمات التي اعتمدت الإدارة أسعارها لهذا الموزع.</li><li>عرض الرصيد وحركات الحساب.</li><li>إنشاء طلب آلي لخدمات SMMFedex من نوع Default فقط.</li><li>تتبع الطلب باستخدام رقم الطلب.</li></ol><p className="reseller-note">الخدمات الأخرى وأنواع التنفيذ المخصصة تظل غير متاحة عبر API حتى إضافة واختبار موصلاتها.</p></div>
  </section>;
 }
