@@ -3849,3 +3849,31 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .theme-light .nav-tool{color:#72531e;border-color:#c8a967;background:#fffaf0}
 @media(max-width:760px){.nav-display-controls{gap:5px;margin-inline-end:0}.nav-tool{min-height:34px;padding:0 8px;font-size:10px}.nav-tool svg{width:14px;height:14px}.nav-actions{gap:6px}.nav .brand{flex-shrink:0}}
 @media(max-width:390px){.nav-tool span{display:none}.nav-tool{width:35px;padding:0}}
+
+/* Language picker: show both supported languages on click */
+.language-control-wrap{position:relative;display:inline-flex}
+.language-menu{position:absolute;top:calc(100% + 9px);inset-inline-end:0;z-index:120;min-width:156px;padding:6px;border:1px solid rgba(215,183,119,.4);border-radius:13px;background:#15130f;box-shadow:0 16px 42px #0008;display:grid;gap:4px}
+.language-menu button{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#eee;text-align:start;font:700 12px inherit;cursor:pointer}
+.language-menu button b{color:#d7b35d;font:800 10px Arial;letter-spacing:.6px}
+.language-menu button:hover,.language-menu button.active{background:rgba(215,183,119,.14);border-color:rgba(215,183,119,.3)}
+.theme-light .language-menu{background:#fff;border-color:#d9c28e;box-shadow:0 16px 42px #18202b22}
+.theme-light .language-menu button{color:#252936}
+
+/* Light appearance applies across the storefront, not only selected account cards */
+.app.theme-light{background:#f3f5f8!important;color:#252936!important;color-scheme:light}
+body:has(.app.theme-light){background:#f3f5f8!important}
+.app.theme-light main{background:transparent!important;color:#252936!important}
+.app.theme-light main :is(section,article,aside,nav,header,footer,form,[class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="banner"],[class*="item"],[class*="row"]){
+  border-color:#e0e4eb;
+}
+.app.theme-light main :is(.guest-home-hero,.guest-hero-visual,.guest-visual-card,.guest-platform-strip,.guest-feature-row article,.guest-popular-grid article,.guest-login-inline,.guest-login-intro,.home-redesign,.hero,.hero-art,.hero-card,.service,.why,.support,.stats,.client-dashboard,.customer-orders-page,.wallet-layout,.wallet-overview-card,.wallet-balance,.account-dashboard,.orders-smm-page,.support-center,.support-thread,.provider-catalog-unified,.smm-service-card,.smm-platform-tile,.smm-inline-order,.smm-browser-heading,.smm-form-description,.service-editor,.service-admin-list,.service-admin-row,.admin-panel,.admin-card,.admin-section){
+  background:#fff!important;color:#252936!important;border-color:#e1e5ec!important;box-shadow:0 8px 26px #18202b0b!important;
+}
+.app.theme-light main :is(h1,h2,h3,h4,h5,strong,b,label,p,small,span,a,button,li,td,th){color:inherit}
+.app.theme-light main :is(p,small,.muted,.description,.subtitle){color:#687181!important}
+.app.theme-light main :is(button,.login,.secondary,input,select,textarea){color:#252936}
+.app.theme-light main :is(input,select,textarea){background:#fff!important;border-color:#d8dde6!important}
+.app.theme-light main :is(.guest-primary,.primary,.smm-submit-button,.order-submit){color:#211a0d!important}
+.app.theme-light main :is(.guest-visual-glow,.glow){opacity:.12}
+.app.theme-light main :is(.guest-visual-card,.hero-card){background:linear-gradient(145deg,#fff8e9,#fff)!important}
+.app.theme-light main :is(.guest-eyebrow,.eyebrow,.guest-popular-head em,.hero h1 em,h2 em){color:#986c1e!important}
