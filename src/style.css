@@ -4100,3 +4100,30 @@ body:has(.app.theme-light){background:#f3f5f8!important}
  .hamo-more-sheet .more-section{margin:9px 0 12px!important;padding:12px!important}
  .hamo-more-sheet .more-section-title{margin-bottom:10px!important}
 }
+
+
+/* HAMO sidebar navigation inspired by classic provider panels */
+@media(max-width:600px){
+ .mobile-menu.hamo-more-sheet{position:fixed!important;inset:0 0 0 auto!important;width:min(88vw,390px)!important;max-width:390px!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;display:flex!important;flex-direction:column!important}
+ .hamo-more-sheet .more-sheet-handle{display:none!important}
+ .hamo-more-sheet .more-sheet-head{flex:0 0 auto!important;padding:22px 20px 15px!important}
+ .hamo-more-sheet .more-account-card,.hamo-more-sheet .more-guest-card{flex:0 0 auto!important;margin:12px 16px!important}
+ .hamo-more-sheet .more-sheet-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;padding:2px 15px 20px!important}
+ .hamo-more-sheet .more-section{margin:8px 0 18px!important;padding:4px 0 12px!important;border:0!important;border-radius:0!important;border-bottom:1px solid rgba(218,181,103,.13)!important;background:transparent!important}
+ .hamo-more-sheet .more-section-title{justify-content:flex-start!important;margin:0 3px 10px!important;color:#e8a04a!important;font-size:14px!important}
+ .hamo-more-sheet .more-section-title span{display:none!important}
+ .hamo-more-sheet .more-shortcut-grid{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}
+ .hamo-more-sheet .more-shortcut-grid button{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:14px!important;min-height:59px!important;padding:8px 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#bfc6d3!important;text-align:right!important}
+ .hamo-more-sheet .more-shortcut-grid button:active,.hamo-more-sheet .more-shortcut-grid button:focus-visible{background:rgba(218,181,103,.09)!important}
+ .hamo-more-sheet .more-shortcut-grid button>span{display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;border-radius:8px!important;background:transparent!important;color:#9da8bb!important}
+ .hamo-more-sheet .more-shortcut-grid button>span svg{width:21px!important;height:21px!important}
+ .hamo-more-sheet .more-shortcut-grid button b{flex:1!important;text-align:right!important;font-size:15px!important;font-weight:750!important}
+ .hamo-more-sheet .more-shortcut-grid button em{top:50%!important;left:12px!important;transform:translateY(-50%)!important}
+ .hamo-more-sheet .more-feature-list{gap:2px!important}
+ .hamo-more-sheet .more-feature-list>a,.hamo-more-sheet .more-feature-list>button{min-height:59px!important;padding:8px 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#bfc6d3!important}
+ .hamo-more-sheet .more-feature-list>a>svg:first-child,.hamo-more-sheet .more-feature-list>button>svg:first-child{width:21px!important;height:21px!important;color:#9da8bb!important}
+ .hamo-more-sheet .more-feature-list b{font-size:14px!important;color:#bfc6d3!important}
+ .hamo-more-sheet .more-feature-list small{font-size:10px!important}
+ .hamo-more-sheet .more-settings{margin-bottom:8px!important}
+ .hamo-more-sheet .more-sheet-footer{flex:0 0 auto!important;padding:10px 16px max(12px,env(safe-area-inset-bottom))!important;background:linear-gradient(180deg,rgba(12,14,21,.86),#0c0e15)!important}
+}
