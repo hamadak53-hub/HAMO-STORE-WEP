@@ -3531,3 +3531,51 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .home-wallet-card.currency-wallet-card>.home-wallet-icon{width:46px!important;height:46px!important}
   .home-wallet-card.currency-wallet-card>.currency-balance-trigger{padding:10px 5px!important}
 }
+
+
+/* HAMO STORE order page: use the available screen width instead of nesting narrow wrappers */
+.services.wrap:has(> .provider-catalog-unified.smm-order-page){
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+}
+.services.wrap:has(> .provider-catalog-unified.smm-order-page) > .provider-catalog-unified.smm-order-page{
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+@media(max-width:620px){
+  .services.wrap:has(> .provider-catalog-unified.smm-order-page){
+    padding-left:8px!important;
+    padding-right:8px!important;
+  }
+  .services.wrap:has(> .provider-catalog-unified.smm-order-page) > .provider-catalog-unified.smm-order-page{
+    width:100%!important;
+    margin-top:10px!important;
+    margin-bottom:24px!important;
+    padding:12px!important;
+    border-radius:16px!important;
+  }
+  .provider-catalog-unified .smm-inline-order{
+    width:100%!important;
+    max-width:none!important;
+    padding:0!important;
+    gap:12px!important;
+  }
+  .provider-catalog-unified .smm-form-field,
+  .provider-catalog-unified .smm-service-select,
+  .provider-catalog-unified .smm-category-select,
+  .provider-catalog-unified .smm-service-select-list{
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+  }
+  .provider-catalog-unified .smm-service-select-list{
+    padding:5px!important;
+  }
+}
