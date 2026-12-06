@@ -4044,3 +4044,21 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .smm-inline-order .smm-form-field input[aria-invalid="true"]{border-color:#e85b68!important;box-shadow:0 0 0 3px rgba(232,91,104,.12)!important}
 .theme-light .smm-inline-order .smm-order-validation{background:#fff0f1;color:#a52839}
 @media(max-width:480px){.smm-inline-order .package-order.smm-confirm-order{min-height:54px;font-size:15px}}
+
+
+/* Wallet credit notifications */
+.wallet-notifications{margin:0 0 22px;padding:18px;border:1px solid rgba(205,165,83,.28);border-radius:18px;background:rgba(205,165,83,.055)}
+.wallet-notifications-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.wallet-notifications-head h3{margin:0;color:var(--text,#f5f0e5);font-size:16px}
+.wallet-notifications-head>span{font-size:12px;color:var(--muted,#a99f8d)}
+.wallet-notifications .service-admin-row{margin-top:9px;padding:13px 14px;border-radius:12px}
+.wallet-notifications .service-admin-row b{display:block;color:var(--text,#f5f0e5);margin-bottom:5px}
+.wallet-notifications .service-admin-row small{display:block;line-height:1.7}
+.wallet-credit-toast{position:fixed;z-index:99999;top:18px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));display:flex;align-items:center;gap:14px;padding:15px 16px;border:1px solid #d9b65e;border-radius:16px;background:linear-gradient(120deg,#17140e,#292114);color:#fff8e7;box-shadow:0 16px 50px rgba(0,0,0,.32);animation:walletToastIn .24s ease-out}
+.wallet-credit-toast>div{flex:1;min-width:0}
+.wallet-credit-toast strong,.wallet-credit-toast span{display:block}
+.wallet-credit-toast strong{font-size:14px;color:#f3d58c;margin-bottom:4px}
+.wallet-credit-toast span{font-size:13px;line-height:1.6}
+.wallet-credit-toast button{border:1px solid rgba(232,201,121,.42);border-radius:9px;background:rgba(232,201,121,.12);color:#f3d58c;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}
+.wallet-credit-toast button:last-child{padding:3px 9px;font-size:20px;line-height:1;border:0;background:transparent}
+@keyframes walletToastIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
