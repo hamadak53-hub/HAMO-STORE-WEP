@@ -1865,3 +1865,67 @@ button.client-stat-card:active{transform:scale(.985)}
 .guest-popular-grid article>button{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid #d8b66b55;border-radius:10px;background:#d8b66b12;color:#e7cb8e;font-weight:800;font-size:11px;cursor:pointer}
 @media(max-width:760px){.guest-home{padding:18px 0 25px}.guest-home-hero{grid-template-columns:1fr;gap:6px;min-height:0;padding:28px 21px 22px;border-radius:20px}.guest-home-copy h1{font-size:clamp(37px,10vw,52px);letter-spacing:-.8px}.guest-home-copy>p{font-size:13px}.guest-hero-visual{min-height:300px;grid-row:1}.guest-orbit-a{width:330px;height:160px}.guest-orbit-b{width:280px;height:230px}.guest-visual-card{width:min(300px,82%);min-height:245px}.guest-visual-emblem{width:105px;height:105px;font-size:70px;margin:21px auto 13px}.guest-chip-one{right:0;top:22px}.guest-chip-two{left:0;bottom:18px}.guest-platform-strip{align-items:flex-start;flex-direction:column;padding:17px}.guest-platform-pills{gap:7px}.guest-platform-pills button{padding:8px 10px}.guest-feature-row{grid-template-columns:1fr;gap:8px}.guest-feature-row article{padding:13px}.guest-popular-head{align-items:flex-start;flex-direction:column;margin-top:28px}.guest-popular-grid{grid-template-columns:1fr}.guest-trust-line{gap:10px 15px;font-size:10px}}
 @media(min-width:761px) and (max-width:1050px){.guest-home-hero{padding:34px 27px;gap:12px}.guest-home-copy h1{font-size:48px}.guest-orbit-a{width:340px}.guest-popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Guest homepage refinement — compact mobile hero + layered 3D depth */
+.guest-home-hero{perspective:1200px}
+.guest-hero-visual{perspective:1100px;transform-style:preserve-3d}
+.guest-visual-card{transform:rotateX(9deg) rotateY(-13deg) rotateZ(-3deg);transform-style:preserve-3d;transition:transform .55s ease,box-shadow .55s ease;animation:guest-card-float 6s ease-in-out infinite}
+.guest-visual-card:before{content:"";position:absolute;inset:10px;border:1px solid #e6ca8550;border-radius:18px;transform:translateZ(-18px);box-shadow:0 0 0 10px #d8b66b08,0 22px 34px #0008;pointer-events:none}
+.guest-visual-card:after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(125deg,#ffffff16,transparent 34%,transparent 68%,#e9c97912);transform:translateZ(2px);pointer-events:none}
+.guest-visual-emblem{transform:translateZ(34px) rotateY(-8deg) rotateZ(7deg);box-shadow:0 20px 36px #0008,0 0 30px #d3a94a38,inset 0 2px #fff8}
+.guest-float-chip{transform:translateZ(70px);animation:guest-chip-float 5s ease-in-out infinite}
+.guest-chip-two{animation-delay:-2.2s}
+.guest-orbit-a{transform:translateZ(-30px) rotate(-24deg)}
+.guest-orbit-b{transform:translateZ(-50px) rotate(53deg)}
+.guest-platform-pills button,.guest-feature-row article,.guest-popular-grid article{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.guest-platform-pills button:hover,.guest-feature-row article:hover,.guest-popular-grid article:hover{transform:translateY(-4px);border-color:#d8b66b88;box-shadow:0 12px 28px #0005}
+@keyframes guest-card-float{0%,100%{transform:rotateX(9deg) rotateY(-13deg) rotateZ(-3deg) translateY(0)}50%{transform:rotateX(12deg) rotateY(-9deg) rotateZ(-2deg) translateY(-8px)}}
+@keyframes guest-chip-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:760px){
+  .guest-home{padding:10px 0 22px}
+  .guest-home-hero{padding:17px 15px 20px;gap:0;border-radius:18px}
+  .guest-home-hero:before{background-size:30px 30px}
+  .guest-hero-visual{grid-row:1;min-height:208px;height:208px;margin:-2px 0 10px;overflow:visible}
+  .guest-visual-glow{width:185px;height:185px;filter:blur(42px)}
+  .guest-orbit-a{width:265px;height:126px}
+  .guest-orbit-b{width:220px;height:180px}
+  .guest-visual-card{width:226px;min-height:174px;height:174px;padding:12px 14px;border-radius:17px;transform:rotateX(8deg) rotateY(-12deg) rotateZ(-3deg)}
+  .guest-visual-card:before{inset:7px;border-radius:12px}
+  .guest-visual-card:after{border-radius:17px}
+  .guest-visual-top,.guest-visual-bottom{font-size:8px}
+  .guest-mini-brand{gap:5px;font-size:8px}
+  .guest-mini-brand b{width:20px;height:20px;border-radius:6px;font-size:13px}
+  .guest-live{font-size:7px}
+  .guest-visual-emblem{width:76px;height:76px;margin:12px auto 8px;border-radius:21px;font-size:51px}
+  .guest-visual-emblem span{top:5px;right:5px;font-size:13px}
+  .guest-visual-card>strong{font-size:8px;letter-spacing:1.3px}
+  .guest-visual-card>small{font-size:7px;margin-top:4px;letter-spacing:1px}
+  .guest-visual-bottom{margin-top:10px;padding-top:7px}
+  .guest-float-chip{gap:6px;padding:8px 10px;border-radius:10px;font-size:9px}
+  .guest-float-chip svg{width:14px;height:14px}
+  .guest-chip-one{top:14px;right:1px}
+  .guest-chip-two{bottom:10px;left:0}
+  .guest-home-copy h1{font-size:clamp(34px,8.6vw,43px);line-height:1.38;margin:15px 0 9px;letter-spacing:-.6px}
+  .guest-eyebrow{padding:7px 11px;font-size:10px}
+  .guest-home-copy>p{font-size:12px;line-height:1.9;margin:0}
+  .guest-home-actions{gap:8px;margin-top:15px}
+  .guest-home-actions button{min-height:43px;padding:0 13px;font-size:11px}
+  .guest-trust-line{margin-top:14px;gap:8px 12px;font-size:9px}
+  .guest-platform-strip{margin-top:13px;padding:14px;border-radius:15px}
+  .guest-platform-strip strong{font-size:14px}
+  .guest-platform-pills{width:100%;gap:6px}
+  .guest-platform-pills button{padding:7px 9px;font-size:9px}
+  .guest-feature-row{margin-top:10px}
+  .guest-feature-row article{padding:10px 12px}
+  .guest-popular-head{margin:23px 0 12px}
+  .guest-popular-grid article{padding:14px}
+  .nav.wrap{width:calc(100% - 28px);gap:7px}
+  .nav .brand{gap:6px;font-size:13px;letter-spacing:0}
+  .nav .brand small{font-size:7px;letter-spacing:1px}
+  .nav .brand-mark{width:36px;height:36px;min-width:36px}
+  .nav .nav-actions{gap:7px}
+  .nav .nav-actions>.login{padding:9px 11px;font-size:10px;white-space:nowrap}
+  .nav .menu{width:42px;height:42px;min-width:42px}
+}
+@media(prefers-reduced-motion:reduce){.guest-visual-card,.guest-float-chip{animation:none!important;transition:none!important}}
