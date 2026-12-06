@@ -3764,3 +3764,36 @@ button.client-stat-card{font:inherit;cursor:pointer}
   .orders-smm-page .orders-reference-filters button,
   .orders-smm-page .orders-reference-table tbody tr{transition:none!important}
 }
+
+/* HAMO STORE — dedicated first-visit sign-in experience */
+.auth-entry-shell{min-height:100svh;padding:clamp(22px,5vh,54px) 18px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:auto;background:radial-gradient(ellipse at 50% 8%,#9b6a252b,transparent 40%),radial-gradient(ellipse at 10% 90%,#a45d1c16,transparent 34%),#080807;color:#f7f0e4;font-family:'Cairo',sans-serif}
+.auth-entry-intro{width:min(100%,520px);text-align:center;margin:0 auto 2px}
+.auth-entry-kicker{display:inline-block;color:#d8b66b;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:12px}
+.auth-entry-intro h1{font-size:clamp(27px,5vw,42px);line-height:1.45;margin:0 0 8px;color:#fff8eb;font-weight:900}
+.auth-entry-intro h1 em{font-style:normal;color:#f0bd62;text-shadow:0 0 24px #d9a64b40}
+.auth-entry-intro p{max-width:490px;margin:0 auto;color:#bcb3a4;font-size:13px;line-height:2}
+.auth-entry-backdrop{position:static;inset:auto;width:min(100%,520px);min-height:0;padding:0;background:transparent;backdrop-filter:none;display:block}
+.auth-entry-card{width:100%;max-height:none;overflow:visible;padding:25px 24px 22px;border:1px solid #e2b45d70;border-top:4px solid #f4a33e;border-radius:24px;background:linear-gradient(150deg,#171718 0%,#0e0e12 62%,#21150e 100%);box-shadow:0 25px 80px #000b,0 0 45px #d58a2b18,inset 0 1px #fff2;text-align:right}
+.auth-entry-card .auth-entry-card-heading{display:flex;align-items:center;gap:13px;padding:0 0 18px;margin-bottom:19px;border-bottom:1px solid #ffffff16}
+.auth-entry-card-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#f4b14c,#9a571b);color:#211309;font-size:25px;box-shadow:0 8px 25px #d58a2b3b}
+.auth-entry-card-heading h2{font-size:24px;margin:0;color:#fff5e4}
+.auth-entry-card-heading p{margin:2px 0 0;color:#c39a5b;font-size:12px}
+.auth-entry-card .auth-brand-mark{display:none}
+.auth-entry-card .auth-eyebrow,.auth-entry-card>h2,.auth-entry-card .auth-subtitle{text-align:center}
+.auth-entry-card .auth-eyebrow{justify-content:center;color:#e2ae62}
+.auth-entry-card>h2{font-size:22px;margin:7px 0}
+.auth-entry-card .auth-subtitle{font-size:11px;margin-bottom:18px}
+.auth-entry-card .google-auth{min-height:50px;background:#fff;color:#242424;border:0;font-size:13px}
+.auth-entry-card .google-auth b{color:#4285f4;font-size:20px}
+.auth-entry-card .auth-divider{margin:15px 0}
+.auth-entry-card .auth-methods{margin-bottom:15px}
+.auth-entry-card .auth-input{height:52px;border:1px solid #55546b;border-radius:14px;background:linear-gradient(110deg,#292a46,#1d2035);box-shadow:inset 0 2px 7px #0005}
+.auth-entry-card .auth-input input{font-size:14px}
+.auth-entry-card .auth-form{gap:13px}
+.auth-entry-card .auth-submit{height:54px;border-radius:14px;background:linear-gradient(105deg,#f49a36,#ffd34d);box-shadow:0 9px 25px #ef9e3b35;font-size:15px}
+.auth-entry-card .auth-forgot,.auth-entry-card .auth-switch button{color:#f2a14c}
+.auth-entry-card .auth-switch{margin:19px 0 0;text-align:center}
+.auth-entry-footer{color:#746b5d;font-size:10px;text-align:center;letter-spacing:.5px}
+.auth-entry-loading{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#080807;color:#d8b66b;font:13px 'Cairo',sans-serif}
+.auth-entry-loader{display:grid;place-items:center;width:58px;height:58px;border:1px solid #d8b66b;border-radius:17px;background:linear-gradient(145deg,#e8bd69,#80521e);color:#1c1409;font:bold 36px Arial;box-shadow:0 0 32px #d8b66b35}
+@media(max-width:560px){.auth-entry-shell{justify-content:flex-start;padding:clamp(24px,6vh,54px) 16px 20px;gap:19px}.auth-entry-intro h1{font-size:29px}.auth-entry-intro p{font-size:11px}.auth-entry-card{padding:19px 15px 18px;border-radius:19px}.auth-entry-card-heading h2{font-size:21px}.auth-entry-card .auth-input{height:50px}.auth-entry-footer{margin-top:auto}}

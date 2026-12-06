@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { X, Mail, Lock, UserRound, LoaderCircle, Phone, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
-export default function AuthModal({ onClose, onSignedIn }) {
+export default function AuthModal({ onClose, onSignedIn, fullPage = false }) {
   const [mode, setMode] = useState('login');
   const [method, setMethod] = useState('email');
   const [name, setName] = useState('');
@@ -116,9 +116,10 @@ export default function AuthModal({ onClose, onSignedIn }) {
     setMessage('');
   }
 
-  return <div className="auth-backdrop" role="presentation" onMouseDown={e => e.target === e.currentTarget && onClose()}>
-    <section className="auth-modal auth-modal-enhanced" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-      <button className="auth-close" onClick={onClose} aria-label="إغلاق"><X size={20}/></button>
+  return <div className={fullPage ? "auth-backdrop auth-entry-backdrop" : "auth-backdrop"} role="presentation" onMouseDown={e => !fullPage && e.target === e.currentTarget && onClose()}>
+    <section className={fullPage ? "auth-modal auth-modal-enhanced auth-entry-card" : "auth-modal auth-modal-enhanced"} role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      {!fullPage && <button className="auth-close" onClick={onClose} aria-label="إغلاق"><X size={20}/></button>}
+      {fullPage && <div className="auth-entry-card-heading"><span className="auth-entry-card-icon">✦</span><div><h2>تسجيل الدخول</h2><p>لوحة تحكم HAMO STORE</p></div></div>}
       <div className="auth-brand-mark">H</div>
       <div className="eyebrow auth-eyebrow">أهلاً بيك في HAMO STORE</div>
       <h2 id="auth-title">{mode === 'login' ? 'أهلاً بعودتك' : 'أنشئ حسابك بسهولة'}</h2>

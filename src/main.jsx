@@ -550,6 +550,8 @@ const visibleMyOrders=myOrders.filter(item=>{
   return matchesQuery&&matchesStatus;
 });
 
+if (!supabaseReady) return <div className="auth-entry-loading" dir="rtl"><div className="auth-entry-loader">H</div><p>جاري تجهيز HAMO STORE...</p></div>;
+if (!user) return <div className="auth-entry-shell" dir="rtl"><div className="auth-entry-intro"><span className="auth-entry-kicker">HAMO STORE · YOUR DIGITAL MARKET</span><h1>تحكم في <em>حضورك الرقمي</em></h1><p>منصة SMM ذكية لخدمات السوشيال ميديا وشحن الألعاب، مع تفاصيل واضحة ومعايير أمان وسرعة تنفيذ عالية.</p></div><Suspense fallback={<div className="auth-entry-loading">جاري تحميل تسجيل الدخول...</div>}><AuthModal fullPage onClose={()=>{}} onSignedIn={(nextUser)=>setUser(nextUser)}/></Suspense><div className="auth-entry-footer">HAMO STORE © 2026 · خدماتك الرقمية في مكان واحد</div></div>;
 return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={storeLanguage} dir={storeLanguage==='ar'?'rtl':'ltr'}>
 
 
