@@ -3106,3 +3106,31 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .provider-catalog-unified .smm-service-select-list{grid-template-columns:1fr;max-height:420px}
  .provider-catalog-unified .smm-service-option{min-height:72px;padding:10px}
 }
+
+
+/* Platform logos and readable service descriptions */
+.provider-catalog-unified .smm-service-option-icon{
+ display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;
+ border-radius:11px;background:rgba(255,255,255,.07);
+}
+.provider-catalog-unified .smm-service-option-icon img,
+.provider-catalog-unified .smm-selected-platform-logo img{
+ display:block;width:21px;height:21px;object-fit:contain;
+}
+.provider-catalog-unified .smm-selected-service-title{
+ display:flex;align-items:center;gap:11px;margin-bottom:12px;
+}
+.provider-catalog-unified .smm-selected-service-title>span:last-child{
+ display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.provider-catalog-unified .smm-selected-platform-logo{
+ display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+ border:1px solid rgba(218,181,103,.3);border-radius:13px;
+ background:rgba(255,255,255,.07);color:#e4c47f;
+}
+.provider-catalog-unified .smm-selected-service-title strong{line-height:1.55}
+.provider-catalog-unified .smm-form-description>p{
+ margin:9px 0 14px;padding:12px 14px;border-right:3px solid #d8b66c;
+ border-radius:10px;background:rgba(216,182,108,.075);
+ color:#eee4d1;line-height:1.9;font-size:.9rem;
+}
