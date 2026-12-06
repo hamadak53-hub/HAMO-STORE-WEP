@@ -3579,3 +3579,22 @@ button.client-stat-card{font:inherit;cursor:pointer}
     padding:5px!important;
   }
 }
+
+
+/* Order page open layout: remove the large outer panel, keep fields/cards intact */
+@media(max-width:700px){
+  .services.wrap:has(> .provider-catalog-unified.smm-order-page) > .provider-catalog-unified.smm-order-page{
+    background:transparent!important;
+    background-image:none!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    padding:8px 2px 24px!important;
+    margin-top:0!important;
+  }
+  .services.wrap:has(> .provider-catalog-unified.smm-order-page) > .provider-catalog-unified.smm-order-page::before,
+  .services.wrap:has(> .provider-catalog-unified.smm-order-page) > .provider-catalog-unified.smm-order-page::after{
+    display:none!important;
+    content:none!important;
+  }
+}
