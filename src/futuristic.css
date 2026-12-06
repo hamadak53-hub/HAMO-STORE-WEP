@@ -1989,3 +1989,12 @@ button.client-stat-card:active{transform:scale(.985)}
   width:26px!important;height:26px!important;
   margin:0!important;
 }
+
+
+/* Mobile catalogue rendering: defer off-screen service rows until they approach the viewport */
+@supports (content-visibility: auto) {
+  .provider-catalog-unified .smm-service-entry {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 92px;
+  }
+}
