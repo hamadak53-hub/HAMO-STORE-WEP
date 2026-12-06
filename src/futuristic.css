@@ -1911,3 +1911,35 @@ button.client-stat-card:active{transform:scale(.985)}
     margin-top:8px!important;
   }
 }
+
+
+/* Always-visible price beneath each compact service name; no row toggle */
+.provider-catalog-unified .smm-service-option-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:3px!important;
+}
+.provider-catalog-unified .smm-service-option-copy b{
+  display:block!important;
+  width:100%!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  -webkit-line-clamp:unset!important;
+  line-height:1.45!important;
+}
+.provider-catalog-unified .smm-service-option-price-inline{
+  display:block!important;
+  color:#d9bd7b!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+  direction:rtl!important;
+}
+@media(max-width:520px){
+  .provider-catalog-unified .smm-service-option-copy b{font-size:12px!important}
+  .provider-catalog-unified .smm-service-option-price-inline{font-size:10px!important}
+}
