@@ -1,0 +1,48 @@
+/* HAMO STORE — balanced social platform icon cluster */
+.home-social-orbit{
+  width:160px!important;height:128px!important;flex:0 0 160px!important;
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  transform:none!important;
+}
+.home-social-orbit span{
+  width:62px!important;height:62px!important;border-radius:19px!important;
+  display:grid!important;place-items:center!important;
+  border:2px solid rgba(226,190,112,.72)!important;
+  box-shadow:0 0 0 4px rgba(216,182,108,.07),0 8px 20px rgba(0,0,0,.48)!important;
+}
+.home-social-orbit .social-icon-tiktok{
+  top:0!important;right:49px!important;left:auto!important;bottom:auto!important;
+  z-index:3!important;
+}
+.home-social-orbit .social-icon-youtube{
+  top:57px!important;left:0!important;right:auto!important;bottom:auto!important;
+  z-index:2!important;
+}
+.home-social-orbit .social-icon-instagram{
+  top:57px!important;right:0!important;left:auto!important;bottom:auto!important;
+  z-index:2!important;
+}
+.home-social-orbit .social-icon-facebook{
+  top:65px!important;right:59px!important;left:auto!important;bottom:auto!important;
+  width:42px!important;height:42px!important;border-radius:50%!important;
+  z-index:4!important;border:2px solid rgba(235,207,145,.9)!important;
+  box-shadow:0 0 0 4px rgba(216,182,108,.12),0 0 20px rgba(8,102,255,.38)!important;
+}
+.home-social-orbit span img{width:30px!important;height:30px!important;object-fit:contain!important}
+.home-social-orbit .social-icon-facebook img{width:23px!important;height:23px!important}
+.home-social-orbit .social-icon-tiktok{background:linear-gradient(145deg,#29252d,#090a0d)!important}
+.home-social-orbit .social-icon-youtube{background:linear-gradient(145deg,#50171e,#180d11)!important;box-shadow:0 0 18px rgba(255,45,65,.22),0 8px 20px rgba(0,0,0,.48)!important}
+.home-social-orbit .social-icon-instagram{background:linear-gradient(145deg,#512044,#1b1020)!important;box-shadow:0 0 18px rgba(225,70,155,.22),0 8px 20px rgba(0,0,0,.48)!important}
+.home-social-orbit .social-icon-facebook{background:linear-gradient(145deg,#1877f2,#0750b5)!important}
+@media(max-width:600px){
+  .home-social-banner{gap:8px!important}
+  .home-social-orbit{width:144px!important;height:116px!important;flex:0 0 144px!important;transform:scale(.92)!important;transform-origin:center right!important}
+  .home-social-orbit span{width:56px!important;height:56px!important;border-radius:17px!important}
+  .home-social-orbit .social-icon-tiktok{right:44px!important}
+  .home-social-orbit .social-icon-youtube{top:52px!important;left:0!important}
+  .home-social-orbit .social-icon-instagram{top:52px!important;right:0!important}
+  .home-social-orbit .social-icon-facebook{top:59px!important;right:52px!important;width:39px!important;height:39px!important}
+  .home-social-orbit span img{width:27px!important;height:27px!important}
+  .home-social-orbit .social-icon-facebook img{width:21px!important;height:21px!important}
+}
+@media(prefers-reduced-motion:reduce){.home-social-orbit span::after{animation:none!important}}
