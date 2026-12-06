@@ -3797,3 +3797,13 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .auth-entry-loading{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#080807;color:#d8b66b;font:13px 'Cairo',sans-serif}
 .auth-entry-loader{display:grid;place-items:center;width:58px;height:58px;border:1px solid #d8b66b;border-radius:17px;background:linear-gradient(145deg,#e8bd69,#80521e);color:#1c1409;font:bold 36px Arial;box-shadow:0 0 32px #d8b66b35}
 @media(max-width:560px){.auth-entry-shell{justify-content:flex-start;padding:clamp(24px,6vh,54px) 16px 20px;gap:19px}.auth-entry-intro h1{font-size:29px}.auth-entry-intro p{font-size:11px}.auth-entry-card{padding:19px 15px 18px;border-radius:19px}.auth-entry-card-heading h2{font-size:21px}.auth-entry-card .auth-input{height:50px}.auth-entry-footer{margin-top:auto}}
+
+/* Keep HAMO STORE guest storefront visible with embedded sign-in */
+.guest-login-inline{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 8px;padding:24px 16px;border:1px solid #d8b66b35;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#b17b3020,transparent 58%),linear-gradient(145deg,#17140f,#0c0c0b)}
+.guest-login-intro{text-align:center}
+.guest-login-intro small{color:#d7b56d;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.guest-login-intro h2{margin:7px 0 3px;color:#f7edda;font-size:22px}
+.guest-login-intro p{margin:0;color:#aaa08e;font-size:11px}
+.guest-login-inline .auth-entry-backdrop{width:min(100%,520px)}
+.guest-login-inline .auth-entry-card{box-shadow:0 18px 48px #0008,0 0 28px #d58a2b12}
+@media(max-width:560px){.guest-login-inline{margin:15px auto 6px;padding:18px 11px;border-radius:17px}.guest-login-intro h2{font-size:19px}.guest-login-inline .auth-entry-card{padding:18px 13px}}
