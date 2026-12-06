@@ -3314,8 +3314,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
 }
 .home-social-orbit .social-icon-tiktok{
  top:0!important;right:38px!important;left:auto!important;bottom:auto!important;
- color:#fff!important;font-size:29px!important;font-weight:900;
- text-shadow:-2px -1px #27e5e5,2px 1px #ff3d81!important;
+ box-shadow:0 0 20px rgba(39,229,229,.16),0 8px 20px rgba(0,0,0,.38)!important;
 }
 .home-social-orbit .social-icon-instagram{
  top:auto!important;right:0!important;bottom:0!important;left:auto!important;
@@ -3329,12 +3328,15 @@ button.client-stat-card{font:inherit;cursor:pointer}
  background:linear-gradient(145deg,#351b1c,#171216)!important;
  box-shadow:0 0 18px rgba(255,55,55,.23),0 8px 20px rgba(0,0,0,.38)!important;
 }
-.home-social-orbit .social-icon-chat{
+.home-social-orbit .social-icon-facebook{
  top:25px!important;right:38px!important;bottom:auto!important;left:auto!important;
  width:39px!important;height:39px!important;border-radius:13px!important;
  color:#f4d58e!important;background:linear-gradient(145deg,#3b3020,#19150f)!important;
  box-shadow:0 0 16px rgba(226,183,93,.22),0 7px 16px rgba(0,0,0,.35)!important;
 }
+.home-social-orbit span img{width:27px!important;height:27px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3))}
+.home-social-orbit .social-icon-facebook{color:#fff!important;background:linear-gradient(145deg,#182a49,#111722)!important;box-shadow:0 0 16px rgba(8,102,255,.28),0 7px 16px rgba(0,0,0,.35)!important}
+.home-social-orbit .social-icon-facebook img{width:22px!important;height:22px!important}
 .home-social-orbit span::after{
  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
  background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.19) 48%,transparent 66%);
@@ -3342,7 +3344,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
 }
 .home-social-orbit .social-icon-instagram::after{animation-delay:.7s}
 .home-social-orbit .social-icon-youtube::after{animation-delay:1.4s}
-.home-social-orbit .social-icon-chat::after{animation-delay:2.1s}
+.home-social-orbit .social-icon-facebook::after{animation-delay:2.1s}
 @keyframes home-social-icon-glint{
  0%,35%{transform:translateX(-130%);opacity:0}
  48%{opacity:1}
@@ -3354,7 +3356,7 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .home-social-orbit .social-icon-tiktok{right:28px!important;font-size:25px!important}
  .home-social-orbit .social-icon-instagram{right:0!important}
  .home-social-orbit .social-icon-youtube{left:0!important}
- .home-social-orbit .social-icon-chat{right:29px!important;top:22px!important;width:34px!important;height:34px!important}
+ .home-social-orbit .social-icon-facebook{right:29px!important;top:22px!important;width:34px!important;height:34px!important}
 }
 @media(prefers-reduced-motion:reduce){.home-social-orbit span::after{animation:none!important;display:none!important}}
 
