@@ -400,13 +400,17 @@ useEffect(() => {
   if (!supabaseReady || !isSupabaseConfigured || !supabase) return;
   let active = true;
   const loadRegisteredCustomerCount = async () => {
-    const { data, error } = await supabase.rpc('get_registered_customer_count');
+    const { data, error } = await supabase
+      .from('store_public_stats')
+      .select('registered_users')
+      .eq('id', true)
+      .single();
     if (!active) return;
     if (error) {
       console.error('Registered customer count load failed:', error);
       return;
     }
-    setRegisteredCustomerCount(Number(data || 0));
+    setRegisteredCustomerCount(Number(data?.registered_users || 0));
   };
   loadRegisteredCustomerCount();
   const interval = window.setInterval(loadRegisteredCustomerCount, 30000);
