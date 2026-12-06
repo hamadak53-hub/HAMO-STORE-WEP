@@ -4088,3 +4088,15 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .wallet-deposit-history-head>span{font-size:11px;color:#d9b96e;border:1px solid rgba(217,185,110,.25);padding:4px 9px;border-radius:20px}
 .wallet-deposit-history .service-admin-row{padding:10px 12px!important;margin-top:7px!important;min-height:0!important}
 .wallet-history-toggle{display:block;width:100%;margin-top:10px;padding:10px 12px;border:1px solid rgba(217,185,110,.38);border-radius:11px;background:rgba(217,185,110,.08);color:#e7c879;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+
+
+/* Mobile more-menu: full-width vertical shortcut rows */
+@media(max-width:600px){
+ .hamo-more-sheet .more-shortcut-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .hamo-more-sheet .more-shortcut-grid button{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;min-height:56px!important;padding:9px 13px!important;text-align:right!important}
+ .hamo-more-sheet .more-shortcut-grid button>span{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:12px!important}
+ .hamo-more-sheet .more-shortcut-grid button b{font-size:12px!important;flex:1!important;text-align:right!important}
+ .hamo-more-sheet .more-shortcut-grid button em{top:50%!important;left:13px!important;transform:translateY(-50%)!important}
+ .hamo-more-sheet .more-section{margin:9px 0 12px!important;padding:12px!important}
+ .hamo-more-sheet .more-section-title{margin-bottom:10px!important}
+}
