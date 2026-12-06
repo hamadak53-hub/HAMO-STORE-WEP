@@ -1224,3 +1224,49 @@ button.client-stat-card:active{transform:scale(.985)}
 .currency-menu-popover button.active{background:linear-gradient(110deg,#b87922,#f3bd50);color:#21180b;box-shadow:0 5px 18px rgba(229,164,58,.22)}
 .currency-menu-popover button.active>span,.currency-menu-popover button.active small{color:#39250c}
 @media(max-width:600px){.currency-menu-popover{right:0}}
+
+
+/* Currency selector: supplier-style dropdown, balance only */
+.currency-menu-popover{
+  right:50%!important;
+  left:auto!important;
+  transform:translateX(50%)!important;
+  width:min(270px,calc(100vw - 42px))!important;
+  max-height:min(52vh,390px)!important;
+  padding:9px!important;
+  border:1px solid rgba(218,176,91,.48)!important;
+  border-radius:22px!important;
+  background:linear-gradient(160deg,#171821 0%,#101116 100%)!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.68),0 0 22px rgba(218,176,91,.08)!important;
+  gap:5px!important;
+}
+.currency-menu-popover button{
+  grid-template-columns:1fr auto!important;
+  grid-template-rows:1fr!important;
+  min-height:56px!important;
+  align-items:center!important;
+  padding:9px 16px!important;
+  border:1px solid transparent!important;
+  border-radius:15px!important;
+  text-align:right!important;
+}
+.currency-menu-popover button>span{
+  grid-row:1!important;grid-column:1!important;
+  justify-self:start!important;
+  font-size:1.05rem!important;font-weight:800!important;
+}
+.currency-menu-popover button b{
+  grid-row:1!important;grid-column:2!important;
+  font-size:1rem!important;font-weight:900!important;
+}
+.currency-menu-popover button small{display:none!important}
+.currency-menu-popover button.active{
+  border-color:rgba(255,199,91,.65)!important;
+  background:linear-gradient(105deg,#d58a25,#ffb52f)!important;
+  color:#21170b!important;
+  box-shadow:0 7px 20px rgba(255,153,34,.22)!important;
+}
+.currency-menu-popover button.active>span{color:#4b2b08!important}
+@media(max-width:600px){
+  .currency-menu-popover{right:50%!important;left:auto!important;transform:translateX(50%)!important}
+}
