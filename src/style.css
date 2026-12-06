@@ -3807,3 +3807,37 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .guest-login-inline .auth-entry-backdrop{width:min(100%,520px)}
 .guest-login-inline .auth-entry-card{box-shadow:0 18px 48px #0008,0 0 28px #d58a2b12}
 @media(max-width:560px){.guest-login-inline{margin:15px auto 6px;padding:18px 11px;border-radius:17px}.guest-login-intro h2{font-size:19px}.guest-login-inline .auth-entry-card{padding:18px 13px}}
+
+
+/* Guest login is part of the document flow: one natural page scroll */
+.guest-login-inline,
+.guest-login-inline .auth-entry-backdrop,
+.guest-login-inline .auth-entry-card{
+  position:relative!important;
+  inset:auto!important;
+  display:flex;
+  flex-direction:column;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overscroll-behavior:auto!important;
+  touch-action:pan-y!important;
+}
+.guest-login-inline .auth-entry-backdrop{
+  display:block!important;
+  width:min(100%,520px)!important;
+  padding:0!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+}
+.guest-login-inline .auth-entry-card{
+  display:block!important;
+  width:100%!important;
+  flex:none!important;
+  -webkit-overflow-scrolling:auto!important;
+}
+.guest-login-inline .auth-entry-card .auth-form,
+.guest-login-inline .auth-entry-card .auth-switch{
+  touch-action:pan-y!important;
+}
