@@ -4014,3 +4014,20 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .theme-light .smm-offer-category,.theme-light .smm-offer-platform{color:#78643b}
 .theme-light .smm-offer-price{color:#8a611d}
 @media(max-width:390px){.smm-offer-cards{grid-template-columns:1fr}.smm-offer-card{padding:12px}.smm-offer-card>strong{font-size:12px}}
+
+/* Customer wallet transaction receipts */
+.wallet-invoice-history{display:grid;gap:16px}
+.wallet-invoice-history>h3{margin-bottom:4px}
+.wallet-invoice-card{padding:18px 20px;border:1px solid rgba(202,164,91,.22);border-radius:20px;background:linear-gradient(145deg,rgba(28,29,36,.96),rgba(17,18,24,.98));box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.wallet-invoice-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.wallet-invoice-row:last-child{border-bottom:0}
+.wallet-invoice-row>span{color:#aeb4c1;font-weight:700}
+.wallet-invoice-row>strong{text-align:left;direction:ltr;overflow-wrap:anywhere}
+.wallet-invoice-id{padding:7px 12px;border:1px solid rgba(220,137,56,.4);border-radius:9px;color:#ef9a45;background:rgba(220,137,56,.09)}
+.wallet-invoice-credit{color:#35c995}
+.wallet-invoice-debit{color:#f18a77}
+.wallet-invoice-download button{padding:10px 16px;border:1px solid rgba(220,137,56,.45);border-radius:11px;background:rgba(220,137,56,.13);color:#f39a4a;font:inherit;font-weight:800}
+.theme-light .wallet-invoice-card{background:#fffdf7;border-color:#dfcfaa}
+.theme-light .wallet-invoice-row{border-color:#eee5d3}
+.theme-light .wallet-invoice-row>span{color:#746b5c}
+@media(max-width:480px){.wallet-invoice-card{padding:14px}.wallet-invoice-row{gap:8px;font-size:13px}.wallet-invoice-download button{font-size:12px;padding:9px 11px}}
