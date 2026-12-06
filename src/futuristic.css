@@ -1334,3 +1334,58 @@ button.client-stat-card:active{transform:scale(.985)}
   }
   .provider-catalog-unified .smm-service-option-icon{width:26px!important;height:26px!important}
 }
+
+
+/* Hard-fix service row grid placement: ID badge must never overlap the name */
+.provider-catalog-unified .smm-service-option{
+  display:grid!important;
+  direction:ltr!important;
+  grid-template-columns:30px minmax(0,1fr) 78px!important;
+  grid-template-areas:"platform service id"!important;
+  align-items:center!important;
+  column-gap:10px!important;
+  row-gap:0!important;
+  overflow:hidden!important;
+}
+.provider-catalog-unified .smm-service-option-id{
+  grid-area:id!important;
+  position:static!important;
+  inset:auto!important;
+  justify-self:end!important;
+  align-self:center!important;
+  width:78px!important;
+  min-width:78px!important;
+  max-width:78px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  z-index:1!important;
+}
+.provider-catalog-unified .smm-service-option-copy{
+  grid-area:service!important;
+  position:static!important;
+  min-width:0!important;
+  width:100%!important;
+  justify-self:stretch!important;
+  text-align:right!important;
+  direction:rtl!important;
+  overflow:hidden!important;
+}
+.provider-catalog-unified .smm-service-option-icon{
+  grid-area:platform!important;
+  position:static!important;
+  justify-self:start!important;
+  flex:none!important;
+}
+@media(max-width:520px){
+  .provider-catalog-unified .smm-service-option{
+    grid-template-columns:26px minmax(0,1fr) 72px!important;
+    grid-template-areas:"platform service id"!important;
+    column-gap:8px!important;
+  }
+  .provider-catalog-unified .smm-service-option-id{
+    width:72px!important;min-width:72px!important;max-width:72px!important;
+    min-height:40px!important;padding:6px 5px!important;
+    font-size:12px!important;
+  }
+}
