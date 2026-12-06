@@ -3877,3 +3877,20 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .app.theme-light main :is(.guest-visual-glow,.glow){opacity:.12}
 .app.theme-light main :is(.guest-visual-card,.hero-card){background:linear-gradient(145deg,#fff8e9,#fff)!important}
 .app.theme-light main :is(.guest-eyebrow,.eyebrow,.guest-popular-head em,.hero h1 em,h2 em){color:#986c1e!important}
+
+/* Live registered-customer counter */
+.guest-member-count{position:relative;display:flex;align-items:center;gap:16px;width:min(100%,560px);margin:24px auto 30px;padding:17px 20px;border:1px solid rgba(233,189,89,.27);border-radius:19px;background:linear-gradient(115deg,rgba(233,189,89,.10),rgba(255,255,255,.025));box-shadow:0 14px 36px rgba(0,0,0,.13);overflow:hidden}
+.guest-member-count:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#f4d991,#b77d25)}
+.guest-member-count-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;color:#f2ce7c;background:rgba(233,189,89,.13);border:1px solid rgba(233,189,89,.22)}
+.guest-member-count-copy{display:grid;gap:4px;min-width:0}
+.guest-member-count-copy>small{color:#b99b5e;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.guest-member-count-copy>strong{color:#fff;font-size:17px;font-weight:800}
+.guest-member-count-copy>strong b{color:#f2ce7c;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.guest-member-count-copy>p{margin:0;color:#9d9da4;font-size:10px}
+.guest-member-count-live{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;padding:6px 9px;border:1px solid rgba(58,190,125,.24);border-radius:99px;color:#78d6a4;background:rgba(58,190,125,.08);font:800 9px Arial;letter-spacing:.7px}
+.guest-member-count-live i{width:6px;height:6px;border-radius:50%;background:#45d58a;box-shadow:0 0 10px #45d58a;animation:guestCountPulse 1.8s infinite}
+@keyframes guestCountPulse{50%{opacity:.35;box-shadow:0 0 2px #45d58a}}
+.app.theme-light .guest-member-count{background:linear-gradient(115deg,#fff8e8,#fff);border-color:#dfc98f;box-shadow:0 12px 30px #18202b0b}
+.app.theme-light .guest-member-count-copy>strong{color:#252936}
+.app.theme-light .guest-member-count-copy>p{color:#737b89}
+@media(max-width:480px){.guest-member-count{gap:11px;margin:18px auto 24px;padding:13px 14px}.guest-member-count-icon{width:42px;height:42px;flex-basis:42px}.guest-member-count-copy>strong{font-size:14px}.guest-member-count-copy>strong b{font-size:21px}.guest-member-count-live{padding:5px 7px;font-size:8px}}
