@@ -300,7 +300,9 @@ const [walletBalance,setWalletBalance]=useState(0);
 const [displayCurrency,setDisplayCurrency]=useState('EGP');
 const [currencyMenuOpen,setCurrencyMenuOpen]=useState(false);
 const [currencyRates,setCurrencyRates]=useState({EGP:1});
-const currencyOptions=[{code:'EGP',label:'جنيه مصري',symbol:'ج.م'},{code:'USD',label:'دولار أمريكي',symbol:'
+const currencyOptions=[{code:'EGP',label:'جنيه مصري',symbol:'ج.م'},{code:'USD',label:'دولار أمريكي',symbol:'USD'},{code:'AED',label:'درهم إماراتي',symbol:'د.إ'},{code:'EUR',label:'يورو',symbol:'€'},{code:'GBP',label:'جنيه إسترليني',symbol:'£'},{code:'SAR',label:'ريال سعودي',symbol:'ر.س'},{code:'KWD',label:'دينار كويتي',symbol:'د.ك'},{code:'QAR',label:'ريال قطري',symbol:'ر.ق'},{code:'TRY',label:'ليرة تركية',symbol:'₺'},{code:'INR',label:'روبية هندية',symbol:'₹'}];
+const formatDisplayMoney=(amount)=>{const rate=Number(currencyRates[displayCurrency]||0);const fallback=displayCurrency==='USD'?1/Number(pricingSettings.usd_egp_rate||55.25):1;const converted=Number(amount||0)*(rate||fallback);const option=currencyOptions.find(item=>item.code===displayCurrency)||currencyOptions[0];return converted.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+option.code;};
+useEffect(()=>{let active=true;fetch('https://open.er-api.com/v6/latest/EGP').then(response=>response.json()).then(data=>{if(active&&data?.result==='success'&&data.rates)setCurrencyRates({EGP:1,...data.rates});}).catch(()=>{});return()=>{active=false;}},[]);
 const [walletTransactions,setWalletTransactions]=useState([]);
 const [depositRequests,setDepositRequests]=useState([]);
 const [depositForm,setDepositForm]=useState({amount:'',payment_method:'Vodafone Cash',sender_name:'',transfer_reference:'',customer_note:'',phone:''});
