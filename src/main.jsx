@@ -206,7 +206,9 @@ const [storeLanguage,setStoreLanguage]=useState('ar');
 const [displayCurrency,setDisplayCurrency]=useState('EGP');
 const [currencyRates,setCurrencyRates]=useState({EGP:1});
 const [currencyMenuOpen,setCurrencyMenuOpen]=useState(false);
-const currencyOptions=[{code:'EGP',name:'جنيه مصري',symbol:'ج.م'},{code:'USD',name:'دولار أمريكي',symbol:'
+const currencyOptions=[{code:'EGP',name:'جنيه مصري',symbol:'ج.م'},{code:'USD',name:'دولار أمريكي',symbol:'$'},{code:'EUR',name:'يورو',symbol:'€'},{code:'GBP',name:'جنيه إسترليني',symbol:'£'},{code:'AED',name:'درهم إماراتي',symbol:'د.إ'},{code:'SAR',name:'ريال سعودي',symbol:'ر.س'},{code:'KWD',name:'دينار كويتي',symbol:'د.ك'},{code:'QAR',name:'ريال قطري',symbol:'ر.ق'},{code:'TRY',name:'ليرة تركية',symbol:'₺'},{code:'INR',name:'روبية هندية',symbol:'₹'}];
+const formatDisplayMoney=(amount)=>{const rate=Number(currencyRates[displayCurrency]||1);const value=Number(amount||0)*rate;return value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+displayCurrency;};
+useEffect(()=>{let active=true;fetch('https://open.er-api.com/v6/latest/EGP').then(r=>r.json()).then(data=>{if(active&&data?.result==='success'&&data.rates)setCurrencyRates({EGP:1,...data.rates});}).catch(()=>{});return()=>{active=false;}},[]);
 const [unreadSupportCount, setUnreadSupportCount] = useState(0);
 const [user, setUser] = useState(null);
 const [order, setOrder] = useState(null);
