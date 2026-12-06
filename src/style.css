@@ -3981,3 +3981,12 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .currency-wallet-card .currency-menu-popover{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .header-currency-wrap:focus-within .header-currency-menu{display:grid}
 .header-currency-menu{overscroll-behavior:contain;touch-action:pan-y}
+
+/* Country flags in the currency selector */
+.header-currency-menu button{grid-template-columns:27px 36px 1fr auto;column-gap:7px}
+.header-currency-menu button>.currency-country-flag{grid-column:1;grid-row:1/3;font-family:system-ui,sans-serif;font-size:19px;line-height:1}
+.header-currency-menu button>.currency-option-symbol{grid-column:2;grid-row:1/3;font-size:13px;color:#c9a65d;font-weight:800}
+.header-currency-menu button>b{grid-column:3;grid-row:1}
+.header-currency-menu button>small{grid-column:3;grid-row:2;margin-top:-7px}
+.header-currency-menu button>i{grid-column:4;grid-row:1/3}
+.header-currency-trigger .header-currency-symbol{font-size:13px;white-space:nowrap}
