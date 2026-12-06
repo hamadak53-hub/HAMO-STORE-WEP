@@ -4031,3 +4031,16 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .theme-light .wallet-invoice-row{border-color:#eee5d3}
 .theme-light .wallet-invoice-row>span{color:#746b5c}
 @media(max-width:480px){.wallet-invoice-card{padding:14px}.wallet-invoice-row{gap:8px;font-size:13px}.wallet-invoice-download button{font-size:12px;padding:9px 11px}}
+
+/* Supplier-inspired order confirmation and inline validation */
+.smm-inline-order .smm-order-validation{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1px solid rgba(239,68,88,.48);border-radius:13px;background:linear-gradient(110deg,rgba(111,28,43,.25),rgba(35,18,27,.9));color:#ff9aa5}
+.smm-order-validation-icon{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#e94d60;color:#fff;font-weight:900}
+.smm-order-validation strong{flex:1;font-size:13px;line-height:1.65}
+.smm-order-validation button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:27px;height:27px;font-size:19px;line-height:1}
+.smm-inline-order .package-order.smm-confirm-order{width:100%;min-height:58px;margin-top:5px;padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ff9a35;border-radius:15px;background:linear-gradient(105deg,#ff8b19,#f36a12);box-shadow:0 8px 22px rgba(243,106,18,.22),inset 0 1px rgba(255,255,255,.24);color:#fff;font-family:inherit;font-size:16px;font-weight:900;letter-spacing:.1px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.smm-inline-order .package-order.smm-confirm-order span{font-size:21px;transition:transform .18s ease}
+.smm-inline-order .package-order.smm-confirm-order:not(:disabled):active{transform:translateY(1px) scale(.99);box-shadow:0 3px 10px rgba(243,106,18,.2)}
+.smm-inline-order .package-order.smm-confirm-order:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55)}
+.smm-inline-order .smm-form-field input[aria-invalid="true"]{border-color:#e85b68!important;box-shadow:0 0 0 3px rgba(232,91,104,.12)!important}
+.theme-light .smm-inline-order .smm-order-validation{background:#fff0f1;color:#a52839}
+@media(max-width:480px){.smm-inline-order .package-order.smm-confirm-order{min-height:54px;font-size:15px}}
