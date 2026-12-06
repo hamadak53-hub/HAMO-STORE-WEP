@@ -1579,3 +1579,74 @@ button.client-stat-card:active{transform:scale(.985)}
     font-size:9px!important;
   }
 }
+
+
+/* Final mobile fit: keep the full service ID badge inside each horizontal card */
+.provider-catalog-unified .smm-service-select-list{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding-inline:8px!important;
+  overflow-x:hidden!important;
+}
+.provider-catalog-unified .smm-service-option{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  direction:rtl!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  padding-inline:9px!important;
+  gap:8px!important;
+}
+.provider-catalog-unified .smm-service-option-id{
+  order:1!important;
+  display:inline-flex!important;
+  flex:0 0 62px!important;
+  width:62px!important;
+  min-width:62px!important;
+  max-width:62px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  position:static!important;
+  inset:auto!important;
+  white-space:nowrap!important;
+}
+.provider-catalog-unified .smm-service-option-copy{
+  order:2!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.provider-catalog-unified .smm-service-option-icon{
+  order:3!important;
+  flex:0 0 26px!important;
+  width:26px!important;
+  min-width:26px!important;
+  max-width:26px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+}
+@media(max-width:520px){
+  .provider-catalog-unified .smm-service-option{
+    min-height:72px!important;
+    padding:8px!important;
+    gap:7px!important;
+  }
+  .provider-catalog-unified .smm-service-option-id{
+    flex-basis:58px!important;width:58px!important;min-width:58px!important;max-width:58px!important;
+    min-height:38px!important;font-size:11px!important;
+  }
+  .provider-catalog-unified .smm-service-option-copy b{
+    -webkit-line-clamp:2!important;
+    overflow-wrap:anywhere!important;
+  }
+}
