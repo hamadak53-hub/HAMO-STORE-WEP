@@ -3667,3 +3667,100 @@ button.client-stat-card{font:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){
   .home-social-orbit span::after{animation:none!important}
 }
+
+
+/* HAMO STORE — customer dashboard refinement */
+.customer-profile-page,
+.orders-smm-page{position:relative;isolation:isolate}
+.customer-profile-page .account-heading,
+.orders-smm-page .orders-reference-heading{
+  border:1px solid rgba(215,183,119,.28)!important;
+  background:radial-gradient(ellipse at 88% 0%,rgba(215,183,119,.13),transparent 48%),linear-gradient(135deg,#1d1912 0%,#111216 70%,#17130e 100%)!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.customer-profile-page .profile-identity-card{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;
+  padding:24px!important;border:1px solid rgba(215,183,119,.32)!important;
+  border-radius:22px!important;
+  background:radial-gradient(circle at 90% 10%,rgba(215,183,119,.17),transparent 42%),linear-gradient(125deg,#211b12,#121318 72%)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.customer-profile-page .profile-avatar{
+  flex:0 0 62px;width:62px!important;height:62px!important;
+  display:grid;place-items:center;border:1px solid rgba(240,207,135,.7);
+  background:linear-gradient(145deg,#e3c27e,#86602c)!important;
+  color:#17120a!important;font-size:1.6rem!important;font-weight:900;
+  box-shadow:0 0 24px rgba(215,183,119,.2);
+}
+.customer-profile-page .profile-member-pill{
+  margin-inline-start:auto;padding:9px 14px;border:1px solid rgba(215,183,119,.36);
+  border-radius:999px;background:rgba(215,183,119,.1);color:#f0cf87;
+}
+.customer-profile-page .profile-info-grid,
+.customer-profile-page .profile-stats-grid{gap:12px!important;margin-top:16px}
+.customer-profile-page .profile-info-grid article,
+.customer-profile-page .profile-stats-grid article{
+  min-width:0;padding:18px!important;border:1px solid rgba(215,183,119,.19)!important;
+  border-radius:17px!important;background:linear-gradient(145deg,rgba(34,32,29,.96),rgba(19,20,24,.98))!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.customer-profile-page .profile-info-grid article small,
+.customer-profile-page .profile-stats-grid article small{color:#b9aa8d!important}
+.customer-profile-page .profile-info-grid article strong,
+.customer-profile-page .profile-stats-grid article strong{overflow-wrap:anywhere;color:#f5ead6!important}
+.customer-profile-page .profile-stats-grid article:first-child strong{color:#f0cf87!important}
+.customer-profile-page .profile-stats-grid article button,
+.customer-profile-page .profile-actions button{
+  border-color:rgba(215,183,119,.42)!important;
+}
+.customer-profile-page .profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.customer-profile-page .profile-edit-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.orders-smm-page .orders-reference-heading{border-radius:22px}
+.orders-smm-page .orders-reference-search{
+  border-color:rgba(215,183,119,.28)!important;
+  background:linear-gradient(110deg,#171611,#151720)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.orders-smm-page .orders-reference-filters{
+  border-color:rgba(215,183,119,.2)!important;
+  background:linear-gradient(145deg,#1b1a17,#14151a)!important;
+}
+.orders-smm-page .orders-reference-filters button{
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.orders-smm-page .orders-reference-filters button.active{
+  border-color:#d7b777!important;
+  background:linear-gradient(135deg,rgba(215,183,119,.2),rgba(215,183,119,.07))!important;
+  color:#f6e5bd!important;box-shadow:0 0 18px rgba(215,183,119,.08);
+}
+.orders-smm-page .orders-reference-stats article{
+  border-color:rgba(215,183,119,.22)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(215,183,119,.11),transparent 75%),linear-gradient(145deg,#211d16,#151720)!important;
+}
+.orders-smm-page .orders-reference-table-wrap{
+  border:1px solid rgba(215,183,119,.2);
+  background:rgba(17,18,22,.72);
+  box-shadow:0 16px 38px rgba(0,0,0,.2);
+}
+.orders-smm-page .orders-reference-table th{
+  background:rgba(215,183,119,.1)!important;color:#f0cf87!important;
+}
+.orders-smm-page .orders-reference-table tbody tr{transition:background .18s ease}
+.orders-smm-page .orders-reference-table tbody tr:hover{background:rgba(215,183,119,.055)}
+.orders-smm-page .orders-reference-table-link{color:#f0cf87!important}
+.orders-smm-page .smm-orders-footnote{color:#b9aa8d;line-height:1.8}
+@media(max-width:700px){
+  .customer-profile-page .profile-identity-card{gap:12px;padding:16px!important;flex-wrap:wrap}
+  .customer-profile-page .profile-avatar{width:52px!important;height:52px!important;flex-basis:52px}
+  .customer-profile-page .profile-member-pill{margin-inline-start:0}
+  .customer-profile-page .profile-info-grid article,
+  .customer-profile-page .profile-stats-grid article{padding:14px!important}
+  .customer-profile-page .profile-actions{display:grid;grid-template-columns:1fr}
+  .orders-smm-page .orders-reference-heading{align-items:flex-start;padding:18px 15px!important}
+  .orders-smm-page .orders-reference-heading>.secondary{min-height:42px}
+  .orders-smm-page .orders-reference-table-wrap{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .orders-smm-page .orders-reference-filters button,
+  .orders-smm-page .orders-reference-table tbody tr{transition:none!important}
+}
