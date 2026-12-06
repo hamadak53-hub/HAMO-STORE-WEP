@@ -192,7 +192,6 @@ class AppStartupErrorBoundary extends React.Component {
 
 function App(){
 const [supabaseReady, setSupabaseReady] = useState(false);
-const [registeredCustomerCount,setRegisteredCustomerCount]=useState(null);
 useEffect(() => { window.__HAMO_APP_MOUNTED__?.(); }, []);
 
 useEffect(() => { let active = true; import('./lib/supabase').then((module) => { if (!active) return; isSupabaseConfigured = module.isSupabaseConfigured; supabase = module.supabase; setSupabaseReady(true); }).catch((error) => { console.error('Supabase client failed to load:', error); if (active) setSupabaseReady(true); }); return () => { active = false; }; }, []);
@@ -261,7 +260,8 @@ useEffect(()=>{
    const next=Number(payload.new?.registered_users);
    if(active&&Number.isFinite(next))setRegisteredUsers(next);
   }).subscribe();
- return()=>{active=false;supabase.removeChannel(channel);};
+ const refreshTimer=window.setInterval(loadRegisteredUsers,30000);
+ return()=>{active=false;window.clearInterval(refreshTimer);supabase.removeChannel(channel);};
 },[supabaseReady]);
 const [order, setOrder] = useState(null);
 const [orderSuccess,setOrderSuccess]=useState(null);
@@ -396,35 +396,7 @@ useEffect(() => {
   const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
   return () => listener.subscription.unsubscribe();
 }, [supabaseReady]);
-useEffect(() => {
-  if (!supabaseReady || !isSupabaseConfigured || !supabase) return;
-  let active = true;
-  const loadRegisteredCustomerCount = async () => {
-    const { data, error } = await supabase
-      .from('store_public_stats')
-      .select('registered_users')
-      .eq('id', true)
-      .single();
-    if (!active) return;
-    if (error) {
-      console.error('Registered customer count load failed:', error);
-      return;
-    }
-    setRegisteredCustomerCount(Number(data?.registered_users || 0));
-  };
-  loadRegisteredCustomerCount();
-  const interval = window.setInterval(loadRegisteredCustomerCount, 30000);
-  const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_IN' || event === 'SIGNED_UP' || event === 'USER_UPDATED') {
-      window.setTimeout(loadRegisteredCustomerCount, 0);
-    }
-  });
-  return () => {
-    active = false;
-    window.clearInterval(interval);
-    authListener.subscription.unsubscribe();
-  };
-}, [supabaseReady]);
+
 useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,order_number,service,package_name,price_label,status,created_at,quantity,provider,provider_service_id,provider_order_id,provider_status,provider_remains,provider_start_count,provider_submitted_at,automation_status,account_identifier').eq('user_id',user.id).or('provider.is.null,provider.neq.drd3m').order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh,supabaseReady]);
 useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').or('provider.is.null,provider.neq.drd3m').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView,supabaseReady]);
 const PROVIDER_PAGE_SIZE=100;
@@ -647,7 +619,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <section className="registered-customer-counter" aria-live="polite" aria-label={storeLanguage==='ar'?'عدد عملاء HAMO STORE':'HAMO STORE registered customers'}>
   <span className="registered-counter-icon"><Users size={23}/></span>
   <div className="registered-counter-copy"><small>{storeLanguage==='ar'?'مجتمع HAMO STORE':'HAMO STORE COMMUNITY'}</small><strong>{storeLanguage==='ar'?'عملاء مسجلون':'Registered Customers'}</strong><span>{storeLanguage==='ar'?'عدد الحسابات المسجلة فعليًا':'Verified registered store accounts'}</span></div>
-  <div className="registered-counter-value"><b>{registeredCustomerCount===null?'—':registeredCustomerCount.toLocaleString(storeLanguage==='ar'?'en-US':'en-US')}</b><span><i></i>{storeLanguage==='ar'?'إجمالي العملاء':'Total customers'}</span></div>
+  <div className="registered-counter-value"><b>{registeredUsers===null?'—':registeredUsers.toLocaleString('en-US')}</b><span><i></i>{storeLanguage==='ar'?'إجمالي العملاء':'Total customers'}</span></div>
 </section>
 <div className="home-redesign-top"><div><span className="home-crown">♛</span><div><b>HAMO STORE</b><small>خدمات السوشيال ميديا والشحن</small></div></div><span className="home-notice">♢</span></div>
 
