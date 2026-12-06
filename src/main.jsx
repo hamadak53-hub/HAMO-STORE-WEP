@@ -214,13 +214,13 @@ useEffect(()=>{
    const raw=node.nodeValue;
    if(!raw||!raw.trim())continue;
    if(storeLanguage==='ar'){
-    if(node.parentElement?.dataset.hamoOriginalText!==undefined){node.nodeValue=node.parentElement.dataset.hamoOriginalText;delete node.parentElement.dataset.hamoOriginalText;}
+    if(node.__hamoOriginalText!==undefined){node.nodeValue=node.__hamoOriginalText;delete node.__hamoOriginalText;}
     continue;
    }
    const parent=node.parentElement;
    if(!parent||['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName))continue;
-   if(parent.dataset.hamoOriginalText===undefined)parent.dataset.hamoOriginalText=raw;
-   let value=parent.dataset.hamoOriginalText;
+   if(node.__hamoOriginalText===undefined)node.__hamoOriginalText=raw;
+   let value=node.__hamoOriginalText;
    if(dict[value.trim()])value=value.replace(value.trim(),dict[value.trim()]);
    else {
     const entries=Object.entries(dict).sort((a,b)=>b[0].length-a[0].length);
