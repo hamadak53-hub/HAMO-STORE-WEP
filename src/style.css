@@ -3841,3 +3841,11 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .guest-login-inline .auth-entry-card .auth-switch{
   touch-action:pan-y!important;
 }
+
+/* Header language and appearance controls */
+.nav-display-controls{display:flex;align-items:center;gap:7px;margin-inline-end:4px}
+.nav-tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 11px;border:1px solid rgba(215,183,119,.42);border-radius:11px;background:linear-gradient(145deg,rgba(215,183,119,.13),rgba(215,183,119,.035));color:#e9cf91;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.nav-tool:hover{border-color:#e5c77f;background:rgba(215,183,119,.2);transform:translateY(-1px)}
+.theme-light .nav-tool{color:#72531e;border-color:#c8a967;background:#fffaf0}
+@media(max-width:760px){.nav-display-controls{gap:5px;margin-inline-end:0}.nav-tool{min-height:34px;padding:0 8px;font-size:10px}.nav-tool svg{width:14px;height:14px}.nav-actions{gap:6px}.nav .brand{flex-shrink:0}}
+@media(max-width:390px){.nav-tool span{display:none}.nav-tool{width:35px;padding:0}}
