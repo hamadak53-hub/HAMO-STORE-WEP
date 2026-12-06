@@ -3194,3 +3194,49 @@ button.client-stat-card{font:inherit;cursor:pointer}
  overflow-wrap:break-word!important;word-break:normal!important;
  line-height:1.65!important;text-align:right!important;
 }
+
+
+/* Premium moving shine on platform logos, inspired by supplier badges */
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon,
+.provider-catalog-unified .smm-service-option-icon,
+.provider-catalog-unified .smm-selected-platform-logo,
+.provider-catalog-unified .smm-category-logo,
+.provider-catalog-unified .smm-category-option-logo{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ box-shadow:0 0 12px rgba(226,190,111,.13),inset 0 0 10px rgba(255,255,255,.08)!important;
+}
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon::after,
+.provider-catalog-unified .smm-service-option-icon::after,
+.provider-catalog-unified .smm-selected-platform-logo::after,
+.provider-catalog-unified .smm-category-logo::after,
+.provider-catalog-unified .smm-category-option-logo::after{
+ content:"";position:absolute;z-index:2;top:-55%;left:-85%;
+ width:48%;height:210%;pointer-events:none;
+ transform:rotate(24deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.12) 28%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.14) 72%,transparent);
+ filter:blur(1px);
+ animation:hamo-logo-shine 3.6s ease-in-out infinite;
+}
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon img,
+.provider-catalog-unified .smm-service-option-icon img,
+.provider-catalog-unified .smm-selected-platform-logo img,
+.provider-catalog-unified .smm-category-logo img,
+.provider-catalog-unified .smm-category-option-logo img{
+ position:relative;z-index:1;filter:drop-shadow(0 0 4px rgba(255,255,255,.24));
+}
+.provider-catalog-unified .smm-platform-tile.active .smm-platform-icon{
+ box-shadow:0 0 18px rgba(231,194,112,.34),0 0 32px rgba(231,194,112,.13),inset 0 0 12px rgba(255,255,255,.12)!important;
+}
+@keyframes hamo-logo-shine{
+ 0%,18%{left:-85%;opacity:0}
+ 28%{opacity:1}
+ 62%{left:145%;opacity:.9}
+ 63%,100%{left:145%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .provider-catalog-unified .smm-platform-tile .smm-platform-icon::after,
+ .provider-catalog-unified .smm-service-option-icon::after,
+ .provider-catalog-unified .smm-selected-platform-logo::after,
+ .provider-catalog-unified .smm-category-logo::after,
+ .provider-catalog-unified .smm-category-option-logo::after{animation:none;display:none}
+}
