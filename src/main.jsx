@@ -363,7 +363,7 @@ const [walletBalance,setWalletBalance]=useState(0);
 const [displayCurrency,setDisplayCurrency]=useState('EGP');
 const [currencyMenuOpen,setCurrencyMenuOpen]=useState(false);
 const [currencyRates,setCurrencyRates]=useState({EGP:1});
-const currencyOptions=[{code:'USD',label:'دولار أمريكي',symbol:'USD'},{code:'AED',label:'درهم إماراتي',symbol:'د.إ'},{code:'CZK',label:'كرونة تشيكية',symbol:'Kč'},{code:'EGP',label:'جنيه مصري',symbol:'ج.م'},{code:'ILS',label:'شيكل إسرائيلي',symbol:'₪'},{code:'INR',label:'روبية هندية',symbol:'₹'}];
+const currencyOptions=[{code:'USD',label:'دولار أمريكي',symbol:'USD'},{code:'AED',label:'درهم إماراتي',symbol:'د.إ'},{code:'CZK',label:'كرونة تشيكية',symbol:'Kč'},{code:'EGP',label:'جنيه مصري',symbol:'ج.م'},{code:'INR',label:'روبية هندية',symbol:'₹'}];
 const formatDisplayMoney=(amount)=>{const rate=Number(currencyRates[displayCurrency]||0);const fallback=displayCurrency==='USD'?1/Number(pricingSettings.usd_egp_rate||55.25):0;const safeRate=rate||fallback;const option=currencyOptions.find(item=>item.code===displayCurrency)||currencyOptions[0];if(!safeRate)return Number(amount||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' EGP';return (Number(amount||0)*safeRate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+option.code;};
 useEffect(()=>{let active=true;fetch('https://open.er-api.com/v6/latest/EGP').then(response=>response.json()).then(data=>{if(active&&data?.result==='success'&&data.rates)setCurrencyRates({EGP:1,...data.rates});}).catch(()=>{});return()=>{active=false;}},[]);
 const [walletTransactions,setWalletTransactions]=useState([]);
