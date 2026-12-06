@@ -3957,3 +3957,21 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .theme-light .header-currency-menu button>small{color:#776f61}
 @media(max-width:760px){.header-currency-trigger{min-width:68px!important;padding-inline:8px!important;gap:5px!important}.header-currency-menu{inset-inline-end:-6px;width:190px}}
 @media(max-width:390px){.header-currency-trigger{min-width:58px!important;padding-inline:6px!important}.header-currency-trigger b{font-size:10px}}
+
+
+/* Mobile header: compact HAMO identity and a single currency menu */
+@media(max-width:800px){
+  .nav>.brand{gap:5px;font-size:10px;letter-spacing:.25px}
+  .nav>.brand>span:nth-child(2){font-size:10px;line-height:1.05}
+  .nav>.brand small{font-size:6px;letter-spacing:1px;margin-top:3px}
+  .nav>.brand .brand-mark{width:29px;height:29px;font-size:18px;border-radius:9px;box-shadow:0 0 0 3px rgba(233,189,89,.04),0 5px 15px rgba(233,189,89,.1)}
+  .header-currency-menu{width:184px;max-height:min(62vh,390px);overflow-y:auto;padding:7px;border-radius:15px}
+  .header-currency-menu button{min-height:45px;padding:6px 8px;gap:7px}
+}
+@media(max-width:390px){
+  .nav>.brand{gap:4px;font-size:9px}
+  .nav>.brand>span:nth-child(2){font-size:9px}
+  .nav>.brand small{font-size:5px;letter-spacing:.8px}
+  .nav>.brand .brand-mark{width:26px;height:26px;font-size:16px}
+  .header-currency-menu{inset-inline-end:0;width:174px}
+}
