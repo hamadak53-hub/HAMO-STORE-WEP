@@ -3916,3 +3916,23 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .app.theme-light .guest-member-count-copy>strong{color:#252936}
 .app.theme-light .guest-member-count-copy>p{color:#737b89}
 @media(max-width:480px){.guest-member-count{gap:11px;margin:18px auto 24px;padding:13px 14px}.guest-member-count-icon{width:42px;height:42px;flex-basis:42px}.guest-member-count-copy>strong{font-size:14px}.guest-member-count-copy>strong b{font-size:21px}.guest-member-count-live{padding:5px 7px;font-size:8px}}
+
+
+/* HAMO STORE USD rate indicator */
+.usd-rate-ticker{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid #c99b43;border-radius:999px;background:linear-gradient(135deg,#d5a74620,#d5a74608);color:#e8c477;font-size:11px;white-space:nowrap;box-shadow:inset 0 0 14px #d5a74608}
+.usd-rate-ticker b{font-weight:900;color:#f4d48e;font-variant-numeric:tabular-nums}
+.usd-rate-dot{width:7px;height:7px;border-radius:50%;background:#d8b15e;box-shadow:0 0 9px #d8b15e}
+.wallet-usd-rate-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin:0 0 18px;border:1px solid #b18b43;border-radius:15px;background:linear-gradient(120deg,#b58a321c,#11100d 72%);box-shadow:inset 0 0 24px #d5a74608}
+.wallet-usd-rate-card>div{display:flex;align-items:center;gap:11px;min-width:0}
+.wallet-rate-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 auto;border:1px solid #d6b46c77;border-radius:12px;background:#d6b46c18;color:#f0cf87;font-size:22px;font-weight:900}
+.wallet-usd-rate-card>div>div{display:grid;gap:3px}
+.wallet-usd-rate-card b{color:#e9ca83;font-size:13px}
+.wallet-usd-rate-card small{color:#aaa08c;font-size:10px}
+.wallet-usd-rate-card>strong{color:#e8c477;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.theme-light .usd-rate-ticker{background:#fff8e8;color:#76551d}
+.theme-light .usd-rate-ticker b{color:#76551d}
+.theme-light .wallet-usd-rate-card{background:linear-gradient(120deg,#fff8e8,#fff);border-color:#d5bd83}
+.theme-light .wallet-usd-rate-card b,.theme-light .wallet-usd-rate-card>strong{color:#76551d}
+.theme-light .wallet-usd-rate-card small{color:#777064}
+@media(max-width:760px){.usd-rate-ticker{min-height:34px;padding:0 8px;gap:5px;font-size:9px}.usd-rate-ticker b{font-size:9px}.wallet-usd-rate-card{padding:13px 12px}.wallet-usd-rate-card b{font-size:12px}.wallet-usd-rate-card>strong{font-size:12px}}
+@media(max-width:390px){.usd-rate-ticker{padding:0 7px;gap:4px;font-size:8px}.usd-rate-ticker b{font-size:8px}.usd-rate-dot{width:6px;height:6px}}
