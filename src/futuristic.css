@@ -1879,3 +1879,35 @@ button.client-stat-card:active{transform:scale(.985)}
     flex-basis:21px!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:21px!important;
   }
 }
+
+
+/* Selected service: remove the duplicate product card; keep details flat below the row */
+.provider-catalog-unified .smm-selected-service-info{
+  width:100%!important;
+  min-width:0!important;
+  margin:12px 0 0!important;
+  padding:12px 2px!important;
+  border:0!important;
+  border-top:1px solid rgba(216,182,108,.28)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#e9dfca!important;
+  text-align:right!important;
+}
+.provider-catalog-unified .smm-selected-service-info>b{
+  display:block!important;
+  margin:10px 0 6px!important;
+  color:#e5c982!important;
+}
+.provider-catalog-unified .smm-selected-service-info>p{
+  margin:5px 0 10px!important;
+  color:#d0c5ad!important;
+  line-height:1.7!important;
+}
+@media(max-width:700px){
+  .provider-catalog-unified .smm-selected-service-info{
+    padding:10px 2px!important;
+    margin-top:8px!important;
+  }
+}
