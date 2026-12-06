@@ -200,7 +200,8 @@ const [authOpen, setAuthOpen] = useState(false);
 const [menuOpen, setMenuOpen] = useState(false);
 const [menuDarkMode,setMenuDarkMode]=useState(true);
 const [storeDarkMode,setStoreDarkMode]=useState(()=>{try{return localStorage.getItem('hamo-theme')!=='light';}catch{return true;}});
-const [storeLanguage,setStoreLanguage]=useState(()=>{try{return localStorage.getItem('hamo-language')||'ar';}catch{return 'ar';}});\nconst [languageMenuOpen,setLanguageMenuOpen]=useState(false);
+const [storeLanguage,setStoreLanguage]=useState(()=>{try{return localStorage.getItem('hamo-language')||'ar';}catch{return 'ar';}});
+const [languageMenuOpen,setLanguageMenuOpen]=useState(false);
 
 useEffect(()=>{try{localStorage.setItem('hamo-theme',storeDarkMode?'dark':'light');localStorage.setItem('hamo-language',storeLanguage);}catch{}document.documentElement.lang=storeLanguage;document.documentElement.dir=storeLanguage==='ar'?'rtl':'ltr';},[storeDarkMode,storeLanguage]);
 useEffect(()=>{
