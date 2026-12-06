@@ -4,8 +4,8 @@ returns table (user_id uuid, email text, full_name text, phone text, created_at 
 language sql stable security definer set search_path = ''
 as $$
   select u.id, u.email::text,
-    coalesce(p.full_name, u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name'),
-    coalesce(p.phone, u.phone, u.raw_user_meta_data ->> 'phone', u.raw_user_meta_data ->> 'phone_number'),
+    coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', p.full_name),
+    coalesce(u.raw_user_meta_data ->> 'phone', u.raw_user_meta_data ->> 'phone_number', u.phone, p.phone),
     u.created_at
   from auth.users as u
   left join public.profiles as p on p.id = u.id
