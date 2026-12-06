@@ -3850,6 +3850,10 @@ button.client-stat-card{font:inherit;cursor:pointer}
 @media(max-width:760px){.nav-display-controls{gap:5px;margin-inline-end:0}.nav-tool{min-height:34px;padding:0 8px;font-size:10px}.nav-tool svg{width:14px;height:14px}.nav-actions{gap:6px}.nav .brand{flex-shrink:0}}
 @media(max-width:390px){.nav-tool span{display:none}.nav-tool{width:35px;padding:0}}
 
+/* Keep the language menu above the admin dashboard content on mobile */
+.app:has(.account-dashboard) .nav{position:relative;z-index:500;overflow:visible}
+.app:has(.account-dashboard) .nav-display-controls,.app:has(.account-dashboard) .language-control-wrap{position:relative;z-index:501;overflow:visible}
+
 /* Premium bilingual language switcher */
 .language-control-wrap{position:relative;display:inline-flex;flex:0 0 auto}
 .nav-tool.language-trigger{min-width:112px;justify-content:center;gap:8px;padding-inline:11px;border-color:#c7a45c88;background:linear-gradient(135deg,#d4ad5c1c,#d4ad5c08);color:#f0d18b}
