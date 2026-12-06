@@ -1973,3 +1973,19 @@ button.client-stat-card:active{transform:scale(.985)}
   font-size:18px!important;
   line-height:1!important;
 }
+
+
+/* Keep the services-list toggle arrow beside its heading in RTL layout */
+.provider-catalog-unified .smm-service-heading-toggle{
+  justify-content:flex-start!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  gap:10px!important;
+  width:100%!important;
+  text-align:right!important;
+}
+.provider-catalog-unified .smm-service-heading-chevron{
+  flex:0 0 26px!important;
+  width:26px!important;height:26px!important;
+  margin:0!important;
+}
