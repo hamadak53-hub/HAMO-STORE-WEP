@@ -3240,3 +3240,60 @@ button.client-stat-card{font:inherit;cursor:pointer}
  .provider-catalog-unified .smm-category-logo::after,
  .provider-catalog-unified .smm-category-option-logo::after{animation:none;display:none}
 }
+
+
+/* Refined social banner and unified search-to-catalog layout */
+.home-social-banner{
+ min-height:116px!important;height:auto!important;margin:12px 0 16px!important;
+ padding:17px 20px!important;border-radius:20px!important;
+ border:1px solid rgba(225,184,99,.48)!important;
+ background:
+  radial-gradient(ellipse at 12% 50%,rgba(225,177,76,.2),transparent 42%),
+  linear-gradient(115deg,#111216 0%,#211b11 52%,#111216 100%)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06)!important;
+ gap:14px!important;
+}
+.home-social-banner>div:first-child{position:relative;z-index:1;gap:6px!important;min-width:0}
+.home-social-banner b{font-size:clamp(1.02rem,3.5vw,1.35rem)!important;line-height:1.4}
+.home-social-banner span{font-size:clamp(.72rem,2.5vw,.88rem)!important;line-height:1.7}
+.home-social-banner small{font-size:.76rem!important;color:#f0cf86!important}
+.home-social-orbit{flex:0 0 116px!important;width:116px!important;height:92px!important;transform:none!important}
+.home-social-orbit span{width:49px!important;height:49px!important;border-radius:15px!important;font-size:25px!important}
+.home-social-orbit span:nth-child(1){right:34px!important}
+.home-social-orbit span:nth-child(2){right:0!important}
+.home-social-orbit span:nth-child(3){left:0!important}
+.provider-catalog-unified{
+ padding:18px!important;border:1px solid rgba(218,181,103,.16)!important;
+ border-radius:20px!important;
+ background:linear-gradient(155deg,rgba(25,24,21,.96),rgba(13,14,17,.98))!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)!important;
+}
+.provider-catalog-unified .provider-catalog-head{margin-bottom:12px!important}
+.provider-catalog-unified .provider-catalog-head .eyebrow{font-size:.68rem!important;letter-spacing:.08em}
+.provider-catalog-unified .provider-catalog-head h3{margin:5px 0!important;font-size:clamp(1.15rem,4vw,1.55rem)!important;line-height:1.45}
+.provider-catalog-unified .provider-catalog-head p{margin:4px 0 0!important;font-size:.82rem!important;line-height:1.75!important;color:#aaa397!important}
+.provider-catalog-unified .compact-catalog-search{margin:0 0 14px!important}
+.provider-catalog-unified .compact-catalog-search .catalog-search{
+ min-height:54px!important;padding:0 16px!important;gap:12px!important;
+ border:1px solid rgba(218,181,103,.3)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#111216,#191a1e)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+}
+.provider-catalog-unified .compact-catalog-search .catalog-search>span{font-size:25px!important;color:#e7c276!important}
+.provider-catalog-unified .compact-catalog-search .catalog-search input{font-size:14px!important;min-height:50px!important}
+.provider-catalog-unified .smm-inline-order{gap:12px!important}
+@media(max-width:600px){
+ .home-social-banner{min-height:100px!important;padding:13px 12px!important;margin:9px 0 13px!important;border-radius:17px!important}
+ .home-social-orbit{flex-basis:86px!important;width:86px!important;height:76px!important;transform:scale(.86)!important;transform-origin:center left!important}
+ .home-social-orbit span{width:43px!important;height:43px!important;border-radius:13px!important}
+ .home-social-orbit span:nth-child(1){right:25px!important}
+ .home-social-banner>div:first-child{gap:4px!important}
+ .home-social-banner b{font-size:1rem!important}
+ .home-social-banner span{font-size:.7rem!important}
+ .home-social-banner small{font-size:.68rem!important}
+ .provider-catalog-unified{padding:13px!important;border-radius:17px!important}
+ .provider-catalog-unified .provider-catalog-head{margin-bottom:10px!important}
+ .provider-catalog-unified .provider-catalog-head p{font-size:.75rem!important}
+ .provider-catalog-unified .compact-catalog-search .catalog-search{min-height:49px!important}
+ .provider-catalog-unified .compact-catalog-search .catalog-search input{font-size:13px!important}
+}
