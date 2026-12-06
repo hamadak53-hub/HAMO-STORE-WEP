@@ -3975,3 +3975,9 @@ body:has(.app.theme-light){background:#f3f5f8!important}
   .nav>.brand .brand-mark{width:26px;height:26px;font-size:16px}
   .header-currency-menu{inset-inline-end:0;width:174px}
 }
+
+
+/* Currency dropdown: keep only the header menu visible; ignore legacy wallet popover markup */
+.currency-wallet-card .currency-menu-popover{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.header-currency-wrap:focus-within .header-currency-menu{display:grid}
+.header-currency-menu{overscroll-behavior:contain;touch-action:pan-y}
