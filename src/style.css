@@ -3467,3 +3467,67 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .home-currency-menu button i{font-style:normal!important;color:#17130b!important;background:linear-gradient(135deg,#f5dc9b,#c9953f)!important;border-radius:50%!important;width:20px!important;height:20px!important;display:grid!important;place-items:center!important;font-weight:900!important}
 .home-currency-menu button[aria-selected="true"],.home-currency-menu button:hover{background:linear-gradient(100deg,rgba(201,147,55,.18),rgba(201,147,55,.06))!important}
 @media(max-width:600px){.home-currency-menu{right:auto!important;left:0!important;width:min(250px,76vw)!important;max-height:48vh!important}}
+
+
+/* Mobile wallet card layout: prevent balance label and amount from colliding */
+@media(max-width:700px){
+  .home-wallet-card.currency-wallet-card{
+    display:grid!important;
+    grid-template-columns:58px minmax(92px,.82fr) minmax(0,1.18fr)!important;
+    grid-template-areas:"wallet-icon recharge balance"!important;
+    align-items:center!important;
+    gap:10px!important;
+    min-height:122px!important;
+    padding:14px 12px!important;
+    overflow:visible!important;
+  }
+  .home-wallet-card.currency-wallet-card>.currency-balance-trigger{
+    grid-area:balance!important;
+    width:100%!important;min-width:0!important;min-height:94px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:9px!important;padding:12px 8px!important;
+    border-radius:19px!important;
+    background:linear-gradient(120deg,#ffe28f,#dba43a)!important;
+    color:#261b0b!important;text-align:center!important;
+  }
+  .home-wallet-card.currency-wallet-card>.currency-balance-trigger small{
+    display:block!important;width:100%!important;
+    color:#76551e!important;font-size:clamp(10px,2.8vw,12px)!important;
+    line-height:1.5!important;white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  .home-wallet-card.currency-wallet-card>.currency-balance-trigger strong{
+    display:block!important;max-width:100%!important;
+    margin:0!important;color:#fff4d7!important;
+    font-size:clamp(17px,4.8vw,23px)!important;
+    line-height:1.25!important;white-space:normal!important;
+    overflow-wrap:anywhere!important;text-align:center!important;
+  }
+  .home-wallet-card.currency-wallet-card>button:not(.currency-balance-trigger){
+    grid-area:recharge!important;
+    justify-self:stretch!important;align-self:center!important;
+    min-width:0!important;min-height:54px!important;
+    padding:9px 5px!important;border-radius:16px!important;
+    font-size:clamp(11px,3vw,14px)!important;
+    white-space:normal!important;line-height:1.4!important;
+  }
+  .home-wallet-card.currency-wallet-card>.home-wallet-icon{
+    grid-area:wallet-icon!important;justify-self:center!important;
+    width:54px!important;height:54px!important;flex:none!important;
+  }
+  .home-wallet-card.currency-wallet-card>.currency-menu-popover{
+    top:calc(100% + 9px)!important;
+    right:50%!important;left:auto!important;
+    transform:translateX(50%)!important;
+    z-index:1000!important;
+  }
+}
+@media(max-width:370px){
+  .home-wallet-card.currency-wallet-card{
+    grid-template-columns:48px minmax(78px,.78fr) minmax(0,1.22fr)!important;
+    gap:7px!important;padding:11px 9px!important;
+  }
+  .home-wallet-card.currency-wallet-card>.home-wallet-icon{width:46px!important;height:46px!important}
+  .home-wallet-card.currency-wallet-card>.currency-balance-trigger{padding:10px 5px!important}
+}
