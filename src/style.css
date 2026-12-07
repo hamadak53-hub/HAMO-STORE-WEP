@@ -4289,3 +4289,33 @@ body:has(.app.theme-light){background:#f3f5f8!important}
   header.nav.wrap .nav-tool.language-trigger{width:58px!important;min-width:58px!important;max-width:58px!important;}
   header.nav.wrap>.nav-actions>.menu{flex-basis:38px!important;width:38px!important;min-width:38px!important;height:40px!important;}
 }
+
+
+/* Refined HAMO monogram: no crown, stronger metallic H */
+header.nav.wrap>.brand>.brand-mark:before{content:none!important;display:none!important;}
+header.nav.wrap>.brand>.brand-mark{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  color:#e8bd57!important;
+  background:linear-gradient(155deg,#fff0a8 4%,#e8bd57 28%,#a96b16 52%,#f9d978 72%,#b77a20 94%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-style:italic!important;
+  font-weight:900!important;
+  letter-spacing:-3px!important;
+  line-height:.95!important;
+  text-shadow:1px 1px 0 rgba(255,230,150,.22),2px 3px 0 rgba(105,64,10,.42),0 0 16px rgba(226,177,68,.3)!important;
+  transform:skewX(-5deg)!important;
+}
+@media(max-width:800px){
+  header.nav.wrap>.brand>.brand-mark{font-size:30px!important;}
+}
+@media(max-width:600px){
+  header.nav.wrap>.brand>.brand-mark{font-size:27px!important;letter-spacing:-2.5px!important;}
+}
+@media(max-width:390px){
+  header.nav.wrap>.brand>.brand-mark{font-size:24px!important;}
+}
