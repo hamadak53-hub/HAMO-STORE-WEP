@@ -58,7 +58,7 @@ async function requireAdmin(req) {
 
 async function requireUser(req) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { ok: false, status: 503, error: 'Backend authentication is not configured' };
-  const token = (req.headers.authorization || '').match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = (req.headers.authorization || '').match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) return { ok: false, status: 401, error: 'Authentication required' };
   try {
     const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
