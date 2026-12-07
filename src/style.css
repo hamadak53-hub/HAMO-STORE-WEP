@@ -4349,5 +4349,15 @@ header.nav.wrap>.brand>.brand-mark{
 .member-recent-orders{margin-top:20px}.member-recent-heading{margin-bottom:10px}.member-recent-heading h3{font-size:17px}.member-recent-heading button{border:0;background:transparent;color:#e0bd6b;font:700 11px 'Cairo',sans-serif}
 .member-recent-order{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;border-top:1px solid #ffffff12}.member-recent-order>div{display:grid;gap:5px;min-width:0}.member-recent-order strong{font-size:11px;color:#eee;overflow-wrap:anywhere}.member-recent-order small{font-size:9px;color:#858078}.member-recent-order>div:last-child{text-align:left;justify-items:end;flex:none}.member-recent-order>div>b{font-size:11px;color:#e7c16b}.member-order-status{font-size:9px;padding:3px 8px;border-radius:20px;background:#ffffff0c;color:#b8b2a5}.member-order-status.status-completed{color:#7bd8ad;background:#1b9b6520}.member-order-status.status-processing{color:#79d9e8;background:#20a8c21c}.member-order-status.status-rejected,.member-order-status.status-cancelled{color:#e99486;background:#b94d3c20}
 .member-empty{padding:18px 5px;color:#8e897e;font-size:11px}
+.member-dashboard-home .member-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:0}
+.member-dashboard-home .member-metric-card{min-height:174px;padding:16px;border-radius:20px;gap:9px}
+.member-dashboard-home .member-metric-card small{font-size:12px}
+.member-dashboard-home .member-metric-card strong{font-size:clamp(17px,4vw,23px)}
+.member-dashboard-home .member-metric-card>span:last-child{font-size:11px;line-height:1.7}
+.member-dashboard-home .member-metric-card.community{grid-column:1/-1}
+.member-dashboard-home .member-level-track{width:100%;height:8px;margin:2px 0;border-radius:20px;background:#ffffff18;overflow:hidden}
+.member-dashboard-home .member-level-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a77b35,#f0d17d);box-shadow:0 0 12px #d7ae5055}
+.member-dashboard-home .member-metric-card.completed>span:last-child{color:#e7c16b}
 @media(max-width:700px){.member-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.member-dashboard{padding:16px}.member-metric-card{padding:13px}}
+
 @media(max-width:390px){.member-dashboard-heading h3{font-size:19px}.member-tier-badge{font-size:10px;padding:7px 9px}.member-progress-bottom{align-items:flex-start;flex-direction:column;gap:4px}.member-recent-order strong{max-width:210px}}
