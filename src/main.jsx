@@ -481,7 +481,7 @@ async function loadRegisteredCustomers(){
   if(error){setRegisteredCustomersError('تعذر تحميل قائمة المسجلين: '+error.message);return;}
   setRegisteredCustomers(Array.isArray(data)?data:[]);
 }
-useEffect(()=>{if(isAdmin&&activeView==='admin'&&adminTab==='customers')loadRegisteredCustomers();},[isAdmin,activeView,adminTab,supabaseReady]);
+useEffect(()=>{if(isAdmin&&activeView==='admin')loadRegisteredCustomers();},[isAdmin,activeView,supabaseReady]);
 async function loadResellerApplications(){if(!isAdmin||!supabase)return;setResellerLoading(true);setResellerError('');const {data,error}=await supabase.functions.invoke('reseller-management',{body:{action:'admin_list'}});setResellerLoading(false);if(error||data?.error){setResellerError(data?.error||error?.message||'تعذر تحميل طلبات الموزعين.');return;}setResellerApplications(data?.applications||[]);}
 async function reviewResellerApplication(item,status){if(!isAdmin||!item?.id||!['approved','rejected'].includes(status))return;const actionLabel=status==='approved'?'اعتماد':'رفض';if(!window.confirm(`تأكيد ${actionLabel} طلب الموزع ${item.display_name}؟`))return;setResellerReviewingId(item.id);setResellerError('');const {data,error}=await supabase.functions.invoke('reseller-management',{body:{action:'admin_review',reseller_id:item.id,status}});setResellerReviewingId('');if(error||data?.error){setResellerError(data?.error||error?.message||'تعذرت مراجعة الطلب.');return;}await loadResellerApplications();}
 useEffect(()=>{if(isAdmin&&activeView==='admin'&&adminTab==='resellers')loadResellerApplications();},[isAdmin,activeView,adminTab,supabaseReady]);
