@@ -413,7 +413,7 @@ useEffect(() => {
   return () => listener.subscription.unsubscribe();
 }, [supabaseReady]);
 
-useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,order_number,service,package_name,price_label,status,created_at,quantity,provider,provider_service_id,provider_order_id,provider_status,provider_remains,provider_start_count,provider_submitted_at,automation_status,account_identifier').eq('user_id',user.id).or('provider.is.null,provider.neq.drd3m').order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh,supabaseReady]);
+useEffect(() => { if (!user || !supabase) { setMyOrders([]); setIsAdmin(false); return; } let active=true; setOrdersLoading(true); supabase.from('store_orders').select('id,order_number,service,package_name,price_label,status,created_at,quantity,provider,provider_service_id,provider_order_id,provider_status,provider_charge,provider_currency,provider_remains,provider_start_count,provider_checked_at,provider_submitted_at,automation_status,account_identifier').eq('user_id',user.id).or('provider.is.null,provider.neq.drd3m').order('created_at',{ascending:false}).limit(50).then(({data,error})=>{ if(active){ if(!error) setMyOrders(data||[]); else console.error('Customer orders load failed:',error); setOrdersLoading(false); }}); supabase.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>{if(active)setIsAdmin(Boolean(data));}); return ()=>{active=false}; },[user,ordersRefresh,supabaseReady]);
 useEffect(()=>{if(!isAdmin||!supabase)return;let active=true;setAdminLoading(true);supabase.from('store_orders').select('*').or('provider.is.null,provider.neq.drd3m').order('created_at',{ascending:false}).limit(200).then(({data,error})=>{if(active){if(!error)setAdminOrders(data||[]);setAdminLoading(false);}});return()=>{active=false};},[isAdmin,activeView,supabaseReady]);
 const PROVIDER_PAGE_SIZE=100;
 async function fetchInitialStoreServices(){const {data:storeRows,error:storeError}=await supabase.from('store_services').select('*').or('provider.is.null,provider.neq.drd3m').order('sort_order',{ascending:true});if(storeError)throw storeError;return {rows:storeRows||[],firstProviderCount:0};}
@@ -567,12 +567,34 @@ async function refreshMyOrders(){
   if(!supabase||!user)return;
   setOrdersRefresh(v=>v+1);
 }
+async function syncProviderOrder(item){
+  if(!item?.id||item.provider!=='smmfedex'||!item.provider_order_id||!user)return null;
+  const {data:sessionData}=await supabase.auth.getSession();
+  const token=sessionData?.session?.access_token;
+  if(!token)return null;
+  const response=await fetch('https://hamo-store-api.onrender.com/smmfedex/status',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({order_id:item.id})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result?.error||'تعذر تحديث حالة المورد');
+  setMyOrders(current=>current.map(row=>row.id===item.id?{...row,provider_status:result.status,provider_charge:result.charge==null?row.provider_charge:Number(result.charge),provider_currency:result.currency||row.provider_currency,provider_remains:result.remains==null?row.provider_remains:Number(result.remains),provider_start_count:result.start_count==null?row.provider_start_count:Number(result.start_count),provider_checked_at:result.checked_at}:row));
+  return result;
+}
 useEffect(()=>{
   if(!user||activeView!=='orders'||!supabase)return;
   let active=true;
   const timer=window.setTimeout(()=>{if(active)refreshMyOrders();},250);
   return()=>{active=false;window.clearTimeout(timer);};
 },[user,activeView,supabaseReady]);
+useEffect(()=>{
+  if(!user||activeView!=='orders'||!supabase)return;
+  let active=true;
+  const syncPending=async()=>{
+    const pending=myOrders.filter(item=>item.provider==='smmfedex'&&item.provider_order_id&&!['completed','complete','partial','cancelled','canceled','rejected','refunded'].includes(String(item.provider_status||'').toLowerCase()));
+    for(const item of pending){if(!active)break;try{await syncProviderOrder(item);}catch(error){console.warn('Supplier status refresh failed:',error.message);}}
+  };
+  syncPending();
+  const timer=window.setInterval(syncPending,45000);
+  return()=>{active=false;window.clearInterval(timer);};
+},[user,activeView,supabaseReady,myOrders.length]);
 useEffect(()=>{
   if(!user||!supabase||activeView!=='orders')return;
   const channel=supabase.channel('hamo-customer-orders-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'store_orders',filter:'user_id=eq.'+user.id},payload=>{
