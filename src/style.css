@@ -4328,3 +4328,27 @@ header.nav.wrap>.brand>.brand-mark{
 @media(max-width:640px){.guest-public-stats{grid-template-columns:1fr;gap:10px;margin:18px auto 24px}}
 
 .direct-order-quick-quantities{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}.direct-order-quick-quantities small{color:#aaa;margin-inline-end:4px}.direct-order-quick-quantities button{border:1px solid #c99b43;border-radius:8px;background:#d5a74612;color:#e8c477;padding:6px 12px;font-size:11px}.direct-order-quick-quantities button.active{background:linear-gradient(110deg,#f0cb70,#b98526);color:#17120a;font-weight:800}
+
+/* HAMO STORE member dashboard */
+.member-dashboard{margin:24px 0 18px;padding:22px;border:1px solid #c79b453d;border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#6f4d171c,transparent 42%),linear-gradient(145deg,#19160f,#10100f);box-shadow:0 18px 50px #0005}
+.member-dashboard-heading,.member-recent-heading,.member-progress-top,.member-progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.member-dashboard-heading>div>small,.member-recent-heading small{color:#c9a85c;font:800 10px Arial;letter-spacing:1.7px}
+.member-dashboard-heading h3,.member-recent-heading h3{margin:5px 0;font-size:22px}
+.member-dashboard-heading h3 em{font-style:normal;color:#e4bd62}
+.member-dashboard-heading p{margin:0;color:#888;font-size:12px}
+.member-tier-badge{padding:8px 13px;border:1px solid #d5ad5b66;border-radius:30px;color:#f0ce78;background:#d5ad5b13;font-size:12px;font-weight:800;white-space:nowrap}
+.member-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:20px}
+.member-metric-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:16px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(145deg,#201d17,#121211);overflow:hidden}
+.member-metric-card:before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#8a6428,#e7c16b)}
+.member-metric-card small{color:#aaa;font-size:11px}.member-metric-card strong{color:#f3d17c;font-size:clamp(16px,2vw,22px);overflow-wrap:anywhere}.member-metric-card>span:last-child{color:#858078;font-size:10px}
+.member-metric-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#d7ae5018;color:#e7c16b;font-size:19px}
+.member-metric-card button{padding:6px 10px;border:1px solid #d4aa4c66;border-radius:8px;background:#d7ae5015;color:#e7c16b;font:700 10px 'Cairo',sans-serif}
+.member-progress-card{margin-top:13px;padding:17px;border:1px solid #ffffff18;border-radius:15px;background:#ffffff05}
+.member-progress-top small{display:block;color:#999;font-size:10px}.member-progress-top strong{display:block;color:#f1d17e;font-size:16px;margin-top:3px}.member-progress-top>b{color:#c8a653;font-size:11px}
+.member-progress-track{height:9px;margin:15px 0 9px;border-radius:20px;background:#ffffff12;overflow:hidden}.member-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#9b702c,#f1d27e);box-shadow:0 0 14px #d7ae5055;transition:width .3s}
+.member-progress-bottom{color:#8e897e;font-size:10px}.member-progress-bottom strong{color:#d9b968}
+.member-recent-orders{margin-top:20px}.member-recent-heading{margin-bottom:10px}.member-recent-heading h3{font-size:17px}.member-recent-heading button{border:0;background:transparent;color:#e0bd6b;font:700 11px 'Cairo',sans-serif}
+.member-recent-order{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;border-top:1px solid #ffffff12}.member-recent-order>div{display:grid;gap:5px;min-width:0}.member-recent-order strong{font-size:11px;color:#eee;overflow-wrap:anywhere}.member-recent-order small{font-size:9px;color:#858078}.member-recent-order>div:last-child{text-align:left;justify-items:end;flex:none}.member-recent-order>div>b{font-size:11px;color:#e7c16b}.member-order-status{font-size:9px;padding:3px 8px;border-radius:20px;background:#ffffff0c;color:#b8b2a5}.member-order-status.status-completed{color:#7bd8ad;background:#1b9b6520}.member-order-status.status-processing{color:#79d9e8;background:#20a8c21c}.member-order-status.status-rejected,.member-order-status.status-cancelled{color:#e99486;background:#b94d3c20}
+.member-empty{padding:18px 5px;color:#8e897e;font-size:11px}
+@media(max-width:700px){.member-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.member-dashboard{padding:16px}.member-metric-card{padding:13px}}
+@media(max-width:390px){.member-dashboard-heading h3{font-size:19px}.member-tier-badge{font-size:10px;padding:7px 9px}.member-progress-bottom{align-items:flex-start;flex-direction:column;gap:4px}.member-recent-order strong{max-width:210px}}
