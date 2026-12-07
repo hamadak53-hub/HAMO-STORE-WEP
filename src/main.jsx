@@ -422,27 +422,17 @@ useEffect(() => {
   if (!supabaseReady) return;
   if (!isSupabaseConfigured || !supabase) { setAuthResolved(true); return; }
   let active=true;
-  let restored=false;
   const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
     if(!active)return;
-    // INITIAL_SESSION may arrive while storage restoration is still resolving.
-    // Let getSession() decide the initial state; only react to real auth changes here.
-    if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED'||event==='PASSWORD_RECOVERY'){
+    // INITIAL_SESSION is emitted after Supabase has restored storage and processed
+    // any OAuth callback URL. Treat it as the single source of truth on page load.
+    if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED'||event==='PASSWORD_RECOVERY'){
       setUser(session?.user ?? null);
       setAuthResolved(true);
     } else if(event==='SIGNED_OUT'){
       setUser(null);
       setAuthResolved(true);
     }
-  });
-  supabase.auth.getSession().then(({ data, error }) => {
-    if(!active||restored)return;
-    restored=true;
-    if(error) console.error('Supabase session restore failed:',error);
-    setUser(data?.session?.user ?? null);
-    setAuthResolved(true);
-  }).catch(error=>{
-    if(active&&!restored){restored=true;console.error('Supabase session restore failed:',error);setAuthResolved(true);}
   });
   return () => { active=false; listener.subscription.unsubscribe(); };
 }, [supabaseReady]);
