@@ -406,7 +406,7 @@ const totalCustomerSpend=myOrders.filter(item=>item.status==='completed').reduce
 const memberTiers=[{name:'عضو جديد',min:0,next:1000},{name:'برونزي',min:1000,next:5000},{name:'فضي',min:5000,next:15000},{name:'ذهبي',min:15000,next:30000},{name:'VIP',min:30000,next:null}];
 const memberTier=[...memberTiers].reverse().find(tier=>totalCustomerSpend>=tier.min)||memberTiers[0];
 const nextMemberTier=memberTiers[memberTiers.indexOf(memberTier)+1]||null;
-const memberDiscountRate=totalCustomerSpend>=30000?5:totalCustomerSpend>=15000?3:totalCustomerSpend>=5000?2:totalCustomerSpend>=1000?1:0;
+const memberDiscountRate=totalCustomerSpend>=30000?2:totalCustomerSpend>=15000?1.5:totalCustomerSpend>=5000?1:totalCustomerSpend>=1000?0.5:0;
 const memberProgress=nextMemberTier?Math.min(100,Math.max(0,((totalCustomerSpend-memberTier.min)/(nextMemberTier.min-memberTier.min))*100)):100;
 const recentCustomerOrders=myOrders.slice(0,3);
 const adminCustomers=Object.values(adminOrders.reduce((groups,row)=>{const key=String(row.user_id||row.customer_phone||row.customer_name||row.id);if(!groups[key])groups[key]={key,user_id:row.user_id,name:row.customer_name||'عميل بدون اسم',phone:row.customer_phone||'—',orders:[]};groups[key].orders.push(row);return groups;},{})).sort((a,b)=>b.orders.length-a.orders.length);
