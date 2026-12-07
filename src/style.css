@@ -3905,6 +3905,7 @@ body:has(.app.theme-light){background:#f3f5f8!important}
 .app.theme-light main :is(.guest-eyebrow,.eyebrow,.guest-popular-head em,.hero h1 em,h2 em){color:#986c1e!important}
 
 /* Live registered-customer counter */
+.guest-public-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,1160px);margin:24px auto 30px;align-items:stretch}.guest-public-stats .guest-member-count{width:100%;margin:0}.guest-order-count .guest-member-count-icon{color:#e5bd68}
 .guest-member-count{position:relative;display:flex;align-items:center;gap:16px;width:min(100%,560px);margin:24px auto 30px;padding:17px 20px;border:1px solid rgba(233,189,89,.27);border-radius:19px;background:linear-gradient(115deg,rgba(233,189,89,.10),rgba(255,255,255,.025));box-shadow:0 14px 36px rgba(0,0,0,.13);overflow:hidden}
 .guest-member-count:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#f4d991,#b77d25)}
 .guest-member-count-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;color:#f2ce7c;background:rgba(233,189,89,.13);border:1px solid rgba(233,189,89,.22)}
@@ -4323,3 +4324,5 @@ header.nav.wrap>.brand>.brand-mark{
 @media(max-width:390px){
   header.nav.wrap>.brand>.brand-mark{font-size:24px!important;}
 }
+
+@media(max-width:640px){.guest-public-stats{grid-template-columns:1fr;gap:10px;margin:18px auto 24px}}
