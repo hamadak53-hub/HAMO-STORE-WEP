@@ -521,7 +521,7 @@ async function submitOrder(e, orderOverride=null, formOverride=null, couponOverr
   const saved=savedRows?.[0];
   let publicOrderNumber=null;
   if(saved?.order_id){const {data:numberRow,error:numberError}=await supabase.from('store_orders').select('order_number').eq('id',saved.order_id).single();if(numberError)console.error('Public order number lookup failed:',numberError);else publicOrderNumber=numberRow?.order_number??null;}
-  if(error||!saved){setOrderSaving(false);console.error('HAMO STORE order save failed:',error);setOrderError(error?.message?.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل حفظ الطلبات والكوبونات.':error?.message||'تعذر حفظ الطلب. حاول مرة أخرى.');return;}
+  if(error||!saved){setOrderSaving(false);console.error('HAMO STORE order save failed:',error);const errorMessage=String(error?.message||'');const balanceMatch=errorMessage.match(/insufficient wallet balance:\s*required\s*([0-9.]+),\s*available\s*([0-9.]+)/i);if(balanceMatch){const required=Number(balanceMatch[1]);const available=Number(balanceMatch[2]);const missing=Math.max(0,required-available);showProviderOrderError('balance',`الرصيد غير كافٍ — رصيدك الحالي ${available.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} جنيه، تكلفة الطلب ${required.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} جنيه، والمبلغ الناقص ${missing.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} جنيه. اشحن رصيدك ثم حاول مرة أخرى.`);return;}setOrderError(errorMessage.includes('function')?'شغّل تحديث قاعدة البيانات 010 لتفعيل حفظ الطلبات والكوبونات.':errorMessage||'تعذر حفظ الطلب. حاول مرة أخرى.');return;}
   let providerSubmission=null;
   if(activeOrder.provider==='smmfedex'){
     try{
