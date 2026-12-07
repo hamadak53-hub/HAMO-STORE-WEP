@@ -4326,3 +4326,5 @@ header.nav.wrap>.brand>.brand-mark{
 }
 
 @media(max-width:640px){.guest-public-stats{grid-template-columns:1fr;gap:10px;margin:18px auto 24px}}
+
+.direct-order-quick-quantities{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}.direct-order-quick-quantities small{color:#aaa;margin-inline-end:4px}.direct-order-quick-quantities button{border:1px solid #c99b43;border-radius:8px;background:#d5a74612;color:#e8c477;padding:6px 12px;font-size:11px}.direct-order-quick-quantities button.active{background:linear-gradient(110deg,#f0cb70,#b98526);color:#17120a;font-weight:800}
