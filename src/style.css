@@ -4181,3 +4181,30 @@ body:has(.app.theme-light){background:#f3f5f8!important}
  color:#e8bd70!important;
  font-size:14px!important;
 }
+
+
+/* HAMO STORE header identity refresh: crowned H above the wordmark, anchored left */
+@media(min-width:0px){
+  .nav{direction:ltr;}
+  .nav>.brand{direction:ltr;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-right:auto;margin-left:0;text-align:center;line-height:1;}
+  .nav>.brand>.brand-mark{position:relative;width:auto;height:auto;min-width:0;min-height:0;padding:0 5px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#e7b94e;font-family:Arial,sans-serif;font-size:39px;font-weight:1000;font-style:italic;line-height:.95;letter-spacing:-4px;text-shadow:0 2px 0 #6f4710,0 0 14px rgba(226,177,68,.38);}
+  .nav>.brand>.brand-mark:before{content:'♛';position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:15px;line-height:1;letter-spacing:0;color:#f0ca70;text-shadow:0 1px 0 #70480f,0 0 8px rgba(226,177,68,.45);}
+  .nav>.brand>.brand-wordmark{display:block;font-size:13px;font-weight:900;letter-spacing:.35px;white-space:nowrap;color:#f5f1e8;}
+  .nav>.brand>.brand-wordmark>b{color:#e2b34c;}
+  .nav>.brand>.brand-wordmark>small{display:block;margin-top:4px;color:#c9b98f;font:7px Arial,sans-serif;letter-spacing:1.7px;white-space:nowrap;}
+  .nav-actions{direction:ltr;}
+}
+@media(max-width:800px){
+  .nav{gap:8px;}
+  .nav>.brand{min-width:105px;}
+  .nav>.brand>.brand-mark{font-size:31px;}
+  .nav>.brand>.brand-mark:before{top:-12px;font-size:12px;}
+  .nav>.brand>.brand-wordmark{font-size:11px;}
+  .nav>.brand>.brand-wordmark>small{font-size:6px;letter-spacing:1.2px;}
+}
+@media(max-width:390px){
+  .nav>.brand{min-width:94px;}
+  .nav>.brand>.brand-mark{font-size:27px;}
+  .nav>.brand>.brand-wordmark{font-size:10px;}
+  .nav>.brand>.brand-wordmark>small{font-size:5px;letter-spacing:1px;}
+}
