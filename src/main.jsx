@@ -750,7 +750,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 </section>
 <div className="home-redesign-top"><div><span className="home-crown">♛</span><div><b>HAMO STORE</b><small>خدمات السوشيال ميديا والشحن</small></div></div><span className="home-notice">♢</span></div>
 
-<div className="home-wallet-card currency-wallet-card"><button type="button" className="currency-balance-trigger" onClick={()=>user?setCurrencyMenuOpen(true):setAuthOpen(true)} aria-expanded={currencyMenuOpen}><small>رصيدك الحالي · اضغط لتغيير العملة</small><strong>{user?formatDisplayMoney(walletBalance):'سجّل دخولك لمتابعة رصيدك'}</strong></button><button type="button" onClick={()=>{if(!user){setAuthOpen(true);return;}setActiveView('wallet');window.setTimeout(()=>document.querySelector('.wallet-top-balance')?.scrollIntoView({behavior:'smooth',block:'start'}),120);}}>＋ شحن الرصيد</button><span className="home-wallet-icon"><Wallet size={25}/></span></div>
+
 {user&&<section className="member-dashboard member-dashboard-home">
 <div className="member-dashboard-heading"><div><small>HAMO STORE · MEMBER DASHBOARD</small><h3>ملخص <em>حسابك</em></h3><p>رصيدك ومشترياتك ونشاطك في مكان واحد</p></div><span className="member-tier-badge">✦ {memberTier?.name||'عضو جديد'}</span></div>
 <div className="member-metrics-grid">
