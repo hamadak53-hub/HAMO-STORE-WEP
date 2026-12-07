@@ -84,6 +84,10 @@
 .package-order,.service-order{font-family:'Cairo',sans-serif;cursor:pointer;background:transparent}
 .service-order{display:flex;align-items:center;gap:8px;color:#d9b45d;font-size:11px;margin-top:15px;border:0;padding:0;font-weight:700}
 .order-backdrop{position:fixed;inset:0;z-index:80;background:#000d;backdrop-filter:blur(7px);display:grid;place-items:center;padding:14px;overflow-y:auto}
+.order-success-page{z-index:9999;display:block;place-items:initial;padding:0;background:radial-gradient(ellipse at 50% 0%,#3a2a12 0%,#100e0b 42%,#050505 100%);backdrop-filter:none;overscroll-behavior:contain;}
+.order-success-page>section{box-sizing:border-box;}
+.order-success-page .order-submit{max-width:100%;}
+@media(max-width:600px){.order-success-page{padding:0}.order-success-page>section{padding:28px 18px 105px!important;}}
 .order-modal{position:relative;width:min(460px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;background:linear-gradient(145deg,#201c14,#0d0d0c);border:1px solid #d6ac4c66;border-radius:19px;padding:27px;box-shadow:0 24px 90px #000c}
 .order-close{position:absolute;left:15px;top:12px;border:0;background:none;color:#aaa;font-size:27px;cursor:pointer}
 .order-modal h2{font-size:24px;margin:6px 0 8px}
