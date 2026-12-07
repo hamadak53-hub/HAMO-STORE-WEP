@@ -88,7 +88,6 @@ export default function AdminPanel({
   saveUsdRate,
   serviceForm,
   serviceSaving,
-  servicesData,
   smmFedexData,
   smmFedexLoading,
   smmFedexError,
