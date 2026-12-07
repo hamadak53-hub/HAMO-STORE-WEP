@@ -4217,3 +4217,27 @@ body:has(.app.theme-light){background:#f3f5f8!important}
   header.nav.wrap>.nav-actions{order:1!important;margin-left:auto!important;direction:rtl!important;flex:0 0 auto!important;}
   header.nav.wrap>.nav-actions>.nav-display-controls{direction:rtl!important;}
 }
+
+
+/* Mobile header fit: keep all controls and the menu inside the viewport */
+@media(max-width:800px){
+  header.nav.wrap{width:calc(100% - 24px)!important;padding-inline:0!important;gap:8px!important;overflow:visible!important;}
+  header.nav.wrap>.brand{width:128px!important;min-width:128px!important;max-width:128px!important;}
+  header.nav.wrap>.nav-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important;max-width:calc(100% - 136px)!important;flex:1 1 auto!important;overflow:visible!important;}
+  header.nav.wrap>.nav-actions>.nav-display-controls{display:flex!important;align-items:center!important;gap:4px!important;min-width:0!important;flex:0 1 auto!important;}
+  header.nav.wrap .nav-tool{min-height:36px!important;padding-inline:7px!important;}
+  header.nav.wrap .nav-tool.language-trigger{width:58px!important;min-width:58px!important;max-width:58px!important;gap:4px!important;}
+  header.nav.wrap .language-trigger-name{display:none!important;}
+  header.nav.wrap .language-trigger-code{display:inline-flex!important;}
+  header.nav.wrap .header-currency-trigger{min-width:68px!important;width:68px!important;gap:4px!important;}
+  header.nav.wrap .nav-display-controls>.nav-tool:last-child{width:36px!important;min-width:36px!important;padding:0!important;}
+  header.nav.wrap>.nav-actions>.menu{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;border:1px solid rgba(215,183,119,.5)!important;border-radius:11px!important;color:#e9cf91!important;background:rgba(215,183,119,.08)!important;}
+  header.nav.wrap>.nav-actions>.menu svg{width:21px!important;height:21px!important;}
+}
+@media(max-width:390px){
+  header.nav.wrap>.brand{width:112px!important;min-width:112px!important;max-width:112px!important;}
+  header.nav.wrap>.nav-actions{max-width:calc(100% - 120px)!important;gap:3px!important;}
+  header.nav.wrap .nav-tool.language-trigger{width:52px!important;min-width:52px!important;max-width:52px!important;}
+  header.nav.wrap .header-currency-trigger{width:62px!important;min-width:62px!important;}
+  header.nav.wrap>.nav-actions>.menu{flex-basis:34px!important;width:34px!important;min-width:34px!important;height:36px!important;}
+}
