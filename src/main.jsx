@@ -581,6 +581,23 @@ async function syncProviderOrder(item){
   return result;
 }
 useEffect(()=>{
+  if(!orderSuccess)return;
+  const scrollSuccessToTop=()=>{
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+    const success=document.querySelector('.order-success-page');
+    let parent=success?.parentElement;
+    while(parent){
+      if(parent.scrollHeight>parent.clientHeight+4)parent.scrollTop=0;
+      parent=parent.parentElement;
+    }
+    if(success)success.scrollTop=0;
+  };
+  const frame=requestAnimationFrame(scrollSuccessToTop);
+  return()=>cancelAnimationFrame(frame);
+},[orderSuccess]);
+useEffect(()=>{
   if(!user||activeView!=='orders'||!supabase)return;
   let active=true;
   const timer=window.setTimeout(()=>{if(active)refreshMyOrders();},250);
