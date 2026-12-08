@@ -299,7 +299,7 @@ const [couponQuote,setCouponQuote]=useState(null);
 const [couponChecking,setCouponChecking]=useState(false);
 const [isAdmin, setIsAdmin] = useState(false);
 const [adminRole,setAdminRole]=useState(null);
-const adminRoleLabel=adminRole==='manager'?'مدير':adminRole==='moderator'?'مشرف':'إدارة';
+const adminRoleLabel=adminRole==='manager'?'مدير':adminRole==='deputy_manager'?'نائب مدير':adminRole==='moderator'?'مشرف':'إدارة';
 const [adminOrders, setAdminOrders] = useState([]);
 const [directOrderForm,setDirectOrderForm]=useState({serviceId:'',link:'',quantity:'100'});
 const [directOrderSaving,setDirectOrderSaving]=useState(false);
