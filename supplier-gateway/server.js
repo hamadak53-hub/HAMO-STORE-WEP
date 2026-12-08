@@ -321,13 +321,37 @@ const server = http.createServer(async (req, res) => {
   }
 
 
-  if (!API_KEY) return send(res, 503, { error: 'Supplier API key is not configured' });
   const match = pathname.match(/^\/(balance|services|orders\/([A-Za-z0-9_-]+))$/);
   if (!match) return send(res, 404, { error: 'Not found' });
 
   const auth = await requireAdmin(req);
   if (!auth.ok) return send(res, auth.status, { error: auth.error });
 
+  // SMMFedex v2 balance endpoint: POST /api/v2 with action=balance.
+  // Keep the provider key server-side and use the same v2 credentials as catalog sync.
+  if (match[1] === 'balance') {
+    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح SMMFedex v2 غير مضبوط في Render (SMMFEDEX_V2_API_KEY).' });
+    try {
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'balance' });
+      const upstream = await fetch(SOCIAL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout(20000)
+      });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 500) }; }
+      if (!upstream.ok || data?.error || data?.balance == null || !Number.isFinite(Number(data.balance))) {
+        return send(res, 502, { error: 'تعذر قراءة رصيد SMMFedex.', details: data?.error || data?.message || 'استجابة رصيد غير صالحة.' });
+      }
+      return send(res, 200, { balance: String(data.balance), currency: String(data.currency || 'USD') });
+    } catch {
+      return send(res, 502, { error: 'انتهت مهلة الاتصال بخدمة رصيد SMMFedex.' });
+    }
+  }
+
+  if (!API_KEY) return send(res, 503, { error: 'Supplier API key is not configured' });
   try {
     const upstream = await fetch(`${BASE_URL}/${match[1]}`, {
       method: 'GET',
