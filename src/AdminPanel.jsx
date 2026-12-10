@@ -8,9 +8,10 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportMissingSocial,onImp
   const [categoryOverrides,setCategoryOverrides]=React.useState({});
   React.useEffect(()=>setMargin(String(marginPercent??'10')),[marginPercent]);
   const missingSocial=data?.comparison?.missingSocial||[];
-  const categoryOptions=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube'],['telegram','Telegram'],['x','X / Twitter'],['snapchat','Snapchat'],['linkedin','LinkedIn'],['kwai','Kwai'],['kick','Kick'],['google-reviews','تقييمات Google'],['whatsapp','WhatsApp'],['discord','Discord'],['gaming','الألعاب']];
+  const categoryOptions=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube'],['telegram','Telegram'],['x','X / Twitter'],['snapchat','Snapchat'],['linkedin','LinkedIn'],['kwai','Kwai'],['kick','Kick'],['google-reviews','تقييمات Google'],['whatsapp','WhatsApp'],['discord','Discord'],['gaming','الألعاب'],['subscriptions','الاشتراكات']];
   const classify=item=>{
     const raw=[item?.name,item?.category,item?.platform,item?.type,item?.description,item?.service_type].filter(Boolean).join(' ').toLowerCase().replace(/[أإآ]/g,'ا');
+    if(/canva|chatgpt|openai|spotify|netflix|youtube\\s?premium|youtube premium|microsoft 365|office 365|google one|shahid|osn|disney|crunchyroll|subscription|اشتراك|اشتراكات|بريميوم|premium/.test(raw))return 'subscriptions';
     if(/kick\\.com|\\bkick\\b|كيك/.test(raw))return 'kick';
     
     if(/pubg|ببجي|free fire|فري فاير|cod mobile|call of duty|gaming|game top.?up|uc\b|يوسي|شحن العاب/.test(raw))return 'gaming';
