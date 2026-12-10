@@ -37,7 +37,7 @@ const providerPlatforms = [
  {value:'vk',label:'VK',logo:'vk'},
  {value:'vimeo',label:'Vimeo',logo:'vimeo'},
  {value:'line',label:'LINE',logo:'line'},
- {value:'social',label:'منصات أخرى',logo:'layers'}
+ {value:'social',label:'الاشتراكات',logo:'layers'}
 ];
 const providerLogoColors={tiktok:"ffffff",instagram:"E4405F",youtube:"FF0033",facebook:"0866FF",telegram:"26A5E4",x:"ffffff",snapchat:"FFFC00",linkedin:"0A66C2",kwai:"FF6A00",google:"4285F4",whatsapp:"25D366",discord:"5865F2",reddit:"FF4500",spotify:"1DB954",pinterest:"E60023",twitch:"9146FF",kick:"53FC18",soundcloud:"FF5500",tumblr:"35465C",vk:"0077FF",vimeo:"1AB7EA",line:"00C300"};
 function providerPlatformLogo(platform){
