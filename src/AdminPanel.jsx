@@ -8,7 +8,7 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportMissingSocial,onImp
   const [categoryOverrides,setCategoryOverrides]=React.useState({});
   React.useEffect(()=>setMargin(String(marginPercent??'10')),[marginPercent]);
   const missingSocial=data?.comparison?.missingSocial||[];
-  const categoryOptions=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube'],['telegram','Telegram'],['x','X / Twitter'],['snapchat','Snapchat'],['linkedin','LinkedIn'],['kwai','Kwai'],['kick','Kick'],['google-reviews','تقييمات Google'],['whatsapp','WhatsApp'],['discord','Discord'],['gaming','الألعاب'],['subscriptions','الاشتراكات'],['other','أخرى']];
+  const categoryOptions=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube'],['telegram','Telegram'],['x','X / Twitter'],['snapchat','Snapchat'],['linkedin','LinkedIn'],['kwai','Kwai'],['kick','Kick'],['google-reviews','تقييمات Google'],['whatsapp','WhatsApp'],['discord','Discord'],['gaming','الألعاب'],['subscriptions','الاشتراكات']];
   const classify=item=>{
     const raw=[item?.name,item?.category,item?.platform,item?.type,item?.description,item?.service_type].filter(Boolean).join(' ').toLowerCase().replace(/[أإآ]/g,'ا');
     if(/kick\\.com|\\bkick\\b|كيك/.test(raw))return 'kick';
@@ -26,7 +26,7 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportMissingSocial,onImp
     if(/snapchat|سناب/.test(raw))return 'snapchat';
     if(/whatsapp|واتساب/.test(raw))return 'whatsapp';
     if(/discord|ديسكورد/.test(raw))return 'discord';
-    return 'other';
+    return 'subscriptions';
   };
   const source=data?.allServices||[];
   const storedIds=new Set((data?.comparison?.storedIds||[]).map(String));
