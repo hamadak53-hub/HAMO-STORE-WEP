@@ -267,6 +267,27 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  const descriptionMatch = pathname.match(/^\/smmfedex\/service-description\/(\d+)$/);
+  if (descriptionMatch) {
+    if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    const serviceId = descriptionMatch[1];
+    try {
+      const upstream = await fetch('https://smmfedex.com/services/get-service-description/' + encodeURIComponent(serviceId), {
+        method: 'GET',
+        headers: { 'x-requested-with': 'XMLHttpRequest', Accept: 'application/json, text/plain, */*' },
+        signal: AbortSignal.timeout(15000)
+      });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { description: raw }; }
+      if (!upstream.ok) return send(res, upstream.status, { error: 'تعذر جلب وصف الخدمة من SMMFedEx.' });
+      return send(res, 200, { service_id: serviceId, data });
+    } catch {
+      return send(res, 502, { error: 'انتهت مهلة الاتصال بوصف الخدمة من SMMFedEx.' });
+    }
+  }
   if (pathname === '/social-services') {
     const auth = await requireAdmin(req);
     if (!auth.ok) return send(res, auth.status, { error: auth.error });
