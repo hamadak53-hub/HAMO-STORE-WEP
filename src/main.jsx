@@ -53,52 +53,7 @@ function getSubscriptionLogo(item){
  return found?'https://cdn.simpleicons.org/'+found[1]+'/'+found[2]:null;
 }
 function getProviderServiceDescription(item){
- const supplied=cleanProviderDescription(item?.provider_description||'').trim();
- if(supplied)return supplied;
- const name=String(item?.name||item?.package_name||'الخدمة').trim();
- const platform=providerPlatforms.find(x=>x.value===getProviderPlatform(item))?.label||'المنصة';
- const group=getProviderServiceGroup(item);
- const descriptions={
-  'likes-mix':'خدمة زيادة الإعجابات على محتوى '+platform+' من مصادر متنوعة. أرسل رابط المنشور وحدد الكمية المطلوبة.',
-  'likes-refill':'خدمة زيادة الإعجابات على محتوى '+platform+' مع خاصية تعويض مذكورة من المورد. أرسل رابط المنشور وحدد الكمية. تفاصيل مدة التعويض وشروطه تعتمد على بيانات المورد.',
-  'likes-cancel':'خدمة زيادة الإعجابات على محتوى '+platform+' مع إمكانية الإلغاء إذا كانت الخاصية مفعّلة لدى المورد. أرسل رابط المنشور والكمية.',
-  'likes-country':'خدمة إعجابات مستهدفة حسب الدولة على '+platform+'. راجع اسم الدولة المحددة في اسم الخدمة قبل الطلب، ثم أرسل رابط المنشور والكمية.',
-  'likes':'خدمة زيادة الإعجابات على محتوى '+platform+'. أرسل رابط المنشور أو المحتوى المطلوب وحدد الكمية.',
-  'reactions':'خدمة إضافة تفاعلات على محتوى '+platform+'. أرسل رابط المنشور أو المحتوى وحدد الكمية المطلوبة.',
-  'followers-mix':'خدمة زيادة متابعين '+platform+' من مصادر متنوعة. أرسل رابط الحساب وحدد العدد المطلوب.',
-  'followers-refill':'خدمة زيادة متابعين '+platform+' مع خاصية تعويض مذكورة من المورد. أرسل رابط الحساب والكمية، وتُطبق شروط ومدة التعويض الخاصة بالمورد.',
-  'followers-cancel':'خدمة زيادة متابعين '+platform+' مع إمكانية الإلغاء إذا كانت الخاصية متاحة لدى المورد. أرسل رابط الحساب والكمية.',
-  'followers-country':'خدمة متابعين مستهدفين حسب الدولة على '+platform+'. تأكد من الدولة الموضحة في اسم الخدمة، ثم أرسل رابط الحساب والكمية.',
-  'followers-stable':'خدمة زيادة متابعين '+platform+' موصوفة من المورد بأنها ثابتة أو دائمة. أرسل رابط الحساب وحدد العدد.',
-  'followers':'خدمة زيادة متابعين '+platform+'. أرسل رابط الحساب أو اسم المستخدم حسب متطلبات الخدمة وحدد العدد المطلوب.',
-  'members':'خدمة زيادة أعضاء أو مشتركين '+platform+'. أرسل رابط المجموعة أو القناة وتأكد من إمكانية الوصول إليها قبل الطلب.',
-  'subscribers':'خدمة زيادة مشتركي '+platform+'. أرسل رابط القناة أو الحساب وحدد العدد المطلوب.',
-  'comments-likes':'خدمة زيادة الإعجابات على التعليقات في '+platform+'. أرسل رابط المحتوى أو التعليق المطلوب وفق صيغة الرابط المقبولة.',
-  'comments':'خدمة إضافة تعليقات على محتوى '+platform+'. راجع نوع التعليقات الموضح في اسم الخدمة، ثم أرسل رابط المحتوى والكمية.',
-  'shares':'خدمة زيادة المشاركات أو إعادة النشر على '+platform+'. أرسل رابط المحتوى وحدد العدد المطلوب.',
-  'saves':'خدمة زيادة مرات الحفظ أو الإضافة للمفضلة على '+platform+'. أرسل رابط المحتوى وحدد الكمية.',
-  'stories':'خدمة تفاعل أو مشاهدات القصص على '+platform+'. أرسل رابط/بيانات القصة بالطريقة التي تقبلها الخدمة.',
-  'live':'خدمة مشاهدات البث المباشر على '+platform+'. أرسل رابط البث أثناء توفره وحدد الكمية.',
-  'watchtime':'خدمة وقت مشاهدة أو ساعات مشاهدة على '+platform+'. راجع الوحدة والحدود في تفاصيل الخدمة قبل الطلب.',
-  'views-country':'خدمة مشاهدات مستهدفة حسب الدولة على '+platform+'. راجع الدولة المحددة في اسم الخدمة، ثم أرسل رابط المحتوى والكمية.',
-  'views':'خدمة زيادة مشاهدات محتوى '+platform+'. أرسل رابط الفيديو أو المنشور وحدد العدد المطلوب.',
-  'votes':'خدمة تصويت أو استطلاعات على '+platform+'. أرسل رابط الاستطلاع وحدد عدد الأصوات المطلوبة.',
-  'downloads':'خدمة تنزيلات أو تثبيتات مرتبطة بـ '+platform+'. راجع نوع العنصر المطلوب في اسم الخدمة ثم أرسل رابطه والكمية.',
-  'battle':'خدمة نقاط PK أو دعم معارك البث على '+platform+'. راجع تفاصيل الخدمة وطريقة إدخال بيانات البث قبل الطلب.',
-  'other':'خدمة '+name+' على '+platform+'. راجع اسم الخدمة وحدودها قبل الطلب، وأدخل الرابط أو البيانات المطلوبة بدقة.'
- };
- if(group==='other'&&getProviderPlatform(item)==='subscriptions'){
-  const duration=(name.match(/(?:لمدة|مدة)\\s*[^\\]]+|\\d+\\s*(?:يوم|أيام|شهر|شهور|سنة|سنين|year|month|day)s?/i)||[])[0];
-  return 'اشتراك رقمي '+name+'. راجع نوع الاشتراك والمدة الموضحة في اسم الخدمة قبل الطلب، وتأكد من صحة بيانات التفعيل المطلوبة.';
- }
- let description=descriptions[group]||descriptions.other;
- const limits=[];
- if(Number(item?.provider_min)>0)limits.push('أقل كمية '+Number(item.provider_min).toLocaleString('en-US'));
- if(Number(item?.provider_max)>0)limits.push('أقصى كمية '+Number(item.provider_max).toLocaleString('en-US'));
- if(item?.provider_refill===true)limits.push('خاصية التعويض متاحة حسب شروط المورد');
- if(item?.provider_cancel===true)limits.push('الإلغاء متاح حسب شروط المورد');
- if(limits.length)description+=' '+limits.join(' · ')+'.';
- return description;
+ return String(item?.provider_description??'').trim();
 }
 function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
 const providerServiceGroups=[
