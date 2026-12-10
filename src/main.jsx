@@ -121,7 +121,7 @@ function getProviderPlatform(item){
  const raw=String(item?.category||'').toLowerCase();
  const t=((item?.name||'')+' '+(item?.package_name||'')+' '+(item?.description||'')+' '+(item?.provider_category||'')+' '+(item?.provider_description||'')).toLowerCase().replace(/[أإآ]/g,'ا');
  if(raw==='tiktok'||/tiktok|تيك.?توك/.test(t))return 'tiktok';
- if(raw==='linkedin'||/linkedin|لينكد.?إن/.test(t))return 'linkedin';
+ if(raw==='linkedin'||/linkedin|لينكد.{0,2}ن/.test(t))return 'linkedin';
  if(raw==='kwai'||/kwai|كواي/.test(t))return 'kwai';
  if(['google-reviews','google_reviews','google reviews'].includes(raw)||/google.{0,12}(reviews?|ratings?)|google reviews|تقييمات? جوجل|تقييمات? خرائط جوجل|خرائط جوجل.*تقييم/.test(t))return 'google-reviews';
  if(raw==='instagram'||/instagram|insta|انستجرام|انستغرام/.test(t))return 'instagram';
@@ -130,7 +130,7 @@ function getProviderPlatform(item){
  if(raw==='telegram'||/telegram|تيليجرام|تلجرام/.test(t))return 'telegram';
  if(/twitter|\\bx\\b|تويتر/.test(t))return 'x';
  if(/snapchat|سناب شات|سناب/.test(t))return 'snapchat';
- if(/linkedin|لينكد.?إن/.test(t))return 'linkedin';
+ if(/linkedin|لينكد.{0,2}ن/.test(t))return 'linkedin';
  if(/whatsapp|واتساب/.test(t))return 'whatsapp';
  if(/discord|ديسكورد/.test(t))return 'discord';
  if(/reddit|ريديت/.test(t))return 'reddit';
