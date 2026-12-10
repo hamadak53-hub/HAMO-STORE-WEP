@@ -358,8 +358,15 @@ useEffect(()=>{
  const controller=new AbortController();
  setProviderDescriptionLoading(true);
  setProviderDescriptionError('');
- fetch('https://hamo-store-api.onrender.com/smmfedex/service-description/'+encodeURIComponent(serviceId),{headers:{Accept:'application/json'},signal:controller.signal})
-  .then(async response=>{const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result?.error||'تعذر جلب وصف الخدمة.');return result;})
+ (async()=>{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  const token=sessionData?.session?.access_token;
+  if(sessionError||!token)throw new Error('سجّل الدخول بحساب الإدارة لعرض وصف المورد.');
+  const response=await fetch('https://hamo-store-api.onrender.com/smmfedex/service-description/'+encodeURIComponent(serviceId),{headers:{Accept:'application/json',Authorization:'Bearer '+token},signal:controller.signal});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result?.error||'تعذر جلب وصف الخدمة.');
+  return result;
+ })()
   .then(result=>{
    if(!active)return;
    const payload=result?.data;
