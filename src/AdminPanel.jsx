@@ -8,11 +8,11 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportMissingSocial,onImp
   const [categoryOverrides,setCategoryOverrides]=React.useState({});
   React.useEffect(()=>setMargin(String(marginPercent??'10')),[marginPercent]);
   const missingSocial=data?.comparison?.missingSocial||[];
-  const categoryOptions=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube'],['telegram','Telegram'],['x','X / Twitter'],['snapchat','Snapchat'],['linkedin','LinkedIn'],['kwai','Kwai'],['kick','Kick'],['google-reviews','تقييمات Google'],['whatsapp','WhatsApp'],['discord','Discord'],['gaming','الألعاب'],['subscriptions','الاشتراكات'],['other','أخرى']];
+  const categoryOptions=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube'],['telegram','Telegram'],['x','X / Twitter'],['snapchat','Snapchat'],['linkedin','LinkedIn'],['kwai','Kwai'],['kick','Kick'],['google-reviews','تقييمات Google'],['whatsapp','WhatsApp'],['discord','Discord'],['gaming','الألعاب'],['other','أخرى']];
   const classify=item=>{
     const raw=[item?.name,item?.category,item?.platform,item?.type,item?.description,item?.service_type].filter(Boolean).join(' ').toLowerCase().replace(/[أإآ]/g,'ا');
     if(/kick\\.com|\\bkick\\b|كيك/.test(raw))return 'kick';
-    if(/netflix|canva|spotify premium|youtube premium|chatgpt|subscription|membership|اشتراك|اشتراكات|بريميوم|premium|vip plan/.test(raw))return 'subscriptions';
+    
     if(/pubg|ببجي|free fire|فري فاير|cod mobile|call of duty|gaming|game top.?up|uc\b|يوسي|شحن العاب/.test(raw))return 'gaming';
     if(/google.{0,12}(reviews?|ratings?)|تقييمات? جوجل|خرائط جوجل/.test(raw))return 'google-reviews';
     if(/linkedin|لينكد.{0,2}ن/.test(raw))return 'linkedin';
@@ -55,7 +55,7 @@ function SmmFedexPanel({data,loading,error,onRefresh,onImportMissingSocial,onImp
         const chosenCategory=categoryOverrides[id]||classify(item);
         const imported=storedIds.has(id);
         const rate=item.rate??item.price??item.cost??item.amount??item.price_per_1000??item.rate_per_1000;
-        return <article className="service-admin-row" key={id||index}><div><b>{item.name||'خدمة بدون اسم'}</b><small>رقم الخدمة: {id||'—'} · النوع: {fmt(item.type||item.category)}</small><small>سعر المورد: {fmt(rate)} · الحدود: {fmt(item.min??item.minimum)} إلى {fmt(item.max??item.maximum)}</small><label>القسم داخل HAMO STORE<select value={chosenCategory} disabled={imported} onChange={e=>setCategoryOverrides(current=>({...current,[id]:e.target.value}))}>{categoryOptions.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label></div><div><button type="button" className="status-action" disabled={loading||imported||!id||!Number.isFinite(Number(rate))||Number(rate)<=0} onClick={()=>onImportCatalogService(item,chosenCategory,Number(margin)||0)}>{imported?'مضافة بالفعل':chosenCategory==='subscriptions'?'نشر الاشتراك':'إضافة كمسودة'}</button></div></article>;
+        return <article className="service-admin-row" key={id||index}><div><b>{item.name||'خدمة بدون اسم'}</b><small>رقم الخدمة: {id||'—'} · النوع: {fmt(item.type||item.category)}</small><small>سعر المورد: {fmt(rate)} · الحدود: {fmt(item.min??item.minimum)} إلى {fmt(item.max??item.maximum)}</small><label>القسم داخل HAMO STORE<select value={chosenCategory} disabled={imported} onChange={e=>setCategoryOverrides(current=>({...current,[id]:e.target.value}))}>{categoryOptions.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label></div><div><button type="button" className="status-action" disabled={loading||imported||!id||!Number.isFinite(Number(rate))||Number(rate)<=0} onClick={()=>onImportCatalogService(item,chosenCategory,Number(margin)||0)}>{imported?'مضافة بالفعل':'إضافة كمسودة'}</button></div></article>;
       })}{filtered.length===0&&<p>لا توجد خدمات مطابقة لهذا القسم أو البحث.</p>}{filtered.length>200&&<p>يتم عرض أول 200 نتيجة. استخدم البحث لتضييق النتائج.</p>}</div>
     </div></>}
   </div></section>;
