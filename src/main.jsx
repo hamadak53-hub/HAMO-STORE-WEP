@@ -590,9 +590,10 @@ async function importSmmFedexCatalogService(item,category,marginPercent=10){
  const name=String(item.name||item.category||('خدمة '+id));
  const labels={tiktok:'اسم مستخدم TikTok',pubg:'Player ID',gaming:'Player ID',linkedin:'رابط الحساب أو المنشور',kwai:'رابط الحساب أو الفيديو','google-reviews':'رابط النشاط التجاري',subscriptions:'بيانات الاشتراك',instagram:'رابط الحساب أو المنشور',facebook:'رابط الحساب أو المنشور',youtube:'رابط القناة أو الفيديو',telegram:'رابط القناة أو المنشور',x:'رابط الحساب أو المنشور',snapchat:'رابط الحساب أو المنشور',whatsapp:'رابط الحساب أو المنشور',discord:'رابط الحساب أو السيرفر',other:'الرابط'};
  const payload={category:String(category||'other'),name,package_name:name,price:Number((rate*usdRate*(1+margin/100)).toFixed(2)),currency:'EGP',description:String(item.description||('مسودة من مورد SMMFedex · سعر المورد '+rate+' USD · تحويل '+usdRate+' جنيه · هامش '+margin+'%')),field_label:labels[category]||'الرابط',active:false,sort_order:90000,provider:'smmfedex',provider_service_id:id,provider_rate:rate,provider_min:Number.isFinite(Number(item.min??item.minimum))?Number(item.min??item.minimum):1,provider_max:Number.isFinite(Number(item.max??item.maximum))?Number(item.max??item.maximum):null,provider_type:item.type||'Default',provider_refill:typeof item.refill==='boolean'?item.refill:null,provider_cancel:typeof item.cancel==='boolean'?item.cancel:null,provider_category:item.category||item.platform||null,provider_dripfeed:typeof item.dripfeed==='boolean'?item.dripfeed:null,provider_description:item.description||null};
+ payload.active=category==='subscriptions';
  setSmmFedexLoading(true);setSmmFedexError('');
  try{const {error}=await supabase.from('store_services').upsert(payload,{onConflict:'provider,provider_service_id'});if(error)throw error;await refreshServices();await loadSmmFedexData();setSmmFedexError('');}
- catch(error){setSmmFedexError('تعذر إضافة الخدمة كمسودة: '+(error?.message||'خطأ غير معروف'));}
+ catch(error){setSmmFedexError('تعذر إضافة الخدمة: '+(error?.message||'خطأ غير معروف'));}
  finally{setSmmFedexLoading(false);}
 }
 async function loadDrD3mBalance(){setDrd3mBalanceError('تم إيقاف تكامل المورد القديم نهائيًا.');}
