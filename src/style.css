@@ -3027,6 +3027,10 @@ button.client-stat-card{font:inherit;cursor:pointer}
 .provider-catalog-unified .smm-platform-tile .brand-kwai{background:#ff6a00!important}
 .provider-catalog-unified .smm-platform-tile .brand-google{background:#fff!important}
 .provider-catalog-unified .smm-platform-tile .brand-google img{width:31px!important;height:31px!important}
+.provider-catalog-unified .smm-platform-tile .smm-platform-icon img{filter:brightness(0) invert(1)!important}
+.provider-catalog-unified .smm-platform-tile .brand-snapchat img{filter:brightness(0)!important}
+.provider-catalog-unified .smm-platform-tile .brand-google img{filter:none!important}
+
 .provider-catalog-unified .smm-platform-tile .brand-whatsapp{background:#25d366!important}
 .provider-catalog-unified .smm-platform-tile .brand-discord{background:#5865f2!important}
 .provider-catalog-unified .smm-platform-tile .brand-reddit{background:#ff4500!important}
