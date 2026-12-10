@@ -3020,9 +3020,26 @@ button.client-stat-card{font:inherit;cursor:pointer}
   border-radius:15px!important;
 }
 .provider-catalog-unified .smm-platform-tile .smm-platform-icon img{
-  display:block!important;width:27px!important;height:27px!important;
-  object-fit:contain!important;filter:brightness(0) invert(1)!important;
+  display:block!important;width:29px!important;height:29px!important;
+  object-fit:contain!important;filter:none!important;
 }
+.provider-catalog-unified .smm-platform-tile .brand-linkedin{background:#0a66c2!important}
+.provider-catalog-unified .smm-platform-tile .brand-kwai{background:#ff6a00!important}
+.provider-catalog-unified .smm-platform-tile .brand-google{background:#fff!important}
+.provider-catalog-unified .smm-platform-tile .brand-google img{width:31px!important;height:31px!important}
+.provider-catalog-unified .smm-platform-tile .brand-whatsapp{background:#25d366!important}
+.provider-catalog-unified .smm-platform-tile .brand-discord{background:#5865f2!important}
+.provider-catalog-unified .smm-platform-tile .brand-reddit{background:#ff4500!important}
+.provider-catalog-unified .smm-platform-tile .brand-spotify{background:#1ed760!important}
+.provider-catalog-unified .smm-platform-tile .brand-pinterest{background:#e60023!important}
+.provider-catalog-unified .smm-platform-tile .brand-twitch{background:#9146ff!important}
+.provider-catalog-unified .smm-platform-tile .brand-kick{background:#53fc18!important}
+.provider-catalog-unified .smm-platform-tile .brand-soundcloud{background:#ff5500!important}
+.provider-catalog-unified .smm-platform-tile .brand-tumblr{background:#35465c!important}
+.provider-catalog-unified .smm-platform-tile .brand-vk{background:#0077ff!important}
+.provider-catalog-unified .smm-platform-tile .brand-vimeo{background:#1ab7ea!important}
+.provider-catalog-unified .smm-platform-tile .brand-line{background:#00c300!important}
+
 .provider-catalog-unified .smm-platform-tile .brand-snapchat img{
   filter:brightness(0)!important;
 }
