@@ -346,8 +346,32 @@ const [providerCatalogLimit,setProviderCatalogLimit]=useState(30);
 const [providerHasMore,setProviderHasMore]=useState(false);
 const [providerLoadingMore,setProviderLoadingMore]=useState(false);
 const [providerDetail,setProviderDetail]=useState(null);
+const [providerDescriptionLoading,setProviderDescriptionLoading]=useState(false);
+const [providerDescriptionError,setProviderDescriptionError]=useState('');
 const [providerDetailQuantity,setProviderDetailQuantity]=useState('');
 const [providerDetailLink,setProviderDetailLink]=useState('');
+useEffect(()=>{
+ if(!providerDetail)return;
+ const serviceId=String(providerDetail.provider_service_id??providerDetail.service_code??providerDetail.id??'').trim();
+ if(!/^\d+$/.test(serviceId))return;
+ let active=true;
+ const controller=new AbortController();
+ setProviderDescriptionLoading(true);
+ setProviderDescriptionError('');
+ fetch('https://hamo-store-api.onrender.com/smmfedex/service-description/'+encodeURIComponent(serviceId),{headers:{Accept:'application/json'},signal:controller.signal})
+  .then(async response=>{const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result?.error||'تعذر جلب وصف الخدمة.');return result;})
+  .then(result=>{
+   if(!active)return;
+   const payload=result?.data;
+   const description=typeof payload==='string'?payload:[payload?.description,payload?.data?.description,payload?.service_description,payload?.html,payload?.text,payload?.message].find(value=>typeof value==='string'&&value.trim())||'';
+   if(description.trim())setProviderDetail(current=>current&&String(current.provider_service_id??current.service_code??current.id)===serviceId?{...current,provider_description:description.trim()}:current);
+   else setProviderDescriptionError('المورد لم يرجع وصفًا لهذه الخدمة.');
+  })
+  .catch(error=>{if(active&&error.name!=='AbortError')setProviderDescriptionError(error.message||'تعذر جلب وصف الخدمة.');})
+  .finally(()=>{if(active)setProviderDescriptionLoading(false);});
+ return ()=>{active=false;controller.abort();};
+},[providerDetail?.provider_service_id,providerDetail?.service_code,providerDetail?.id]);
+
 const [providerModalSearch,setProviderModalSearch]=useState('');
 const [providerDebouncedSearch,setProviderDebouncedSearch]=useState('');
 const [providerModalCategory,setProviderModalCategory]=useState('all');
@@ -954,7 +978,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 {!filteredProviderServices.length&&!manualPlatformServices.length&&!servicesLoading&&<div className="catalog-empty"><strong>مفيش خدمات متاحة في الاختيار ده حاليًا</strong><span>اختار منصة أو قسم تاني لعرض الخدمات المتاحة.</span></div>}
 </section>
 {providerDetail?<>
-{getProviderServiceDescription(providerDetail)&&<div className="provider-detail-description"><b>وصف الخدمة من المورد</b><p>{getProviderServiceDescription(providerDetail)}</p></div>}<label className="smm-form-field"><span>الرابط</span><input dir="ltr" value={providerDetailLink} aria-invalid={providerOrderErrorField==='link'} onChange={e=>{setProviderDetailLink(e.target.value);setProviderOrderError('');setProviderOrderErrorField('');}} placeholder="https://..." /></label>
+{<div className="provider-detail-description"><b>وصف الخدمة من المورد</b>{providerDescriptionLoading?<p>جاري تحميل الوصف الأصلي...</p>:getProviderServiceDescription(providerDetail)?<p>{getProviderServiceDescription(providerDetail)}</p>:<p>{providerDescriptionError||'لا يوجد وصف متاح من المورد.'}</p>}</div>}<label className="smm-form-field"><span>الرابط</span><input dir="ltr" value={providerDetailLink} aria-invalid={providerOrderErrorField==='link'} onChange={e=>{setProviderDetailLink(e.target.value);setProviderOrderError('');setProviderOrderErrorField('');}} placeholder="https://..." /></label>
 <label className="smm-form-field"><span>الكمية</span><input type="number" min={Number(providerDetail.provider_min||1)} max={Number(providerDetail.provider_max||10000000)} step="1" value={providerDetailQuantity} aria-invalid={providerOrderErrorField==='quantity'} onChange={e=>{setProviderDetailQuantity(e.target.value);setProviderOrderError('');setProviderOrderErrorField('');}}/><small>أقل كمية: {Number(providerDetail.provider_min||1).toLocaleString('en-US')} · أقصى كمية: {Number(providerDetail.provider_max||0).toLocaleString('en-US')}</small></label>
 <div className="smm-form-charge"><span>التكلفة التقديرية الآن</span><strong>{Number(providerDetail.price)>0&&Number(providerDetailQuantity)>0?(Number(providerDetail.price)*Number(providerDetailQuantity)/(getProviderPlatform(providerDetail)==='subscriptions'?1:1000)).toFixed(2)+' جنيه':'السعر قيد الاعتماد'}</strong><small>وقت التنفيذ المتوقع: حسب سرعة التنفيذ وحالة الخدمة، وسيظهر التحديث فور وصوله.</small></div></>:<div className="catalog-empty"><strong>{servicesLoading?'جاري تحميل الخدمات...':'اختار القسم والخدمة'}</strong><span>هتظهر تفاصيل الخدمة والحدود هنا.</span></div>}
 <button type="button" className="package-order smm-confirm-order" disabled={!providerDetail||orderSaving} onClick={()=>{setProviderOrderError('');setProviderOrderErrorField('');const rawLink=providerDetailLink.trim();if(!rawLink){showProviderOrderError('link','رابط غير صحيح — من فضلك أدخل رابط الخدمة أولاً.');return;}let parsed;try{parsed=new URL(rawLink);if(!['http:','https:'].includes(parsed.protocol)||!parsed.hostname.includes('.'))throw new Error('invalid');}catch{showProviderOrderError('link','رابط غير صحيح — أدخل رابطًا يبدأ بـ https:// أو http://.');return;}const quantity=Number(providerDetailQuantity);const min=Number(providerDetail.provider_min||1);const max=Number(providerDetail.provider_max||10000000);if(!Number.isInteger(quantity)||quantity<min||quantity>max){showProviderOrderError('quantity','من فضلك أدخل كمية صحيحة من '+min.toLocaleString('en-US')+' إلى '+max.toLocaleString('en-US')+'.');return;}const quickOrder={service:providerDetail.name||providerDetail.package_name||'خدمة سوشيال ميديا',packageName:providerDetail.package_name||'طلب حسب الكمية',price:Number(providerDetail.price).toFixed(2)+' جنيه',fieldLabel:providerDetail.field_label||'الرابط',provider:'smmfedex',providerServiceId:providerDetail.provider_service_id,providerType:providerDetail.provider_type,providerMin:providerDetail.provider_min,providerMax:providerDetail.provider_max,basePrice:Number(providerDetail.price||0),providerUnitMode:getProviderPlatform(providerDetail)==='subscriptions'?'subscription':'per_1000'};const quickForm={name:customerName||user?.user_metadata?.full_name||user?.email?.split('@')[0]||'عميل HAMO STORE',phone:'',accountId:parsed.toString(),quantity:String(quantity),notes:''};submitOrder({preventDefault(){}},quickOrder,quickForm,null);}}> {orderSaving?'جاري تنفيذ طلبك...':'تأكيد الطلب'} <span aria-hidden="true">←</span></button>
