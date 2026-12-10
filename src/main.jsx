@@ -31,6 +31,7 @@ const providerPlatforms = [
  {value:'spotify',label:'Spotify',logo:'spotify'},
  {value:'pinterest',label:'Pinterest',logo:'pinterest'},
  {value:'twitch',label:'Twitch',logo:'twitch'},
+ {value:'kick',label:'Kick',logo:'kick'},
  {value:'soundcloud',label:'SoundCloud',logo:'soundcloud'},
  {value:'tumblr',label:'Tumblr',logo:'tumblr'},
  {value:'vk',label:'VK',logo:'vk'},
@@ -38,7 +39,7 @@ const providerPlatforms = [
  {value:'line',label:'LINE',logo:'line'},
  {value:'social',label:'منصات أخرى',logo:'layers'}
 ];
-const providerLogoColors={tiktok:"ffffff",instagram:"E4405F",youtube:"FF0033",facebook:"0866FF",telegram:"26A5E4",x:"ffffff",snapchat:"FFFC00",linkedin:"0A66C2",kwai:"FF6A00",google:"4285F4",whatsapp:"25D366",discord:"5865F2",reddit:"FF4500",spotify:"1DB954",pinterest:"E60023",twitch:"9146FF",soundcloud:"FF5500",tumblr:"35465C",vk:"0077FF",vimeo:"1AB7EA",line:"00C300"};
+const providerLogoColors={tiktok:"ffffff",instagram:"E4405F",youtube:"FF0033",facebook:"0866FF",telegram:"26A5E4",x:"ffffff",snapchat:"FFFC00",linkedin:"0A66C2",kwai:"FF6A00",google:"4285F4",whatsapp:"25D366",discord:"5865F2",reddit:"FF4500",spotify:"1DB954",pinterest:"E60023",twitch:"9146FF",kick:"53FC18",soundcloud:"FF5500",tumblr:"35465C",vk:"0077FF",vimeo:"1AB7EA",line:"00C300"};
 function providerPlatformLogo(platform){
  const item=providerPlatforms.find(x=>x.value===platform);
  if(!item||!item.logo||item.logo==="layers"||item.logo==="pubg")return null;
@@ -123,6 +124,7 @@ function getProviderPlatform(item){
  if(raw==='tiktok'||/tiktok|تيك.?توك/.test(t))return 'tiktok';
  if(raw==='linkedin'||/linkedin|لينكد.{0,2}ن/.test(t))return 'linkedin';
  if(raw==='kwai'||/kwai|كواي/.test(t))return 'kwai';
+ if(raw==='kick'||/\\bkick\\b|kick\\.com|كيك/.test(t))return 'kick';
  if(['google-reviews','google_reviews','google reviews'].includes(raw)||/google.{0,12}(reviews?|ratings?)|google reviews|تقييمات? جوجل|تقييمات? خرائط جوجل|خرائط جوجل.*تقييم/.test(t))return 'google-reviews';
  if(raw==='instagram'||/instagram|insta|انستجرام|انستغرام/.test(t))return 'instagram';
  if(raw==='youtube'||/youtube|يوتيوب/.test(t))return 'youtube';
@@ -137,6 +139,7 @@ function getProviderPlatform(item){
  if(/spotify|سبوتيفاي/.test(t))return 'spotify';
  if(/pinterest|بينترست/.test(t))return 'pinterest';
  if(/twitch|تويتش/.test(t))return 'twitch';
+ if(/\\bkick\\b|kick\\.com|كيك/.test(t))return 'kick';
  if(/soundcloud|ساوند.?كلاود/.test(t))return 'soundcloud';
  if(/tumblr|تمبلر/.test(t))return 'tumblr';
  if(/vk|vkontakte/.test(t))return 'vk';
