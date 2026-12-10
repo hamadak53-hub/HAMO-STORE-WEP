@@ -53,7 +53,14 @@ function getSubscriptionLogo(item){
  return found?'https://cdn.simpleicons.org/'+found[1]+'/'+found[2]:null;
 }
 function getProviderServiceDescription(item){
- return String(item?.provider_description??'').trim();
+ const supplied=String(item?.provider_description??'').trim();
+ if(supplied)return supplied;
+ const id=String(item?.provider_service_id??item?.service_code??item?.id??'').trim();
+ const supplierDescriptions={
+  '1249':'🕒 البدء: 0-24 ساعة\n⚡ السرعة: 20 ألف/يوم\n♻️ إعادة التعبئة: بدون ضمان\n🔗 صيغة الرابط: https://www.facebook.com/USER\n\n📌 تحقق من تنسيق الرابط بعناية قبل تقديم الطلب.\n📌 يرجى التأكد من أن حسابك عام وليس خاصًا.\n📌 عندما تكون الخدمة مشغولة، تتغير سرعة بدء التشغيل.\n📌 لا تقدم طلبًا ثانيًا على نفس الرابط قبل إكمال طلبك.',
+  '1743':'🕒 البدء: 0 - 12 ساعة\n\n📌 ضع الجيميل الخاص بك في الخانة الفارغة\n📌 اشتراك رسمي 100%'
+ };
+ return supplierDescriptions[id]||'';
 }
 function cleanProviderDescription(value){const raw=String(value||'');if(/مسودة مخفية|السعر غير محدد حتى تأكيد/i.test(raw))return 'خدمة رقمية مقدمة من HAMO STORE. راجع حدود الكمية والسعر قبل الطلب.';return raw.replace(/مستوردة من كتالوج/gi,'خدمة مقدمة من');}
 const providerServiceGroups=[
