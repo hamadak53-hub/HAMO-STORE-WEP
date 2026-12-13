@@ -1,0 +1,12 @@
+{
+  "name": "HAMO STORE",
+  "short_name": "HAMO STORE",
+  "description": "متجرك للخدمات الرقمية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090908",
+  "theme_color": "#090908"
+}
