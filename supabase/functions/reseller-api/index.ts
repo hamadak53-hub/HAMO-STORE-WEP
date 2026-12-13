@@ -52,11 +52,24 @@ Deno.serve(async(req:Request)=>{
       const response=await fetch("https://drd3m.me/api/v2",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({key:providerKey,action:"status",order:String(order.provider_order_id)}),signal:AbortSignal.timeout(15000)});
       if(response.ok){
        const state:any=await response.json();if(state&&typeof state==="object"&&!Array.isArray(state)&&state.status){
-        const normalized=String(state.status).toLowerCase(),update:any={provider_status:String(state.status)};
-        if(state.remains!==undefined&&Number.isFinite(Number(state.remains)))update.provider_remains=Math.max(0,Math.trunc(Number(state.remains)));
-        if(state.start_count!==undefined&&Number.isFinite(Number(state.start_count)))update.provider_start_count=Math.max(0,Math.trunc(Number(state.start_count)));
-        if(["completed","complete"].includes(normalized))update.status="completed";else if(normalized==="partial")update.status="partial";else if(["cancelled","canceled"].includes(normalized))update.status="cancelled";else if(["in progress","processing"].includes(normalized))update.status="processing";
-        await db.from("store_orders").update(update).eq("id",order.id).eq("reseller_id",reseller.id);Object.assign(order,update);
+        const normalized=String(state.status).toLowerCase();
+        const remains=state.remains!==undefined&&Number.isFinite(Number(state.remains))?Math.max(0,Math.trunc(Number(state.remains))):null;
+        const startCount=state.start_count!==undefined&&Number.isFinite(Number(state.start_count))?Math.max(0,Math.trunc(Number(state.start_count))):null;
+        if(["partial","cancelled","canceled"].includes(normalized)){
+         if(remains===null)throw new Error("Provider did not return remains; refund was not applied.");
+         const {data:refundResult,error:refundError}=await db.rpc("apply_store_reseller_provider_refund",{p_order_id:order.id,p_provider_status:String(state.status),p_provider_remains:remains,p_provider_start_count:startCount});
+         if(refundError)throw refundError;
+         Object.assign(order,{status:normalized==="partial"?"partial":"cancelled",provider_status:String(state.status),provider_remains:remains,provider_start_count:startCount,provider_refund:refundResult});
+        }else{
+         const update:any={provider_status:String(state.status),provider_checked_at:new Date().toISOString()};
+         if(remains!==null)update.provider_remains=remains;
+         if(startCount!==null)update.provider_start_count=startCount;
+         if(["completed","complete"].includes(normalized))update.status="completed";
+         else if(["in progress","processing"].includes(normalized))update.status="processing";
+         const {error:statusUpdateError}=await db.from("store_orders").update(update).eq("id",order.id).eq("reseller_id",reseller.id);
+         if(statusUpdateError)throw statusUpdateError;
+         Object.assign(order,update);
+        }
        }
       }
      }catch(e){console.warn("Reseller status refresh deferred",e);}
