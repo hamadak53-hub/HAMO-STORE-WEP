@@ -552,13 +552,18 @@ async function loadRegisteredCustomers(){
   if(!isAdmin||!supabase)return;
   setRegisteredCustomersLoading(true);
   setRegisteredCustomersError('');
-  const {data,error}=await supabase.rpc('admin_list_registered_customers');
-  setRegisteredCustomersLoading(false);
-  if(error){setRegisteredCustomersError('تعذر تحميل قائمة المسجلين: '+error.message);return;}
-  const {data:balanceRows,error:balanceError}=await supabase.rpc('admin_list_customer_wallet_balances');
-  if(balanceError){setRegisteredCustomersError('تعذر تحميل أرصدة العملاء: '+balanceError.message);setRegisteredCustomers(Array.isArray(data)?data:[]);return;}
-  const balances=new Map((balanceRows||[]).map(row=>[row.user_id,Number(row.balance)||0]));
-  setRegisteredCustomers((Array.isArray(data)?data:[]).map(customer=>({...customer,wallet_balance:balances.get(customer.user_id)||0})));
+  try{
+    const {data,error}=await supabase.rpc('admin_list_registered_customers');
+    if(error)throw error;
+    const {data:balanceRows,error:balanceError}=await supabase.rpc('admin_list_customer_wallet_balances');
+    if(balanceError)throw balanceError;
+    const balances=new Map((balanceRows||[]).map(row=>[row.user_id,Number(row.balance)||0]));
+    setRegisteredCustomers((Array.isArray(data)?data:[]).map(customer=>({...customer,wallet_balance:balances.get(customer.user_id)||0})));
+  }catch(error){
+    setRegisteredCustomersError('تعذر تحديث بيانات العملاء والأرصدة: '+(error?.message||'خطأ غير معروف'));
+  }finally{
+    setRegisteredCustomersLoading(false);
+  }
 }
 async function addCustomerWalletCredit(userId,amount){
   if(!isAdmin||!supabase)return {error:'يجب تسجيل الدخول بحساب الإدارة.'};
