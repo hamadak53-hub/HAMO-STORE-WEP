@@ -40,7 +40,7 @@ Deno.serve(async(req:Request)=>{
   }
   if(action==="status"){
    const requested=String(body?.order||"").trim();
-   let query=db.from("store_orders").select("order_number,id,status,provider,provider_order_id,provider_status,provider_remains,provider_start_count,price_label,created_at").eq("reseller_id",reseller.id);
+   let query=db.from("store_orders").select("order_number,id,status,provider,provider_order_id,provider_status,provider_remains,provider_start_count,provider_refunded_amount,price_label,created_at").eq("reseller_id",reseller.id);
    if(/^\d+$/.test(requested))query=query.eq("order_number",Number(requested));
    else if(uuid(requested))query=query.eq("id",requested);
    else return json({error:"A valid order number or UUID is required"},400);
@@ -75,7 +75,7 @@ Deno.serve(async(req:Request)=>{
      }catch(e){console.warn("Reseller status refresh deferred",e);}
     }
    }
-   return json({success:true,order:order.order_number||order.id,order_id:order.id,status:order.status,provider_status:order.provider_status,remains:order.provider_remains,start_count:order.provider_start_count,charge:order.price_label,created_at:order.created_at});
+   return json({success:true,order:order.order_number||order.id,order_id:order.id,status:order.status,provider_status:order.provider_status,remains:order.provider_remains,start_count:order.provider_start_count,refunded_amount:Number(order.provider_refunded_amount||0),charge:order.price_label,created_at:order.created_at});
   }
   if(action!=="add")return json({error:"Unsupported action. Use services, balance, add, or status."},400);
   const providerKey=Deno.env.get("DRD3M_API_KEY");
