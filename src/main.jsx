@@ -888,7 +888,15 @@ async function syncProviderOrder(item){
   const response=await fetch('https://hamo-store-api.onrender.com/smmfedex/status',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({order_id:item.id})});
   const result=await response.json();
   if(!response.ok)throw new Error(result?.error||'تعذر تحديث حالة المورد');
-  setMyOrders(current=>current.map(row=>row.id===item.id?{...row,provider_status:result.status,provider_charge:result.charge==null?row.provider_charge:Number(result.charge),provider_currency:result.currency||row.provider_currency,provider_remains:result.remains==null?row.provider_remains:Number(result.remains),provider_start_count:result.start_count==null?row.provider_start_count:Number(result.start_count),provider_checked_at:result.checked_at}:row));
+  setMyOrders(current=>current.map(row=>row.id===item.id?{...row,status:result.order_status||row.status,provider_status:result.status,provider_charge:result.charge==null?row.provider_charge:Number(result.charge),provider_currency:result.currency||row.provider_currency,provider_remains:result.remains==null?row.provider_remains:Number(result.remains),provider_start_count:result.start_count==null?row.provider_start_count:Number(result.start_count),provider_refunded_amount:result.refunded_total??row.provider_refunded_amount,provider_refunded_quantity:result.refunded_quantity??row.provider_refunded_quantity,provider_checked_at:result.checked_at}:row));
+  if(Number(result.refunded_delta)>0){
+    const refund=Number(result.refunded_delta);
+    setWalletBalance(prev=>Number((Number(prev)+refund).toFixed(2)));
+    setWalletTransactions(prev=>[{id:'refund-'+item.id+'-'+Date.now(),user_id:user.id,amount:refund,transaction_type:'refund',reference_id:item.id,description:'استرداد تلقائي للكمية غير المنفذة من طلب المورد',created_at:result.checked_at||new Date().toISOString()},...prev]);
+    setOrderStatusNotice('تم رد '+refund.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' جنيه إلى محفظتك تلقائيًا.');
+  }else if(result.order_status==='cancelled'){
+    setOrderStatusNotice('تم تحديث حالة الطلب إلى ملغي. لا يوجد مبلغ إضافي مستحق للاسترداد.');
+  }
   return result;
 }
 useEffect(()=>{
