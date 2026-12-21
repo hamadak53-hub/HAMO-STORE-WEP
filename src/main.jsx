@@ -189,7 +189,7 @@ class AdminPanelErrorBoundary extends React.Component {
           <p>حصل خطأ داخل لوحة الإدارة. المتجر وباقي الصفحات لم تتأثر.</p></div>
           <button type="button" className="secondary" onClick={this.props.onBack}>العودة للمتجر</button>
         </div>
-        <pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',direction:'ltr',textAlign:'left',padding:14,border:'1px solid #8c682e',borderRadius:10,color:'#f2d7a1',background:'#1b1710',fontSize:12}}>{String(this.state.error?.stack || this.state.error?.message || this.state.error)}</pre>
+        <p role="alert" className="admin-panel-error-message">تعذر تحميل بعض أجزاء لوحة الإدارة. حاول إعادة التحميل، وإذا استمرت المشكلة تواصل مع الدعم الفني.</p>
         <button type="button" className="secondary" onClick={()=>this.setState({error:null})}>إعادة محاولة تحميل اللوحة</button>
       </section>;
     }
@@ -205,7 +205,7 @@ class AppStartupErrorBoundary extends React.Component {
     if (this.state.error) return <main dir="rtl" style={{minHeight:'100vh',padding:'28px 18px',background:'#090908',color:'#f6f0e5',fontFamily:'Cairo, sans-serif'}}>
       <section style={{maxWidth:760,margin:'8vh auto',padding:24,border:'1px solid #d7b777',borderRadius:16,background:'#17130e'}}>
         <h2 style={{color:'#f0ce78'}}>حصل خطأ أثناء تشغيل HAMO STORE</h2>
-        <p>تم إيقاف عرض الصفحة بسبب خطأ برمجي. تفاصيل الخطأ للمراجعة:</p>
+        <p>تم إيقاف عرض الصفحة بسبب خطأ غير متوقع. يمكنك إعادة تحميل المتجر للمحاولة مرة أخرى.</p>
         <p role="alert" style={{padding:14,background:'#090909',borderRadius:10,color:'#f2d7a1',fontSize:13}}>لم نتمكن من تشغيل الصفحة بسبب خطأ غير متوقع. بيانات الخطأ سُجلت للمراجعة الفنية دون عرض تفاصيل داخلية للزوار.</p>
         <button type="button" onClick={()=>window.location.reload()} style={{padding:'11px 18px',border:0,borderRadius:9,background:'#d7b777',color:'#17130b',fontWeight:800}}>إعادة تحميل</button>
       </section>
