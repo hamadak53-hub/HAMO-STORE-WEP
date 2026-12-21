@@ -4407,3 +4407,34 @@ header.nav.wrap>.brand>.brand-mark{
   width: auto !important;
   max-width: calc(100vw - 16px) !important;
 }
+
+
+/* Subtle 3D motion for the floating contact buttons */
+.floating-contacts .contact-link {
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateY(-7deg) translateZ(0);
+  transform-origin: left center;
+  animation: hamo-contact-float 3.2s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+.floating-contacts .telegram-link {
+  animation-delay: -1.6s;
+}
+.floating-contacts .contact-link:hover,
+.floating-contacts .contact-link:focus-visible {
+  animation-play-state: paused;
+  transform: perspective(700px) rotateY(0deg) rotateX(-5deg) translateX(5px) scale(1.06);
+  box-shadow: 0 10px 26px rgba(0,0,0,.48), 0 0 18px rgba(215,183,119,.28);
+}
+.floating-contacts .contact-link svg {
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.38));
+}
+@keyframes hamo-contact-float {
+  0%, 100% { transform: perspective(700px) rotateY(-7deg) translate3d(0,0,0); }
+  50% { transform: perspective(700px) rotateY(5deg) translate3d(3px,-7px,12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-contacts .contact-link { animation: none; transform: none; }
+  .floating-contacts .contact-link:hover,
+  .floating-contacts .contact-link:focus-visible { transform: none; }
+}
