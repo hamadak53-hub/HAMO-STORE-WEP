@@ -7,6 +7,7 @@ import { ShoppingBag, Gamepad2, Users, Zap, ShieldCheck, ArrowLeft, Menu, Wallet
 import './style.css';
 import './futuristic.css';
 import './platforms.css';
+import './upgrade-v2.css';
 const AuthModal = lazy(() => import('./components/AuthModal'));
 const SupportCenter = lazy(() => import('./components/SupportCenter'));
 const ResellerCenter = lazy(() => import('./components/ResellerCenter'));
