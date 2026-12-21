@@ -7,6 +7,7 @@ const SOCIAL_API_URL = (process.env.SMMFEDEX_V2_BASE_URL || 'https://smmfedex.co
 const SOCIAL_API_KEY = process.env.SMMFEDEX_V2_API_KEY || '';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
+const SUPABASE_GATEWAY_SECRET = process.env.SUPABASE_GATEWAY_SECRET || '';
 const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || 'https://www.hamo-store.com,https://hamo-store.com,https://hamo-store-static.onrender.com').split(',').map(value => value.trim()).filter(Boolean));
 
 function send(res, status, body) {
@@ -244,6 +245,60 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, order_id: providerOrderId, status: 'Pending' });
     } catch {
       return send(res, 502, { error: 'حدث خطأ أثناء تنفيذ طلب المورد.' });
+    }
+  }
+
+  if (pathname === '/smmfedex/status') {
+    if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
+    const auth = await requireUser(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    if (!SOCIAL_API_KEY) return send(res, 503, { error: 'مفتاح تنفيذ SMMFedex غير مضبوط.' });
+    if (!SUPABASE_GATEWAY_SECRET) return send(res, 503, { error: 'إعداد المصادقة الداخلية غير مكتمل.' });
+    let input;
+    try { input = await readJsonBody(req); } catch { return send(res, 400, { error: 'بيانات الطلب غير صالحة.' }); }
+    const orderId = String(input.order_id || '');
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)) return send(res, 400, { error: 'رقم الطلب غير صالح.' });
+    try {
+      const orderUrl = new URL(`${SUPABASE_URL}/rest/v1/store_orders`);
+      orderUrl.searchParams.set('id', `eq.${orderId}`);
+      orderUrl.searchParams.set('select', 'id,user_id,provider,provider_order_id,provider_refunded_amount,provider_refunded_quantity');
+      orderUrl.searchParams.set('limit', '1');
+      const orderResponse = await fetch(orderUrl, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}` }, signal: AbortSignal.timeout(10000) });
+      if (!orderResponse.ok) return send(res, 403, { error: 'تعذر التحقق من ملكية الطلب.' });
+      const rows = await orderResponse.json();
+      const order = Array.isArray(rows) ? rows[0] : null;
+      if (!order || order.user_id !== auth.userId || order.provider !== 'smmfedex' || !order.provider_order_id) return send(res, 404, { error: 'الطلب غير موجود أو لم يتم إرساله للمورد.' });
+
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'status', order: String(order.provider_order_id) });
+      const upstream = await fetch(SOCIAL_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body, signal: AbortSignal.timeout(20000) });
+      const raw = await upstream.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 500) }; }
+      if (!upstream.ok || data?.error || !data || typeof data !== 'object' || !data.status) return send(res, 502, { error: 'تعذر قراءة حالة الطلب من SMMFedex.', details: data?.error || data?.message || 'استجابة حالة غير صالحة.' });
+
+      const remains = data.remains == null ? null : Number(data.remains);
+      const charge = data.charge == null ? null : Number(data.charge);
+      const startCount = data.start_count == null ? null : Number(data.start_count);
+      if ((remains != null && (!Number.isFinite(remains) || remains < 0)) || (charge != null && (!Number.isFinite(charge) || charge < 0)) || (startCount != null && (!Number.isFinite(startCount) || startCount < 0))) return send(res, 502, { error: 'أعاد المورد بيانات حالة غير صالحة؛ لم يتم تعديل المحفظة.' });
+
+      const rpcResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sync_smmfedex_order_status`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_order_id: orderId, p_provider_status: String(data.status), p_provider_charge: charge, p_provider_currency: String(data.currency || 'USD'), p_provider_remains: remains, p_provider_start_count: startCount, p_gateway_secret: SUPABASE_GATEWAY_SECRET }),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!rpcResponse.ok) {
+        const detail = await rpcResponse.text();
+        console.error('SMMFedex status reconciliation failed:', rpcResponse.status, detail.slice(0, 500));
+        return send(res, 502, { error: 'تم جلب حالة المورد لكن تعذر تحديث الطلب والمحفظة بأمان.' });
+      }
+      const saved = await rpcResponse.json();
+      const result = Array.isArray(saved) ? saved[0] : saved;
+      const refundedDelta = Math.max(0, Number(result?.refunded_amount || 0) - Number(order.provider_refunded_amount || 0));
+      return send(res, 200, { ok: true, status: String(data.status), order_status: result?.order_status, charge, currency: String(data.currency || 'USD'), remains, start_count: startCount, refunded: refundedDelta > 0, refunded_delta: Number(refundedDelta.toFixed(2)), refunded_total: Number(result?.refunded_amount || 0), refunded_quantity: Number(result?.refunded_quantity || 0), checked_at: new Date().toISOString() });
+    } catch (error) {
+      console.error('SMMFedex status check failed:', error?.message || error);
+      return send(res, 502, { error: 'حدث خطأ أثناء تحديث حالة الطلب من المورد.' });
     }
   }
 
