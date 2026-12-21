@@ -156,7 +156,6 @@ export default function AdminPanel({
   providerStatusLoading,
   providerStatusOrderId,
   refreshBinancePricing,
-  repriceSmmFedexServices,
   saveServiceMargin,
   refreshCoupons,
   reviewDeposit,
