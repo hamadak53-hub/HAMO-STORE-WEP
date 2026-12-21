@@ -133,12 +133,18 @@ Deno.serve(async (req) => {
     if (settings.enabled === true) {
       const { data, error } = await adminClient
         .from("store_services")
-        .select("id,price,cost_usdt")
+        .select("id,price,cost_usdt,category,name,package_name")
         .eq("auto_price_enabled", true)
-        .not("cost_usdt", "is", null);
+        .not("cost_usdt", "is", null)
+        .eq("category", "tiktok");
 
       if (error) throw new Error("Could not read services: " + error.message);
-      services = data || [];
+      // The Binance margin is reserved for TikTok coin recharge packages only.
+      services = (data || []).filter((item) =>
+        /coin|coins|عملة|عملات|كوينز|شحن\\s*عملات/i.test(
+          String(item.name || "") + " " + String(item.package_name || "")
+        )
+      );
     }
 
     const now = new Date().toISOString();
