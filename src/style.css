@@ -4456,3 +4456,17 @@ header.nav.wrap>.brand>.brand-mark{
 .provider-catalog-unified .smm-category-options-inline .smm-category-radio{width:16px;height:16px;border:1px solid #b99c60;border-radius:50%;display:grid;place-items:center;font-size:10px}
 .provider-catalog-unified .smm-category-options-inline .smm-category-option-logo{width:32px;height:32px;display:grid;place-items:center}
 @media(min-width:700px){.provider-catalog-unified .smm-category-options-inline{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
+
+
+/* Improve contrast of the confirm-order label, including its disabled state */
+.smm-inline-order .package-order.smm-confirm-order,
+.smm-inline-order .package-order.smm-confirm-order:disabled{
+  color:#241707!important;
+  font-weight:900!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.22);
+  opacity:1!important;
+  filter:none!important;
+}
+.smm-inline-order .package-order.smm-confirm-order:disabled{
+  background:linear-gradient(105deg,#e8ce87 0%,#d5ad50 52%,#b98731 100%)!important;
+}
