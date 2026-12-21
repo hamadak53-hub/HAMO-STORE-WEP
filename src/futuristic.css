@@ -2001,3 +2001,24 @@ button.client-stat-card:active{transform:scale(.985)}
     bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
   }
 }
+
+
+/* Keep contact shortcuts fixed at the screen edge while scrolling */
+.floating-contacts{
+  position:fixed!important;
+  top:50%!important;
+  right:12px!important;
+  left:auto!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  z-index:120!important;
+}
+@media(max-width:600px){
+  .floating-contacts{
+    top:50%!important;
+    right:8px!important;
+    bottom:auto!important;
+    left:auto!important;
+    transform:translateY(-50%)!important;
+  }
+}
