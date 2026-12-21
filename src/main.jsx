@@ -377,7 +377,7 @@ useEffect(()=>{
    if(description.trim())setProviderDetail(current=>current&&String(current.provider_service_id??current.service_code??current.id)===serviceId?{...current,provider_description:description.trim()}:current);
    else setProviderDescriptionError('المورد لم يرجع وصفًا لهذه الخدمة.');
   })
-  .catch(error=>{if(active&&error.name!=='AbortError')setProviderDescriptionError(error.message||'تعذر جلب وصف الخدمة.');})
+  .catch(error=>{if(active&&error.name!=='AbortError'){const message=String(error.message||'');setProviderDescriptionError(/admin access required|forbidden|unauthorized|صلاحيات الإدارة/i.test(message)?'تفاصيل إضافية غير متاحة لهذه الخدمة حاليًا.':'تعذر تحميل تفاصيل الخدمة حاليًا.');}})
   .finally(()=>{if(active)setProviderDescriptionLoading(false);});
  return ()=>{active=false;controller.abort();};
 },[providerDetail?.provider_service_id,providerDetail?.service_code,providerDetail?.id]);
