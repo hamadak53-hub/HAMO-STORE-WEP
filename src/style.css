@@ -4409,54 +4409,39 @@ header.nav.wrap>.brand>.brand-mark{
 }
 
 
-/* Strong, visible floating motion for WhatsApp and Telegram */
+/* Gentle floating motion for WhatsApp and Telegram */
 .floating-contacts .contact-link {
   transform-style: preserve-3d !important;
   transform-origin: center center !important;
-  animation: hamo-contact-bob 1.35s ease-in-out infinite !important;
+  animation: hamo-contact-gentle 2.8s ease-in-out infinite !important;
   will-change: translate, rotate, scale, filter, box-shadow;
-  box-shadow: 0 8px 20px rgba(0,0,0,.5), 0 0 13px rgba(215,183,119,.3);
+  box-shadow: 0 7px 17px rgba(0,0,0,.46), 0 0 9px rgba(215,183,119,.22);
 }
-.floating-contacts .whatsapp-link {
-  animation-delay: 0s !important;
-}
-.floating-contacts .telegram-link {
-  animation-delay: -.675s !important;
-}
-@keyframes hamo-contact-bob {
+.floating-contacts .whatsapp-link { animation-delay: 0s !important; }
+.floating-contacts .telegram-link { animation-delay: -1.4s !important; }
+@keyframes hamo-contact-gentle {
   0%, 100% {
     translate: 0 0;
-    rotate: -5deg;
+    rotate: -2deg;
     scale: 1;
     filter: brightness(1);
-    box-shadow: 0 7px 18px rgba(0,0,0,.48), 0 0 8px rgba(215,183,119,.2);
-  }
-  25% {
-    translate: 7px -13px;
-    rotate: 8deg;
-    scale: 1.13;
-    filter: brightness(1.25);
-    box-shadow: 0 16px 28px rgba(0,0,0,.58), 0 0 27px rgba(215,183,119,.62);
+    box-shadow: 0 7px 17px rgba(0,0,0,.46), 0 0 8px rgba(215,183,119,.18);
   }
   50% {
-    translate: -2px 3px;
-    rotate: -8deg;
-    scale: .97;
-    filter: brightness(1.08);
-    box-shadow: 0 5px 13px rgba(0,0,0,.5), 0 0 12px rgba(215,183,119,.3);
-  }
-  75% {
-    translate: 9px -9px;
-    rotate: 9deg;
-    scale: 1.1;
-    filter: brightness(1.22);
-    box-shadow: 0 14px 25px rgba(0,0,0,.56), 0 0 25px rgba(215,183,119,.58);
+    translate: 3px -5px;
+    rotate: 3deg;
+    scale: 1.035;
+    filter: brightness(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,.5), 0 0 15px rgba(215,183,119,.35);
   }
 }
 .floating-contacts .contact-link:active {
   animation-play-state: paused !important;
-  scale: .9;
+  scale: .97;
 }
 .floating-contacts .contact-link svg {
-  filter: drop-shadow(0 5px 5px rgba(0,0,0,.5));
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.42));
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-contacts .contact-link { animation: none !important; translate: none; rotate: none; scale: none; }
 }
