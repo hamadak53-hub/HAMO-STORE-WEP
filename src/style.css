@@ -4409,46 +4409,54 @@ header.nav.wrap>.brand>.brand-mark{
 }
 
 
-/* Expressive 3D motion for the floating contact buttons */
+/* Strong, visible floating motion for WhatsApp and Telegram */
 .floating-contacts .contact-link {
   transform-style: preserve-3d !important;
-  transform-origin: left center !important;
-  backface-visibility: hidden;
-  animation: hamo-contact-showcase 1.65s cubic-bezier(.45,0,.55,1) infinite !important;
-  will-change: transform, box-shadow, filter;
-  box-shadow: 0 9px 22px rgba(0,0,0,.5), 0 0 14px rgba(215,183,119,.28);
+  transform-origin: center center !important;
+  animation: hamo-contact-bob 1.35s ease-in-out infinite !important;
+  will-change: translate, rotate, scale, filter, box-shadow;
+  box-shadow: 0 8px 20px rgba(0,0,0,.5), 0 0 13px rgba(215,183,119,.3);
+}
+.floating-contacts .whatsapp-link {
+  animation-delay: 0s !important;
 }
 .floating-contacts .telegram-link {
-  animation-delay: -.825s !important;
+  animation-delay: -.675s !important;
 }
-@keyframes hamo-contact-showcase {
+@keyframes hamo-contact-bob {
   0%, 100% {
-    transform: perspective(520px) rotateY(-20deg) rotateX(8deg) translate3d(0,0,0) scale(1);
+    translate: 0 0;
+    rotate: -5deg;
+    scale: 1;
     filter: brightness(1);
-    box-shadow: 0 8px 18px rgba(0,0,0,.48), 0 0 8px rgba(215,183,119,.2);
+    box-shadow: 0 7px 18px rgba(0,0,0,.48), 0 0 8px rgba(215,183,119,.2);
   }
   25% {
-    transform: perspective(520px) rotateY(18deg) rotateX(-7deg) translate3d(10px,-12px,24px) scale(1.12);
-    filter: brightness(1.16);
-    box-shadow: 0 16px 28px rgba(0,0,0,.58), 0 0 25px rgba(215,183,119,.55);
+    translate: 7px -13px;
+    rotate: 8deg;
+    scale: 1.13;
+    filter: brightness(1.25);
+    box-shadow: 0 16px 28px rgba(0,0,0,.58), 0 0 27px rgba(215,183,119,.62);
   }
   50% {
-    transform: perspective(520px) rotateY(-13deg) rotateX(10deg) translate3d(2px,-3px,10px) scale(1.04);
-    filter: brightness(1.05);
+    translate: -2px 3px;
+    rotate: -8deg;
+    scale: .97;
+    filter: brightness(1.08);
+    box-shadow: 0 5px 13px rgba(0,0,0,.5), 0 0 12px rgba(215,183,119,.3);
   }
   75% {
-    transform: perspective(520px) rotateY(20deg) rotateX(-8deg) translate3d(12px,-8px,20px) scale(1.1);
-    filter: brightness(1.2);
-    box-shadow: 0 14px 26px rgba(0,0,0,.55), 0 0 28px rgba(215,183,119,.6);
+    translate: 9px -9px;
+    rotate: 9deg;
+    scale: 1.1;
+    filter: brightness(1.22);
+    box-shadow: 0 14px 25px rgba(0,0,0,.56), 0 0 25px rgba(215,183,119,.58);
   }
 }
 .floating-contacts .contact-link:active {
   animation-play-state: paused !important;
-  transform: perspective(520px) rotateY(0deg) scale(.9) !important;
+  scale: .9;
 }
 .floating-contacts .contact-link svg {
   filter: drop-shadow(0 5px 5px rgba(0,0,0,.5));
-}
-@media (prefers-reduced-motion: reduce) {
-  .floating-contacts .contact-link { animation: none !important; transform: none !important; }
 }
