@@ -1974,3 +1974,30 @@ button.client-stat-card:active{transform:scale(.985)}
 .provider-description-loader{width:15px;height:15px;flex:none;border:2px solid #d7a83f44;border-top-color:#edc96d;border-radius:50%;animation:provider-description-spin .8s linear infinite}
 @keyframes provider-description-spin{to{transform:rotate(360deg)}}
 @media(max-width:480px){.provider-detail-description{margin:18px 0 22px;border-radius:16px!important}.provider-description-head{padding:13px 13px 11px;gap:9px}.provider-description-icon{width:34px;height:34px;border-radius:10px}.provider-description-head b{font-size:13px}.provider-description-content{padding:13px 14px 16px;font-size:12px;line-height:2}.provider-description-source{font-size:8px;padding:4px 7px}}
+
+
+/* Floating contact shortcuts: icon-only, side by side */
+.floating-contacts{
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.floating-contacts .contact-link{
+  width:48px!important;
+  min-width:48px!important;
+  height:48px!important;
+  min-height:48px!important;
+  padding:11px!important;
+  justify-content:center!important;
+  gap:0!important;
+  border-radius:50%!important;
+}
+.floating-contacts .contact-link span{display:none!important}
+.floating-contacts .contact-link svg{width:25px!important;height:25px!important}
+@media(max-width:600px){
+  .floating-contacts{
+    right:12px!important;
+    left:auto!important;
+    bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
