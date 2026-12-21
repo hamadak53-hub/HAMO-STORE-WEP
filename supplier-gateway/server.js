@@ -7,6 +7,7 @@ const SOCIAL_API_URL = (process.env.SMMFEDEX_V2_BASE_URL || 'https://smmfedex.co
 const SOCIAL_API_KEY = process.env.SMMFEDEX_V2_API_KEY || '';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
+const HAMO_GATEWAY_INTERNAL_SECRET = process.env.HAMO_GATEWAY_INTERNAL_SECRET || '';
 const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || 'https://www.hamo-store.com,https://hamo-store.com,https://hamo-store-static.onrender.com').split(',').map(value => value.trim()).filter(Boolean));
 
 function send(res, status, body) {
@@ -119,7 +120,7 @@ const server = http.createServer(async (req, res) => {
       let upstream, data; try { upstream = await fetch(SOCIAL_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body, signal: AbortSignal.timeout(25000) }); const raw = await upstream.text(); try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 500) }; } }
       catch { await fetch(SUPABASE_URL + '/rest/v1/rpc/mark_admin_direct_smmfedex_unknown', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + auth.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_error: 'تعذر تأكيد استجابة المورد؛ تم تعليق الطلب لمنع تكرار الإرسال.' }) }).catch(() => {}); return send(res, 202, { ok: false, uncertain: true, error: 'استجابة المورد غير مؤكدة. تم تعليق الطلب للمراجعة ومنع تكرار الإرسال.' }); }
       const providerOrderId = data?.order == null ? '' : String(data.order);
-      if (!upstream.ok || data?.error || !providerOrderId) { const reason = String(data?.error || data?.message || 'رفض المورد الطلب').slice(0, 450); const failed = await fetch(SUPABASE_URL + '/rest/v1/rpc/fail_admin_direct_smmfedex_order', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + auth.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_error: reason }) }); if (!failed.ok) return send(res, 502, { error: 'رفض المورد الطلب، لكن تعذر تحديث سجل HAMO STORE.' }); return send(res, 502, { error: 'المورد رفض الطلب وتم تسجيله كمرفوض.', rejected: true }); }
+      if (!upstream.ok || data?.error || !providerOrderId) { const reason = String(data?.error || data?.message || 'رفض المورد الطلب').slice(0, 450); const failed = await fetch(SUPABASE_URL + '/rest/v1/rpc/fail_admin_direct_smmfedex_order', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + auth.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_error: reason, p_gateway_secret: HAMO_GATEWAY_INTERNAL_SECRET }) }); if (!failed.ok) return send(res, 502, { error: 'رفض المورد الطلب، لكن تعذر تحديث سجل HAMO STORE.' }); return send(res, 502, { error: 'المورد رفض الطلب وتم تسجيله كمرفوض.', rejected: true }); }
       const charge = data?.charge == null || !Number.isFinite(Number(data.charge)) ? null : Number(data.charge);
       const completed = await fetch(SUPABASE_URL + '/rest/v1/rpc/complete_admin_direct_smmfedex_order', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + auth.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_provider_order_id: providerOrderId, p_provider_charge: charge, p_provider_currency: 'USD', p_provider_status: 'Pending' }) });
       if (!completed.ok) return send(res, 202, { ok: true, submitted: true, unconfirmed: true, order_id: providerOrderId, message: 'أُرسل الطلب للمورد، لكن تعذر تحديث سجل المتجر تلقائيًا.' });
@@ -186,7 +187,7 @@ const server = http.createServer(async (req, res) => {
         await fetch(`${SUPABASE_URL}/rest/v1/rpc/mark_smmfedex_order_unknown`, {
           method: 'POST',
           headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_order_id: orderId, p_error: 'تعذر تأكيد استجابة المورد بعد إرسال الطلب؛ يلزم فحصه قبل إعادة الإرسال.' })
+          body: JSON.stringify({ p_order_id: orderId, p_error: 'تعذر تأكيد استجابة المورد بعد إرسال الطلب؛ يلزم فحصه قبل إعادة الإرسال.', p_gateway_secret: HAMO_GATEWAY_INTERNAL_SECRET })
         }).catch(() => {});
         return send(res, 202, { ok: false, uncertain: true, error: 'تعذر تأكيد استجابة المورد. تم تعليق الطلب للمراجعة ومنع تكرار الإرسال.' });
       }
@@ -208,7 +209,8 @@ const server = http.createServer(async (req, res) => {
           p_order_id: orderId,
           p_provider_order_id: providerOrderId,
           p_provider_charge: data?.charge == null ? null : Number(data.charge),
-          p_provider_status: 'Pending'
+          p_provider_status: 'Pending',
+          p_gateway_secret: HAMO_GATEWAY_INTERNAL_SECRET
         })
       });
       if (!updateResponse.ok) return send(res, 202, { ok: true, submitted: true, unconfirmed: true, order_id: providerOrderId, message: 'تم إرسال الطلب للمورد، لكن تعذر تحديث سجل المتجر تلقائيًا.' });
