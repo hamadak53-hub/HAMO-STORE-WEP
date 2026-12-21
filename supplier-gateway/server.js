@@ -261,7 +261,7 @@ const server = http.createServer(async (req, res) => {
   const descriptionMatch = pathname.match(/^\/smmfedex\/service-description\/(\d+)$/);
   if (descriptionMatch) {
     if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
-    const auth = await requireAdmin(req);
+    const auth = await requireUser(req);
     if (!auth.ok) return send(res, auth.status, { error: auth.error });
     const serviceId = descriptionMatch[1];
     try {
