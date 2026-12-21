@@ -849,8 +849,9 @@ button.client-stat-card:active{transform:scale(.985)}
   }
   body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
   .floating-contacts{right:12px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;z-index:75!important}
-  .contact-link{width:43px!important;height:43px!important;padding:11px!important}
-  .contact-link span{display:none!important}
+  .contact-link{width:auto!important;min-width:132px!important;height:auto!important;min-height:44px!important;padding:9px 13px!important;gap:9px!important;border-radius:999px!important}
+  .contact-link span{display:inline!important;font-size:11px!important;line-height:1.2!important}
+  .contact-link svg{width:22px!important;height:22px!important}
 
   /* Mobile drawer: full-height, clear hierarchy, no conflicting sheet height */
   .mobile-menu.premium-sidebar.hamo-more-sheet{
