@@ -206,7 +206,7 @@ class AppStartupErrorBoundary extends React.Component {
       <section style={{maxWidth:760,margin:'8vh auto',padding:24,border:'1px solid #d7b777',borderRadius:16,background:'#17130e'}}>
         <h2 style={{color:'#f0ce78'}}>حصل خطأ أثناء تشغيل HAMO STORE</h2>
         <p>تم إيقاف عرض الصفحة بسبب خطأ برمجي. تفاصيل الخطأ للمراجعة:</p>
-        <pre dir="ltr" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',padding:14,background:'#090909',borderRadius:10,color:'#f2d7a1',fontSize:12}}>{String(this.state.error?.stack || this.state.error?.message || this.state.error)}</pre>
+        <p role="alert" style={{padding:14,background:'#090909',borderRadius:10,color:'#f2d7a1',fontSize:13}}>لم نتمكن من تشغيل الصفحة بسبب خطأ غير متوقع. بيانات الخطأ سُجلت للمراجعة الفنية دون عرض تفاصيل داخلية للزوار.</p>
         <button type="button" onClick={()=>window.location.reload()} style={{padding:'11px 18px',border:0,borderRadius:9,background:'#d7b777',color:'#17130b',fontWeight:800}}>إعادة تحميل</button>
       </section>
     </main>;
