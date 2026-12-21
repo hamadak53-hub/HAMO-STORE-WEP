@@ -4445,3 +4445,14 @@ header.nav.wrap>.brand>.brand-mark{
 @media (prefers-reduced-motion: reduce) {
   .floating-contacts .contact-link { animation: none !important; translate: none; rotate: none; scale: none; }
 }
+
+
+/* Always-visible supplier categories */
+.provider-catalog-unified .smm-category-select-inline{display:grid;gap:9px;margin:12px 0}
+.provider-catalog-unified .smm-category-options-inline{display:grid;grid-template-columns:1fr;gap:8px;max-height: min(52vh,520px);overflow-y:auto;padding:2px;background:transparent;border:0;border-radius:0}
+.provider-catalog-unified .smm-category-options-inline .smm-category-option{display:grid;grid-template-columns:20px 34px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:58px;padding:10px 13px;border:1px solid rgba(218,181,103,.32);border-radius:14px;background:#171717;color:#f4e5c0;text-align:right;font:inherit;font-size:.95rem;font-weight:700;line-height:1.4}
+.provider-catalog-unified .smm-category-options-inline .smm-category-option.selected{background:rgba(218,181,103,.13);border-color:#dabb78;color:#f4d58d}
+.provider-catalog-unified .smm-category-options-inline .smm-category-option small{font-size:.72rem;color:#b9ad91;white-space:nowrap}
+.provider-catalog-unified .smm-category-options-inline .smm-category-radio{width:16px;height:16px;border:1px solid #b99c60;border-radius:50%;display:grid;place-items:center;font-size:10px}
+.provider-catalog-unified .smm-category-options-inline .smm-category-option-logo{width:32px;height:32px;display:grid;place-items:center}
+@media(min-width:700px){.provider-catalog-unified .smm-category-options-inline{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
