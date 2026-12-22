@@ -613,12 +613,29 @@ async function loadRegisteredCustomers(){
   setRegisteredCustomersLoading(true);
   setRegisteredCustomersError('');
   try{
-    const {data,error}=await supabase.rpc('admin_list_registered_customers');
+    const [
+      {data,error},
+      {data:balanceRows,error:balanceError},
+      {data:spendingRows,error:spendingError}
+    ]=await Promise.all([
+      supabase.rpc('admin_list_registered_customers'),
+      supabase.rpc('admin_list_customer_wallet_balances'),
+      supabase.rpc('admin_list_customer_spending')
+    ]);
     if(error)throw error;
-    const {data:balanceRows,error:balanceError}=await supabase.rpc('admin_list_customer_wallet_balances');
     if(balanceError)throw balanceError;
+    if(spendingError)throw spendingError;
     const balances=new Map((balanceRows||[]).map(row=>[row.user_id,Number(row.balance)||0]));
-    setRegisteredCustomers((Array.isArray(data)?data:[]).map(customer=>({...customer,wallet_balance:balances.get(customer.user_id)||0})));
+    const spending=new Map((spendingRows||[]).map(row=>[row.user_id,{
+      total_spent:Number(row.total_spent)||0,
+      completed_orders:Number(row.completed_orders)||0,
+      last_purchase_at:row.last_purchase_at||null
+    }]));
+    setRegisteredCustomers((Array.isArray(data)?data:[]).map(customer=>({
+      ...customer,
+      wallet_balance:balances.get(customer.user_id)||0,
+      ...(spending.get(customer.user_id)||{total_spent:0,completed_orders:0,last_purchase_at:null})
+    })));
   }catch(error){
     setRegisteredCustomersError('تعذر تحديث بيانات العملاء والأرصدة: '+(error?.message||'خطأ غير معروف'));
   }finally{
