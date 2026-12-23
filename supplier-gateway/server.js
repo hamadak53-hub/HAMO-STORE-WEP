@@ -258,6 +258,73 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+
+  if (pathname === '/smmfedex/admin-status') {
+    if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return send(res, auth.status, { error: auth.error });
+    if (!SOCIAL_API_KEY || !SUPABASE_GATEWAY_SECRET) return send(res, 503, { error: 'إعدادات مزامنة المورد غير مكتملة.' });
+    try {
+      const ordersUrl = new URL(`${SUPABASE_URL}/rest/v1/store_orders`);
+      ordersUrl.searchParams.set('select', 'id,provider_order_id,provider_refunded_amount,provider_refunded_quantity,status');
+      ordersUrl.searchParams.set('provider', 'eq.smmfedex');
+      ordersUrl.searchParams.set('provider_order_id', 'not.is.null');
+      ordersUrl.searchParams.set('order', 'created_at.desc');
+      ordersUrl.searchParams.set('limit', '200');
+      const ordersResponse = await fetch(ordersUrl, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}` },
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!ordersResponse.ok) return send(res, 502, { error: 'تعذر تحميل طلبات المورد من قاعدة البيانات.' });
+      const orders = await ordersResponse.json();
+      let checked = 0, updated = 0, failed = 0;
+      for (const order of (Array.isArray(orders) ? orders : [])) {
+        if (['completed','partial','cancelled','rejected','failed','refunded'].includes(String(order.status || '').toLowerCase())) continue;
+        try {
+          const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'status', order: String(order.provider_order_id) });
+          const upstream = await fetch(SOCIAL_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+            body,
+            signal: AbortSignal.timeout(20000)
+          });
+          const raw = await upstream.text();
+          let data;
+          try { data = JSON.parse(raw); } catch { data = {}; }
+          if (!upstream.ok || data?.error || !data || typeof data !== 'object' || !data.status) { failed++; continue; }
+          const remains = data.remains == null ? null : Number(data.remains);
+          const charge = data.charge == null ? null : Number(data.charge);
+          const startCount = data.start_count == null ? null : Number(data.start_count);
+          if ((remains != null && (!Number.isFinite(remains) || remains < 0)) ||
+              (charge != null && (!Number.isFinite(charge) || charge < 0)) ||
+              (startCount != null && (!Number.isFinite(startCount) || startCount < 0))) { failed++; continue; }
+          const rpcResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sync_smmfedex_order_status`, {
+            method: 'POST',
+            headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              p_order_id: order.id,
+              p_provider_status: String(data.status),
+              p_provider_charge: charge,
+              p_provider_currency: String(data.currency || 'USD'),
+              p_provider_remains: remains,
+              p_provider_start_count: startCount,
+              p_gateway_secret: SUPABASE_GATEWAY_SECRET
+            }),
+            signal: AbortSignal.timeout(15000)
+          });
+          if (!rpcResponse.ok) { failed++; continue; }
+          checked++;
+          const saved = await rpcResponse.json();
+          const result = Array.isArray(saved) ? saved[0] : saved;
+          if (result?.order_status && result.order_status !== order.status) updated++;
+        } catch { failed++; }
+      }
+      return send(res, 200, { ok: true, checked, updated, failed });
+    } catch {
+      return send(res, 502, { error: 'تعذر مزامنة حالات طلبات المورد حاليًا.' });
+    }
+  }
+
   if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
 
   if (pathname === '/' || pathname === '/health') {
