@@ -263,7 +263,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
     const auth = await requireAdmin(req);
     if (!auth.ok) return send(res, auth.status, { error: auth.error });
-    if (!SOCIAL_API_KEY || !SUPABASE_GATEWAY_SECRET) return send(res, 503, { error: 'إعدادات مزامنة المورد غير مكتملة.' });
+    if (!SOCIAL_API_KEY || !HAMO_GATEWAY_INTERNAL_SECRET) return send(res, 503, { error: 'إعدادات مزامنة المورد غير مكتملة.' });
     try {
       const ordersUrl = new URL(`${SUPABASE_URL}/rest/v1/store_orders`);
       ordersUrl.searchParams.set('select', 'id,provider_order_id,provider_refunded_amount,provider_refunded_quantity,status');
@@ -308,7 +308,7 @@ const server = http.createServer(async (req, res) => {
               p_provider_currency: String(data.currency || 'USD'),
               p_provider_remains: remains,
               p_provider_start_count: startCount,
-              p_gateway_secret: SUPABASE_GATEWAY_SECRET
+              p_gateway_secret: HAMO_GATEWAY_INTERNAL_SECRET
             }),
             signal: AbortSignal.timeout(15000)
           });
