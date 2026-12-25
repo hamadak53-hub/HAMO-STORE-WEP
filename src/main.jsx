@@ -967,7 +967,7 @@ useEffect(()=>{
   if(!user||activeView!=='orders'||!supabase)return;
   let active=true;
   const syncPending=async()=>{
-    const pending=myOrders.filter(item=>item.provider==='smmfedex'&&item.provider_order_id&&(!['completed','complete','partial','cancelled','canceled','rejected','refunded'].includes(String(item.provider_status||'').toLowerCase())||item.provider_start_count==null||item.provider_remains==null));
+    const pending=myOrders.filter(item=>item.provider==='smmfedex'&&item.provider_order_id);
     for(const item of pending){if(!active)break;try{await syncProviderOrder(item);}catch(error){console.warn('Supplier status refresh failed:',error.message);}}
   };
   syncPending();
