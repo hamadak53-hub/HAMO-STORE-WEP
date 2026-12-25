@@ -967,7 +967,7 @@ useEffect(()=>{
   if(!user||activeView!=='orders'||!supabase)return;
   let active=true;
   const syncPending=async()=>{
-    const pending=myOrders.filter(item=>item.provider==='smmfedex'&&item.provider_order_id&&!['completed','complete','partial','cancelled','canceled','rejected','refunded'].includes(String(item.provider_status||'').toLowerCase()));
+    const pending=myOrders.filter(item=>item.provider==='smmfedex'&&item.provider_order_id&&(!['completed','complete','partial','cancelled','canceled','rejected','refunded'].includes(String(item.provider_status||'').toLowerCase())||item.provider_start_count==null||item.provider_remains==null));
     for(const item of pending){if(!active)break;try{await syncProviderOrder(item);}catch(error){console.warn('Supplier status refresh failed:',error.message);}}
   };
   syncPending();
@@ -1122,7 +1122,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <td><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></td>
 <td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('ar-EG')}</time></td>
 <td>{item.account_identifier&&(String(item.account_identifier).startsWith('https://')||String(item.account_identifier).startsWith('http://'))?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:item.account_identifier||'—'}</td>
-<td>{item.provider==='smmfedex'&&item.provider_order_id&&!['completed','partial','cancelled','rejected'].includes(st)&&<button type="button" className="status-action" onClick={()=>syncProviderOrder(item).catch(error=>setOrderStatusNotice(error.message))}>تحديث الحالة</button>}{['completed','partial'].includes(st)&&<button type="button" className="status-action" onClick={()=>repeatCustomerOrder(item)}>تكرار الطلب</button>}</td>
+<td>{item.provider==='smmfedex'&&item.provider_order_id&&(!['completed','partial','cancelled','rejected'].includes(st)||item.provider_start_count==null||item.provider_remains==null)&&<button type="button" className="status-action" onClick={()=>syncProviderOrder(item).then(()=>setOrderStatusNotice('تم تحديث عداد البداية والعدد المتبقي من المورد.')).catch(error=>setOrderStatusNotice(error.message))}>تحديث البيانات</button>}{['completed','partial'].includes(st)&&<button type="button" className="status-action" onClick={()=>repeatCustomerOrder(item)}>تكرار الطلب</button>}</td>
 </tr>})}</tbody></table>}
 </div>
 <p className="smm-orders-footnote">الطلبات قيد الانتظار: يجري تجهيزها لبدء التنفيذ. الوقت يختلف حسب الخدمة والضغط، وسيظهر تحديث الحالة هنا تلقائيًا عند وصوله.</p>
