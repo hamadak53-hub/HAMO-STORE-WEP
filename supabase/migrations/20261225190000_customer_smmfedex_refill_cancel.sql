@@ -34,7 +34,7 @@ begin
  if p_action='refill' then
    update public.store_orders set refill_action_status=case when p_success then 'submitted' else 'failed' end,refill_action_message=left(p_message,400) where id=p_order_id and refill_action_status='processing';
  else
-   update public.store_orders set cancel_action_status=case when p_success then 'success' else 'failed' end,cancel_action_message=left(p_message,400),status=case when p_success then 'cancelled' else status end,provider_status=case when p_success then 'Canceled' else provider_status end where id=p_order_id and cancel_action_status='processing';
+   update public.store_orders set cancel_action_status=case when p_success then 'success' else 'failed' end,cancel_action_message=left(p_message,400) where id=p_order_id and cancel_action_status='processing';
  end if;
  return found;
 end; $$;
