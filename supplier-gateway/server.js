@@ -302,7 +302,7 @@ const server = http.createServer(async (req, res) => {
       const syncResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sync_smmfedex_order_status`, {
         method: 'POST',
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_order_id: orderId, p_provider_status: String(data.status), p_provider_charge: data.charge == null ? null : Number(data.charge), p_provider_currency: data.currency == null ? null : String(data.currency), p_provider_remains: data.remains == null ? null : Number(data.remains), p_provider_start_count: data.start_count == null ? null : Number(data.start_count) }),
+        body: JSON.stringify({ p_order_id: orderId, p_provider_status: String(data.status), p_provider_charge: data.charge == null ? null : Number(data.charge), p_provider_currency: data.currency == null ? null : String(data.currency), p_provider_remains: data.remains == null ? null : Number(data.remains), p_provider_start_count: data.start_count == null ? null : Number(data.start_count), p_gateway_secret: HAMO_GATEWAY_INTERNAL_SECRET }),
         signal: AbortSignal.timeout(10000)
       });
       if (!syncResponse.ok) return send(res, 502, { error: 'تم جلب الحالة من المورد لكن تعذر حفظ التحديث في HAMO STORE.' });
@@ -365,7 +365,7 @@ const server = http.createServer(async (req, res) => {
             }),
             signal: AbortSignal.timeout(15000)
           });
-          if (!rpcResponse.ok) { failed++; continue; }
+          if (!rpcResponse.ok) { const rpcError = (await rpcResponse.text()).slice(0, 500); console.error('SMMFedex status sync RPC failed:', order.id, rpcResponse.status, rpcError); failed++; continue; }
           checked++;
           const saved = await rpcResponse.json();
           const result = Array.isArray(saved) ? saved[0] : saved;
