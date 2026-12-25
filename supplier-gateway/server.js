@@ -333,7 +333,6 @@ const server = http.createServer(async (req, res) => {
       const orders = await ordersResponse.json();
       let checked = 0, updated = 0, failed = 0;
       for (const order of (Array.isArray(orders) ? orders : [])) {
-        if (['completed','partial','cancelled','rejected','failed','refunded'].includes(String(order.status || '').toLowerCase())) continue;
         try {
           const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'status', order: String(order.provider_order_id) });
           const upstream = await fetch(SOCIAL_API_URL, {
