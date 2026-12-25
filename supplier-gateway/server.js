@@ -267,7 +267,7 @@ const server = http.createServer(async (req, res) => {
         const detail = await begin.text();
         return send(res, begin.status === 400 ? 409 : 502, { error: detail.includes('already requested') ? 'تم إرسال هذا الطلب من قبل ولا يمكن تكراره.' : detail.includes('not eligible') ? 'الطلب لم يعد مؤهلاً لهذه العملية.' : detail.includes('not supported') ? 'الخدمة لا تدعم هذه العملية.' : 'تعذر اعتماد طلب العملية. حدّث الصفحة وحاول مرة أخرى.' });
       }
-      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action, order: String(input.provider_order_id || '') });
+      const body = new URLSearchParams({ key: SOCIAL_API_KEY, action });
       // Never accept a supplier order id from the browser; resolve it from the authenticated order.
       const orderUrl = new URL(`${SUPABASE_URL}/rest/v1/store_orders`);
       orderUrl.searchParams.set('id', `eq.${orderId}`);
@@ -278,12 +278,13 @@ const server = http.createServer(async (req, res) => {
       const orders = orderResponse.ok ? await orderResponse.json() : [];
       const providerOrderId = Array.isArray(orders) ? orders[0]?.provider_order_id : null;
       if (!providerOrderId) throw new Error('تعذر التحقق من رقم طلب المورد.');
-      body.set('order', String(providerOrderId));
+      body.set(action === 'cancel' ? 'orders' : 'order', String(providerOrderId));
       const upstream = await fetch(SOCIAL_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body, signal: AbortSignal.timeout(20000) });
       const raw = await upstream.text();
       let data;
       try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 500) }; }
-      const success = upstream.ok && !data?.error && (action === 'refill' ? Boolean(data?.refill ?? data?.success ?? data?.status) : Boolean(data?.success ?? data?.status));
+      const firstResult = Array.isArray(data) ? data[0] : data;
+      const success = upstream.ok && !data?.error && !firstResult?.error && (action === 'refill' ? Boolean(firstResult?.refill ?? firstResult?.success ?? firstResult?.status) : Boolean(firstResult?.cancel ?? firstResult?.success ?? firstResult?.status));
       const message = String(data?.error || data?.message || (success ? 'تم قبول الطلب لدى المورد.' : 'لم يؤكد المورد تنفيذ العملية.')).slice(0, 400);
       const finish = await fetch(`${SUPABASE_URL}/rest/v1/rpc/finish_customer_smmfedex_action`, {
         method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
