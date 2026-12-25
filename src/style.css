@@ -4470,3 +4470,23 @@ header.nav.wrap>.brand>.brand-mark{
 .smm-inline-order .package-order.smm-confirm-order:disabled{
   background:linear-gradient(105deg,#e8ce87 0%,#d5ad50 52%,#b98731 100%)!important;
 }
+
+
+/* Customer orders: responsive card layout */
+.orders-cards-list{display:grid;grid-template-columns:1fr;gap:14px}
+.orders-customer-card{min-width:0;padding:16px;border:1px solid rgba(215,183,119,.22);border-radius:18px;background:linear-gradient(145deg,rgba(28,27,36,.98),rgba(15,15,20,.98));box-shadow:0 8px 24px rgba(0,0,0,.16);display:grid;gap:14px}
+.orders-customer-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.orders-customer-card-head>div{display:grid;gap:4px;min-width:0}
+.orders-customer-card-head small,.orders-customer-grid small,.orders-customer-card-foot small{color:#aaa5a0;font-size:12px}
+.orders-customer-card-head strong{font-size:15px;overflow-wrap:anywhere}
+.orders-customer-card-head>div>small:last-child{overflow-wrap:anywhere}
+.orders-customer-service{display:grid;gap:5px;line-height:1.7}
+.orders-customer-service strong{font-size:15px}
+.orders-customer-service small{color:#c1b9ad;font-size:13px}
+.orders-customer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.orders-customer-grid>div{display:grid;gap:5px;padding:11px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+.orders-customer-grid strong{font-size:14px;overflow-wrap:anywhere}
+.orders-customer-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.orders-customer-actions{display:flex;gap:8px;flex-wrap:wrap}
+.orders-customer-actions button{flex:1 1 auto;min-height:38px}
+@media(min-width:760px){.orders-cards-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
