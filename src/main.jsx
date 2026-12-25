@@ -1116,22 +1116,19 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <article><strong>{myOrders.filter(x=>getCustomerOrderStatus(x)==='pending').length}</strong><span>قيد الانتظار</span></article>
 <article><strong>{myOrders.filter(x=>getCustomerOrderStatus(x)==='processing').length}</strong><span>قيد التنفيذ</span></article>
 </div>
-<div className="orders-reference-table-wrap">{orderStatusNotice&&<div className="orders-status-live" role="status">{orderStatusNotice}<button type="button" onClick={()=>setOrderStatusNotice('')}>إغلاق</button></div>}
-{ordersLoading?<p className="smm-orders-empty">جاري تحميل طلباتك...</p>:visibleMyOrders.length===0?<p className="smm-orders-empty">{myOrders.length?'لا توجد طلبات مطابقة للبحث أو الحالة المحددة.':'لا توجد طلبات مسجلة في هذا القسم. يمكنك إنشاء طلب جديد في أي وقت.'}</p>:<table className="orders-reference-table">
-<thead><tr><th>رقم الطلب</th><th>الخدمة</th><th>رقم الخدمة</th><th>السعر</th><th>الكمية</th><th>عداد البداية</th><th>العدد المتبقي</th><th>الحالة</th><th>التاريخ</th><th>الرابط</th><th>التحديث</th></tr></thead>
-<tbody>{visibleMyOrders.map(item=>{const st=getCustomerOrderStatus(item);const label=st==='pending'?'قيد الانتظار':st==='processing'?'قيد التنفيذ':st==='completed'?'مكتمل':st==='partial'?'مكتمل جزئي':st==='cancelled'?'ملغي':st==='rejected'?'مرفوض':'قيد الانتظار';return <tr key={item.id}>
-<td><bdi>{item.order_number??item.id}</bdi>{item.provider_order_id&&<small className="orders-reference-table-id">رقم التنفيذ: {item.provider_order_id}</small>}<small className="orders-reference-table-id">ID داخلي: {item.id}</small></td>
-<td><strong>{item.service}</strong>{item.package_name&&<small className="orders-reference-table-package">{item.package_name}</small>}</td>
-<td><bdi>{item.provider_service_id||'—'}</bdi></td>
-<td>{item.price_label}</td>
-<td><bdi>{Number(item.quantity||1).toLocaleString('en-US')}</bdi></td>
-<td><bdi>{item.provider_start_count==null?'—':Number(item.provider_start_count).toLocaleString('en-US')}</bdi></td>
-<td><bdi>{item.provider_remains==null?'—':Number(item.provider_remains).toLocaleString('en-US')}</bdi></td>
-<td><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></td>
-<td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('ar-EG')}</time></td>
-<td>{item.account_identifier&&(String(item.account_identifier).startsWith('https://')||String(item.account_identifier).startsWith('http://'))?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:item.account_identifier||'—'}</td>
-<td>{item.provider==='smmfedex'&&item.provider_order_id&&(!['completed','partial','cancelled','rejected'].includes(st)||item.provider_start_count==null||item.provider_remains==null)&&<button type="button" className="status-action" onClick={()=>syncProviderOrder(item).then(()=>setOrderStatusNotice('تم تحديث عداد البداية والعدد المتبقي من المورد.')).catch(error=>setOrderStatusNotice(error.message))}>تحديث البيانات</button>}{['completed','partial'].includes(st)&&<button type="button" className="status-action" onClick={()=>repeatCustomerOrder(item)}>تكرار الطلب</button>}</td>
-</tr>})}</tbody></table>}
+<div className="orders-reference-cards-wrap">{orderStatusNotice&&<div className="orders-status-live" role="status">{orderStatusNotice}<button type="button" onClick={()=>setOrderStatusNotice('')}>إغلاق</button></div>}
+{ordersLoading?<p className="smm-orders-empty">جاري تحميل طلباتك...</p>:visibleMyOrders.length===0?<p className="smm-orders-empty">{myOrders.length?'لا توجد طلبات مطابقة للبحث أو الحالة المحددة.':'لا توجد طلبات مسجلة في هذا القسم. يمكنك إنشاء طلب جديد في أي وقت.'}</p>:<div className="orders-cards-list">{visibleMyOrders.map(item=>{const st=getCustomerOrderStatus(item);const label=st==='pending'?'قيد الانتظار':st==='processing'?'قيد التنفيذ':st==='completed'?'مكتمل':st==='partial'?'مكتمل جزئي':st==='cancelled'?'ملغي':st==='rejected'?'مرفوض':'قيد الانتظار';const service=servicesData.find(row=>row.provider==='smmfedex'&&String(row.provider_service_id)===String(item.provider_service_id));const canCancel=item.provider==='smmfedex'&&item.provider_order_id&&service?.provider_cancel===true&&!['completed','partial','cancelled','rejected'].includes(st);return <article className="orders-customer-card" key={item.id}>
+<div className="orders-customer-card-head"><div><small>رقم الطلب</small><strong><bdi>{item.order_number??item.id}</bdi></strong>{item.provider_order_id&&<small>رقم التنفيذ: <bdi>{item.provider_order_id}</bdi></small>}</div><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></div>
+<div className="orders-customer-service"><strong>{item.service||'طلب خدمة'}</strong>{item.package_name&&<small>{item.package_name}</small>}</div>
+<div className="orders-customer-grid">
+<div><small>السعر</small><strong>{item.price_label||'—'}</strong></div>
+<div><small>الكمية</small><strong><bdi>{Number(item.quantity||1).toLocaleString('en-US')}</bdi></strong></div>
+<div><small>عداد البداية</small><strong><bdi>{item.provider_start_count==null?'—':Number(item.provider_start_count).toLocaleString('en-US')}</bdi></strong></div>
+<div><small>العدد المتبقي</small><strong><bdi>{item.provider_remains==null?'—':Number(item.provider_remains).toLocaleString('en-US')}</bdi></strong></div>
+</div>
+<div className="orders-customer-card-foot"><small>{new Date(item.created_at).toLocaleString('ar-EG')}</small>{item.account_identifier&&(String(item.account_identifier).startsWith('https://')||String(item.account_identifier).startsWith('http://'))?<a href={item.account_identifier} target="_blank" rel="noreferrer" className="orders-reference-table-link">فتح الرابط</a>:null}</div>
+<div className="orders-customer-actions">{item.provider==='smmfedex'&&item.provider_order_id&&(!['completed','partial','cancelled','rejected'].includes(st)||item.provider_start_count==null||item.provider_remains==null)&&<button type="button" className="status-action" onClick={()=>syncProviderOrder(item).then(()=>setOrderStatusNotice('تم تحديث بيانات الطلب من المورد.')).catch(error=>setOrderStatusNotice(error.message))}>تحديث البيانات</button>}{canCancel&&<button type="button" className="status-action" disabled={['processing','submitted','success'].includes(String(item.cancel_action_status||''))} onClick={()=>requestCustomerSupplierAction(item,'cancel')}>{item.cancel_action_status==='processing'?'جاري إرسال الإلغاء':item.cancel_action_status==='submitted'||item.cancel_action_status==='success'?'تم إرسال الإلغاء':'إلغاء الطلب'}</button>}{['completed','partial'].includes(st)&&<button type="button" className="status-action" onClick={()=>repeatCustomerOrder(item)}>تكرار الطلب</button>}</div>
+</article>})}</div>}
 </div>
 <p className="smm-orders-footnote">الطلبات قيد الانتظار: يجري تجهيزها لبدء التنفيذ. الوقت يختلف حسب الخدمة والضغط، وسيظهر تحديث الحالة هنا تلقائيًا عند وصوله.</p>
 </section>}{activeView==='store' && <><section className="services wrap" id="services">
