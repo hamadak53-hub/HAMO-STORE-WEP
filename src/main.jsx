@@ -1121,7 +1121,7 @@ return <div className={`app ${storeDarkMode?'theme-dark':'theme-light'}`} lang={
 <div className="orders-customer-card-head"><div><small>رقم الطلب</small><strong><bdi>{item.order_number??item.id}</bdi></strong>{item.provider_order_id&&<small>رقم التنفيذ: <bdi>{item.provider_order_id}</bdi></small>}</div><span className={'smm-order-status smm-order-'+st.replace(/[^a-z]/g,'')}>{label}</span></div>
 <div className="orders-customer-service"><strong>{item.service||'طلب خدمة'}</strong>{item.package_name&&<small>{item.package_name}</small>}</div>
 <div className="orders-customer-grid">
-<div><small>سعر HAMO STORE</small><strong>{item.price_label&&item.price_label!=='تكلفة المورد غير مؤكدة'?item.price_label:service&&Number.isFinite(Number(service.price))?(Number(service.price)*Number(item.quantity||1000)/1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' جنيه':'—'}</strong></div>
+<div><small>التكلفة</small><strong>{item.price_label&&item.price_label!=='تكلفة المورد غير مؤكدة'?item.price_label:service&&Number.isFinite(Number(service.price))?(Number(service.price)*Number(item.quantity||1000)/1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' جنيه':'—'}</strong></div>
 <div><small>الكمية</small><strong><bdi>{Number(item.quantity||1).toLocaleString('en-US')}</bdi></strong></div>
 <div><small>عداد البداية</small><strong><bdi>{item.provider_start_count==null?'—':Number(item.provider_start_count).toLocaleString('en-US')}</bdi></strong></div>
 <div><small>العدد المتبقي</small><strong><bdi>{item.provider_remains==null?'—':Number(item.provider_remains).toLocaleString('en-US')}</bdi></strong></div>
