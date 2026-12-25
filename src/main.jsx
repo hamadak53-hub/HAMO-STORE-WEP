@@ -985,14 +985,22 @@ useEffect(()=>{
   return()=>{supabase.removeChannel(channel);};
 },[user,activeView,supabaseReady]);
 function getCustomerOrderStatus(item){
-  const raw=String(item?.provider_status||item?.status||'pending').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
-  if(['completed','complete','success','finished'].includes(raw))return 'completed';
-  if(['processing','in progress','inprogress','running'].includes(raw))return 'processing';
-  if(['partial','partially completed'].includes(raw))return 'partial';
-  if(['cancelled','canceled','cancel'].includes(raw))return 'cancelled';
-  if(['rejected','failed','failure','error'].includes(raw))return 'rejected';
-  if(['pending','awaiting','queued','in queue','pending payment review','awaiting payment'].includes(raw))return 'pending';
-  return 'pending';
+  const normalize=value=>String(value||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
+  const mapStatus=raw=>{
+    if(['completed','complete','success','finished'].includes(raw))return 'completed';
+    if(['processing','in progress','inprogress','running'].includes(raw))return 'processing';
+    if(['partial','partially completed'].includes(raw))return 'partial';
+    if(['cancelled','canceled','cancel'].includes(raw))return 'cancelled';
+    if(['rejected','failed','failure','error'].includes(raw))return 'rejected';
+    if(['pending','awaiting','queued','in queue','pending payment review','awaiting payment'].includes(raw))return 'pending';
+    return null;
+  };
+  const providerStatus=mapStatus(normalize(item?.provider_status));
+  const orderStatus=mapStatus(normalize(item?.status));
+  // The supplier's initial "Pending" value must not override a more advanced
+  // internal state such as "processing" before the first status sync arrives.
+  if(providerStatus==='pending'&&orderStatus&&orderStatus!=='pending')return orderStatus;
+  return providerStatus||orderStatus||'pending';
 }
 useEffect(()=>{
   let startY=0,startX=0,tracking=false,triggered=false;
