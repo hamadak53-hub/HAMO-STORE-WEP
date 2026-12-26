@@ -84,6 +84,29 @@ async function readJsonBody(req) {
   return JSON.parse(raw || '{}');
 }
 
+// Atomically claim a smmfedex order before any provider submission.
+// The order id is the stable idempotency key. Fail closed: no claim, no send.
+async function claimSmmfedexSubmission(auth, orderId) {
+  if (!HAMO_GATEWAY_INTERNAL_SECRET) return { ok: false, status: 503, error: 'تعذر تأمين إرسال الطلب؛ لم يتم إرساله للمورد.' };
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/claim_smmfedex_submission`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_order_id: orderId, p_gateway_secret: HAMO_GATEWAY_INTERNAL_SECRET }),
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) return { ok: false, status: 502, error: 'تعذر حجز الطلب قبل الإرسال؛ لم يتم إرساله للمورد.' };
+    const rows = await response.json();
+    const claim = Array.isArray(rows) ? rows[0] : rows;
+    if (!claim?.claimed) {
+      return { ok: false, status: 409, duplicate: true, providerOrderId: claim?.provider_order_id || null, error: 'الطلب محجوز أو تم إرساله بالفعل؛ لن نكرر إرساله.' };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, status: 502, error: 'تعذر حجز الطلب قبل الإرسال؛ لم يتم إرساله للمورد.' };
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   let pathname = new URL(req.url || '/', 'http://localhost').pathname;
@@ -116,6 +139,8 @@ const server = http.createServer(async (req, res) => {
       if (order.automation_status !== 'queued') return send(res, 409, { error: 'الطلب ليس في انتظار الإرسال؛ لن نكرر إرساله.' });
       const quantity = Number(order.quantity); if (!Number.isInteger(quantity) || quantity < 1 || !order.provider_service_id) return send(res, 400, { error: 'بيانات الخدمة أو الكمية غير صالحة.' });
       let parsedLink; try { parsedLink = new URL(String(order.account_identifier || '')); if (!['http:', 'https:'].includes(parsedLink.protocol)) throw new Error('invalid'); } catch { return send(res, 400, { error: 'رابط الخدمة غير صالح.' }); }
+      const claim = await claimSmmfedexSubmission(auth, orderId);
+      if (!claim.ok) return send(res, claim.status, { error: claim.error, duplicate: claim.duplicate || undefined, order_id: claim.providerOrderId || undefined });
       const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'add', service: String(order.provider_service_id), link: parsedLink.toString(), quantity: String(quantity) });
       let upstream, data; try { upstream = await fetch(SOCIAL_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body, signal: AbortSignal.timeout(25000) }); const raw = await upstream.text(); try { data = JSON.parse(raw); } catch { data = { message: raw.slice(0, 500) }; } }
       catch { await fetch(SUPABASE_URL + '/rest/v1/rpc/mark_admin_direct_smmfedex_unknown', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + auth.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_order_id: orderId, p_error: 'تعذر تأكيد استجابة المورد؛ تم تعليق الطلب لمنع تكرار الإرسال.' }) }).catch(() => {}); return send(res, 202, { ok: false, uncertain: true, error: 'استجابة المورد غير مؤكدة. تم تعليق الطلب للمراجعة ومنع تكرار الإرسال.' }); }
@@ -164,6 +189,9 @@ const server = http.createServer(async (req, res) => {
         parsedLink = new URL(String(order.account_identifier || ''));
         if (!['http:', 'https:'].includes(parsedLink.protocol)) throw new Error('invalid');
       } catch { return send(res, 400, { error: 'رابط الخدمة غير صالح.' }); }
+
+      const claim = await claimSmmfedexSubmission(auth, orderId);
+      if (!claim.ok) return send(res, claim.status, { error: claim.error, duplicate: claim.duplicate || undefined, order_id: claim.providerOrderId || undefined });
 
       const body = new URLSearchParams({
         key: SOCIAL_API_KEY,
