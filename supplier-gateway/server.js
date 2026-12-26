@@ -364,7 +364,7 @@ const server = http.createServer(async (req, res) => {
     if (!SOCIAL_API_KEY || !SUPABASE_GATEWAY_SECRET) return send(res, 503, { error: 'إعدادات مزامنة المورد غير مكتملة.' });
     try {
       const ordersUrl = new URL(`${SUPABASE_URL}/rest/v1/store_orders`);
-      ordersUrl.searchParams.set('select', 'id,provider_order_id,provider_refunded_amount,provider_refunded_quantity,status');
+      ordersUrl.searchParams.set('select', 'id,provider_order_id,provider_refunded_amount,provider_refunded_quantity,status,provider_status');
       ordersUrl.searchParams.set('provider', 'eq.smmfedex');
       ordersUrl.searchParams.set('provider_order_id', 'not.is.null');
       ordersUrl.searchParams.set('order', 'created_at.desc');
@@ -377,7 +377,10 @@ const server = http.createServer(async (req, res) => {
       const orders = await ordersResponse.json();
       let checked = 0, updated = 0, failed = 0;
       for (const order of (Array.isArray(orders) ? orders : [])) {
-        if (['completed','partial','cancelled','rejected','failed','refunded'].includes(String(order.status || '').toLowerCase())) continue;
+        const canonicalProviderStatus = String(order.provider_status || '').trim().toLowerCase();
+        const canonicalOrderStatus = ({'complete':'completed','completed':'completed','partial':'partial','cancelled':'cancelled','canceled':'cancelled','failed':'failed','rejected':'rejected','processing':'processing','in progress':'processing','pending':'pending'})[canonicalProviderStatus];
+        // Recheck terminal-looking store statuses when they disagree with the supplier's latest saved status.
+        if (canonicalProviderStatus && canonicalOrderStatus && canonicalOrderStatus === String(order.status || '').toLowerCase()) continue;
         try {
           const body = new URLSearchParams({ key: SOCIAL_API_KEY, action: 'status', order: String(order.provider_order_id) });
           const upstream = await fetch(SOCIAL_API_URL, {
